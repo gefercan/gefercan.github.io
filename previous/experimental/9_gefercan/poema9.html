@@ -1,1 +1,366 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floating Media Graph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   VISUAL PARAMETERS — edit everything about the look here
+   ===================================================================== */
+:root{
+  /* page */
+  --bg:#0f1115;
+  --ink:#e9e6df;
+  --muted:#8a8f99;
+  --font-body:"Inter",system-ui,sans-serif;
+  --font-display:"Fraunces",Georgia,serif;
+
+  /* links */
+  --link-color:#8a8f99;
+  --link-width:1.2px;
+  --link-dash:2 6;              /* dotted pattern: dash gap */
+  --link-opacity:.45;
+  --link-active-color:#f2c14e;
+  --link-active-opacity:1;
+  --link-active-width:1.8px;
+
+  /* node states */
+  --inactive-opacity:.35;       /* nodes not selected / hovered */
+  --neighbor-opacity:.8;        /* nodes linked to the selected one */
+  --hover-opacity:.9;
+  --active-opacity:1;
+  --selected-scale:1.6;         /* growth for image / video / word nodes */
+  --transition:.45s cubic-bezier(.2,.8,.2,1);
+  --accent:#f2c14e;
+  --node-shadow:0 10px 30px rgba(0,0,0,.45);
+  --node-radius:10px;
+
+  /* image + video nodes */
+  --media-width:140px;
+  --media-height:100px;
+  --media-border:1px solid rgba(255,255,255,.15);
+  --media-label-size:11px;
+
+  /* word nodes */
+  --word-size:22px;
+  --word-color:#e9e6df;
+  --word-weight:600;
+
+  /* textbox nodes */
+  --textbox-width:180px;        /* collapsed */
+  --textbox-width-open:320px;   /* when selected */
+  --textbox-lines:2;            /* lines shown when collapsed */
+  --textbox-bg:#1b1f27;
+  --textbox-border:1px solid rgba(255,255,255,.12);
+  --textbox-pad:12px 14px;
+  --textbox-size:13px;
+  --textbox-title-size:14px;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.5 var(--font-body);overflow:hidden}
+
+#stage{position:fixed;inset:0;cursor:grab}
+#stage:active{cursor:grabbing}
+#links{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#layer{position:absolute;left:0;top:0;transform-origin:0 0}
+
+.link{stroke:var(--link-color);stroke-width:var(--link-width);stroke-dasharray:var(--link-dash);
+  stroke-linecap:round;opacity:var(--link-opacity);fill:none;transition:opacity var(--transition),stroke var(--transition)}
+.link.on{stroke:var(--link-active-color);opacity:var(--link-active-opacity);stroke-width:var(--link-active-width)}
+
+.node{position:absolute;left:0;top:0;opacity:var(--inactive-opacity);transition:opacity var(--transition);
+  cursor:pointer;user-select:none;will-change:transform}
+.node:hover{opacity:var(--hover-opacity)}
+.node.neighbor{opacity:var(--neighbor-opacity)}
+.node.selected{opacity:var(--active-opacity);z-index:10}
+.inner{transition:transform var(--transition),width var(--transition)}
+
+/* media */
+.media .inner{width:var(--media-width)}
+.media .frame{width:var(--media-width);height:var(--media-height);border-radius:var(--node-radius);overflow:hidden;
+  border:var(--media-border);box-shadow:var(--node-shadow);background:#222}
+.media img,.media video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.media .label{font-size:var(--media-label-size);color:var(--muted);margin-top:6px;text-align:center;line-height:1.3}
+.media .note{display:none;font-size:var(--media-label-size);color:var(--ink);margin-top:4px;text-align:center}
+.media.selected .inner{transform:scale(var(--selected-scale))}
+.media.selected .frame{border-color:var(--accent)}
+.media.selected .note{display:block}
+.fallback{width:100%;height:100%;display:grid;place-items:center;padding:8px;text-align:center;font-size:10px;color:var(--muted);
+  background:repeating-linear-gradient(45deg,#1d2028 0 8px,#22262f 8px 16px)}
+
+/* word */
+.word .inner{font:var(--word-weight) var(--word-size)/1.1 var(--font-display);color:var(--word-color);white-space:nowrap;
+  text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.word.selected .inner{transform:scale(var(--selected-scale));color:var(--accent)}
+
+/* textbox */
+.textbox .inner{width:var(--textbox-width);background:var(--textbox-bg);border:var(--textbox-border);border-radius:var(--node-radius);
+  padding:var(--textbox-pad);box-shadow:var(--node-shadow)}
+.textbox h3{margin:0 0 4px;font:600 var(--textbox-title-size)/1.25 var(--font-display)}
+.textbox p{margin:0;font-size:var(--textbox-size);color:var(--muted);
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--textbox-lines);overflow:hidden}
+.textbox.selected .inner{width:var(--textbox-width-open);border-color:var(--accent)}
+.textbox.selected p{-webkit-line-clamp:unset;display:block;color:var(--ink)}
+
+#hint{position:fixed;left:16px;bottom:14px;font-size:12px;color:var(--muted);pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="links"><g id="linkG"></g></svg>
+  <div id="layer"></div>
+</div>
+<div id="hint">Click a node to open it · drag nodes · scroll to zoom · click empty space to reset</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+/* =====================================================================
+   1. DATA — paste your CSV here
+   ---------------------------------------------------------------------
+   nodes: title, location, commentary
+     · location ending in .mp4/.webm/.mov  -> video node
+     · location ending in .jpg/.jpeg/.png/.gif/.webp -> image node
+     · no location + commentary           -> textbox node
+     · no location + no commentary        -> word node
+     · location can be a full URL or a file name (joined to MEDIA_BASE_URL)
+     · optional 4th column "type" (video|image|word|textbox) overrides detection
+     · wrap any field containing commas in "double quotes"
+   links: source, target  (use node titles)
+   ===================================================================== */
+const nodesCSV = `title,location,commentary
+Flower,https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4,A short looping clip of a flower opening.
+Mountains,https://picsum.photos/id/1018/400/300,Morning light over a ridge line.
+Coast,https://picsum.photos/id/1015/400/300,"River valley, long exposure."
+Forest,https://picsum.photos/id/1043/400/300,Dense canopy from below.
+my-sketch,sketch01.jpg,Example of a file name resolved against MEDIA_BASE_URL.
+growth,,
+memory,,
+light,,
+Field notes,,"Every image here was collected on a single walk. The order is not chronological; nodes are linked by what they made me think of rather than when they were taken. Click around and the connections should start to read as a route."
+On looping,,"A loop removes the ending. The flower opens, closes and opens again, so it never finishes — which is closer to how I remember the walk than any single photograph."
+Method,,"Shoot first, sort later. Words act as hubs; text boxes hold the longer thoughts that tie two or more images together."`;
+
+const linksCSV = `source,target
+Field notes,Mountains
+Field notes,Coast
+Field notes,Forest
+Field notes,Method
+growth,Flower
+growth,Forest
+memory,On looping
+memory,Coast
+light,Mountains
+light,Flower
+On looping,Flower
+Method,my-sketch
+Method,growth`;
+
+/* =====================================================================
+   2. SETTINGS — forces, floating, behaviour
+   ===================================================================== */
+const MEDIA_BASE_URL = "https://raw.githubusercontent.com/YOUR-USER/YOUR-REPO/main/media/";
+
+const FORCE = {
+  charge: -420,          // repulsion (more negative = nodes push apart harder)
+  linkDistance: 150,     // preferred link length in px
+  linkStrength: 0.35,    // 0..1
+  collidePadding: 14,    // extra space around each node
+  centerStrength: 0.04,  // pull toward the middle of the screen
+  alphaDecay: 0.02
+};
+
+const FLOAT = {
+  amplitude: 8,          // how far a node drifts, px
+  speed: 0.6,            // drift speed
+  variance: 0.5,         // 0 = all nodes move in sync, 1 = very different speeds
+  rotate: 1.5            // max tilt in degrees (0 = none)
+};
+
+const BEHAVIOUR = {
+  zoomExtent: [0.3, 3],
+  videoAutoplay: true,
+  videoControlsWhenSelected: true,
+  unmuteWhenSelected: false
+};
+
+/* =====================================================================
+   3. CSV -> JSON
+   ===================================================================== */
+const VIDEO = /\.(mp4|webm|mov|m4v)(\?.*)?$/i;
+const IMAGE = /\.(jpe?g|png|gif|webp|svg)(\?.*)?$/i;
+const resolve = loc => /^https?:\/\//i.test(loc) ? loc : MEDIA_BASE_URL + loc.replace(/^\.?\//, "");
+
+function detectType(r){
+  const t = (r.type || "").trim().toLowerCase();
+  if (t) return t;
+  const loc = (r.location || "").trim();
+  if (VIDEO.test(loc)) return "video";
+  if (IMAGE.test(loc)) return "image";
+  if (/^https?:\/\/picsum\.photos/i.test(loc)) return "image";
+  return (r.commentary || "").trim() ? "textbox" : "word";
+}
+
+const nodes = d3.csvParse(nodesCSV.trim()).map((r, i) => ({
+  id: r.title.trim(),
+  title: r.title.trim(),
+  location: (r.location || "").trim(),
+  commentary: (r.commentary || "").trim(),
+  type: detectType(r),
+  phase: Math.random() * Math.PI * 2,
+  freq: 1 + (Math.random() - 0.5) * 2 * FLOAT.variance,
+  r: 40
+}));
+const byId = new Map(nodes.map(n => [n.id, n]));
+
+const links = d3.csvParse(linksCSV.trim())
+  .map(r => ({ source: (r.source || "").trim(), target: (r.target || "").trim() }))
+  .filter(l => {
+    const ok = byId.has(l.source) && byId.has(l.target);
+    if (!ok) console.warn("Link skipped, node title not found:", l);
+    return ok;
+  });
+
+console.log("nodes JSON", nodes, "links JSON", links);
+
+const neighbors = new Map(nodes.map(n => [n.id, new Set()]));
+links.forEach(l => { neighbors.get(l.source).add(l.target); neighbors.get(l.target).add(l.source); });
+
+/* =====================================================================
+   4. BUILD DOM
+   ===================================================================== */
+const stage = d3.select("#stage");
+const layer = d3.select("#layer");
+const linkG = d3.select("#linkG");
+
+const linkSel = linkG.selectAll("line").data(links).join("line").attr("class", "link");
+
+const nodeSel = layer.selectAll(".node").data(nodes).join("div")
+  .attr("class", d => `node ${d.type === "video" || d.type === "image" ? "media" : d.type} type-${d.type}`)
+  .each(function(d){
+    const el = d3.select(this);
+    const inner = el.append("div").attr("class", "inner");
+    if (d.type === "video" || d.type === "image"){
+      const frame = inner.append("div").attr("class", "frame");
+      const fail = () => { frame.selectAll("*").remove(); frame.append("div").attr("class","fallback").text(d.location); measure(d, this); };
+      if (d.type === "video"){
+        const v = frame.append("video").attr("src", resolve(d.location))
+          .property("muted", true).attr("loop", "").attr("playsinline", "").attr("preload", "metadata")
+          .on("error", fail).on("loadeddata", () => measure(d, this));
+        if (BEHAVIOUR.videoAutoplay){ v.attr("autoplay", ""); }
+        d.video = v.node();
+      } else {
+        frame.append("img").attr("src", resolve(d.location)).attr("alt", d.title)
+          .attr("loading", "lazy").on("error", fail).on("load", () => measure(d, this));
+      }
+      inner.append("div").attr("class", "label").text(d.title);
+      if (d.commentary) inner.append("div").attr("class", "note").text(d.commentary);
+    } else if (d.type === "textbox"){
+      inner.append("h3").text(d.title);
+      inner.append("p").text(d.commentary);
+    } else {
+      inner.text(d.title);
+    }
+    d.el = this;
+    d.inner = inner.node();
+  });
+
+/* measure node size -> collision radius */
+function measure(d, el){
+  const scale = el.classList.contains("selected") && d.type !== "textbox"
+    ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--selected-scale")) || 1 : 1;
+  const w = d.inner.offsetWidth * scale, h = d.inner.offsetHeight * scale;
+  d.r = Math.hypot(w, h) / 2;
+}
+
+/* =====================================================================
+   5. SIMULATION
+   ===================================================================== */
+let W = innerWidth, H = innerHeight;
+nodes.forEach(n => { n.x = W/2 + (Math.random()-0.5) * 300; n.y = H/2 + (Math.random()-0.5) * 300; });
+
+const collide = d3.forceCollide(d => d.r * 0.75 + FORCE.collidePadding).iterations(2);
+const sim = d3.forceSimulation(nodes)
+  .force("link", d3.forceLink(links).id(d => d.id).distance(FORCE.linkDistance).strength(FORCE.linkStrength))
+  .force("charge", d3.forceManyBody().strength(FORCE.charge))
+  .force("x", d3.forceX(W/2).strength(FORCE.centerStrength))
+  .force("y", d3.forceY(H/2).strength(FORCE.centerStrength))
+  .force("collide", collide)
+  .alphaDecay(FORCE.alphaDecay);
+
+requestAnimationFrame(() => { nodes.forEach(n => measure(n, n.el)); collide.radius(d => d.r * 0.75 + FORCE.collidePadding); sim.alpha(0.8).restart(); });
+
+/* =====================================================================
+   6. RENDER LOOP (simulation position + floating offset)
+   ===================================================================== */
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+d3.timer(elapsed => {
+  const t = elapsed / 1000 * FLOAT.speed;
+  for (const n of nodes){
+    const a = reduced || n.dragging ? 0 : FLOAT.amplitude;
+    n.ox = Math.sin(t * n.freq + n.phase) * a;
+    n.oy = Math.cos(t * n.freq * 0.8 + n.phase * 1.3) * a;
+    const rot = reduced ? 0 : Math.sin(t * n.freq * 0.6 + n.phase) * FLOAT.rotate;
+    n.el.style.transform = `translate(${n.x + n.ox}px,${n.y + n.oy}px) translate(-50%,-50%) rotate(${rot}deg)`;
+  }
+  linkSel
+    .attr("x1", l => l.source.x + l.source.ox).attr("y1", l => l.source.y + l.source.oy)
+    .attr("x2", l => l.target.x + l.target.ox).attr("y2", l => l.target.y + l.target.oy);
+});
+
+/* =====================================================================
+   7. SELECTION
+   ===================================================================== */
+let selected = null;
+function select(d){
+  selected = (selected === d) ? null : d;
+  const nb = selected ? neighbors.get(selected.id) : new Set();
+  nodeSel.classed("selected", n => n === selected).classed("neighbor", n => nb.has(n.id));
+  linkSel.classed("on", l => selected && (l.source === selected || l.target === selected));
+
+  nodes.forEach(n => {
+    if (!n.video) return;
+    const on = n === selected;
+    if (BEHAVIOUR.videoControlsWhenSelected) n.video.controls = on;
+    n.video.style.pointerEvents = on && BEHAVIOUR.videoControlsWhenSelected ? "auto" : "none";
+    if (BEHAVIOUR.unmuteWhenSelected) n.video.muted = !on;
+  });
+
+  // re-measure after the CSS transition so collisions match the new size
+  const ms = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--transition")) * 1000 || 450;
+  setTimeout(() => { nodes.forEach(n => measure(n, n.el)); collide.radius(c => c.r * 0.75 + FORCE.collidePadding); sim.alpha(0.4).restart(); }, ms + 20);
+}
+nodeSel.on("click", (e, d) => { e.stopPropagation(); select(d); });
+stage.on("click", e => { if (selected && !e.target.closest(".node")) select(selected); });
+
+/* =====================================================================
+   8. DRAG + ZOOM
+   ===================================================================== */
+let zt = d3.zoomIdentity;
+const toSim = ev => zt.invert(d3.pointer(ev, stage.node()));
+
+nodeSel.call(d3.drag()
+  .on("start", (e, d) => { if (!e.active) sim.alphaTarget(0.25).restart(); d.dragging = true; [d.fx, d.fy] = toSim(e.sourceEvent); })
+  .on("drag",  (e, d) => { [d.fx, d.fy] = toSim(e.sourceEvent); })
+  .on("end",   (e, d) => { if (!e.active) sim.alphaTarget(0); d.dragging = false; d.fx = d.fy = null; }));
+
+stage.call(d3.zoom().scaleExtent(BEHAVIOUR.zoomExtent).on("zoom", e => {
+  zt = e.transform;
+  layer.style("transform", `translate(${zt.x}px,${zt.y}px) scale(${zt.k})`);
+  linkG.attr("transform", zt);
+})).on("dblclick.zoom", null);
+
+addEventListener("resize", () => {
+  W = innerWidth; H = innerHeight;
+  sim.force("x").x(W/2); sim.force("y").y(H/2); sim.alpha(0.3).restart();
+});
+}
+</script>
+</body>
+</html>
