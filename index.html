@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title> german fernandez | artist </title>
+  <title>german fernandez | artist</title>
   <style>
     /* ----- global reset & base ----- */
     * {
@@ -123,19 +123,19 @@
 
     .carousel {
       position: relative;
-      width: 50%;
-      height: auto;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
-      background: #000;
+      background: #e8e8e8;        /* light grey background behind images */
     }
 
     .carousel .slide {
       position: absolute;
       top: 0;
       left: 0;
-      width: auto;
-      height: auto;
-      background-size: 50%;
+      width: 100%;
+      height: 100%;
+      background-size: contain;          /* show full image, original ratio */
       background-position: center center;
       background-repeat: no-repeat;
       opacity: 0;
@@ -177,7 +177,7 @@
   <!-- ===== Full screen carousel inside white frame ===== -->
   <div class="carousel-frame">
     <div class="carousel" id="carousel">
-      <div class="slide active" style="background-image: url('images/big/007.jpg');"></div>
+      <div class="slide active" style="background-image: url('images/gefercan_journeyman.png');"></div>
     </div>
   </div>
 
@@ -189,7 +189,7 @@
       // ============================================================
       //  TIMING VARIABLE — change this single value to control
       //  how long each image is displayed (in milliseconds).
-      //  Currently: 4000 ms = 4 seconds.
+      //  Currently: 2500 ms = 2.5 seconds.
       // ============================================================
       const SLIDE_INTERVAL = 2500;
 
