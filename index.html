@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>german fernandez | artist</title>
+  <title> german fernandez | artist </title>
   <style>
     /* ----- global reset & base ----- */
     * {
@@ -109,7 +109,7 @@
       }
     }
 
-    /* ----- Full screen carousel with white frame ----- */
+    /* ----- White frame around the carousel ----- */
     .carousel-frame {
       position: fixed;
       top: 0;
@@ -121,23 +121,28 @@
       background: #fff;           /* white frame */
     }
 
+    /* ----- Carousel: light grey background, centered ----- */
     .carousel {
       position: relative;
       width: 100%;
       height: 100%;
+      background: #e0e0e0;        /* light grey background */
+      display: flex;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
-      background: #e8e8e8;        /* light grey background behind images */
     }
 
+    /* ----- Each slide holds an image at its original size ----- */
     .carousel .slide {
       position: absolute;
       top: 0;
       left: 0;
-      width: 80%;
-      height: 80%;
-      background-size: contain;          /* show full image, original ratio */
-      background-position: 60%  20%;
-      background-repeat: no-repeat;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       opacity: 0;
       transition: opacity 0.8s ease-in-out;
       will-change: opacity;
@@ -145,6 +150,17 @@
 
     .carousel .slide.active {
       opacity: 1;
+    }
+
+    /* Image keeps its original dimensions (aspect ratio),
+       is never cropped, and is centered */
+    .carousel .slide img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;        /* preserves original aspect ratio */
+      display: block;
     }
 
     .hidden {
@@ -174,14 +190,16 @@
     </div>
   </header>
 
-  <!-- ===== Full screen carousel inside white frame ===== -->
+  <!-- ===== Carousel inside white frame ===== -->
   <div class="carousel-frame">
     <div class="carousel" id="carousel">
-      <div class="slide active" style="background-image: url('images/gefercan_journeyman.png');"></div>
+      <div class="slide active">
+        <img src="images/big/007.jpg" alt="">
+      </div>
     </div>
   </div>
 
-  <!-- ===== Plain JS: full screen automatic carousel ===== -->
+  <!-- ===== Plain JS: automatic carousel ===== -->
   <script>
     (function() {
       'use strict';
@@ -200,7 +218,7 @@
         'images/gefercan_roomCreaturesRCA.png',
         'images/gefercan_studio.jpg',
         'images/gefercan_studio2.jpg',
-        'images/gefercan_wildThings2.png',
+        'images/gefercan_wildThings.png',
         'images/gefercan_draftForAnOpera.png',
         'images/gefercan_studio3.jpg'
       ];
@@ -213,15 +231,24 @@
         carousel.removeChild(carousel.firstChild);
       }
 
-      // Create slides
+      // Create slides, each containing an <img> at original size
       const slides = [];
       IMAGES.forEach((src, index) => {
         const slide = document.createElement('div');
         slide.className = 'slide';
-        slide.style.backgroundImage = `url('${src}')`;
+
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = '';
+        // Prevent drag on images
+        img.draggable = false;
+
+        slide.appendChild(img);
+
         if (index === 0) {
           slide.classList.add('active');
         }
+
         carousel.appendChild(slide);
         slides.push(slide);
       });
