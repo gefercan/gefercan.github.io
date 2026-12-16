@@ -16,7 +16,7 @@
       background-color: #000;
       font-family: 'Helvetica Neue', Arial, sans-serif;
       color: #fff;
-      overflow: hidden;           /* no scroll, full screen carousel */
+      overflow: hidden;
       height: 100vh;
       width: 100vw;
       position: relative;
@@ -50,7 +50,94 @@
       opacity: 1;
     }
 
-    /* ----- overlay content (header / navigation) ----- */
+    /* ----- Header (unchanged from your spec) ----- */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: white;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 18px;
+      font-weight: normal;
+      color: #000;
+      text-decoration: none;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 0;
+    }
+
+    nav ul li {
+      background: white;
+      border: 1px solid #000;
+      margin-left: -1px;
+    }
+
+    nav ul li:first-child {
+      margin-left: 0;
+    }
+
+    nav ul li a {
+      display: block;
+      padding: 12px 20px;
+      color: #000;
+      text-decoration: none;
+      transition: background-color 0.3s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background-color: #f0f0f0;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 4px;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 2px;
+      background: #000;
+      transition: 0.3s;
+    }
+
+    /* ----- responsive header ----- */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+      nav ul {
+        display: none;
+      }
+      nav ul.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+      }
+    }
+
+    /* ----- overlay content (existing header/nav) ----- */
     .overlay {
       position: relative;
       z-index: 10;
@@ -60,21 +147,21 @@
       flex-direction: column;
       justify-content: space-between;
       padding: 1.5rem 2rem;
-      pointer-events: none;       /* let clicks pass to carousel if needed, but nav has pointer-events auto */
+      pointer-events: none;
     }
 
-    /* every direct child of overlay gets pointer-events back */
     .overlay > * {
       pointer-events: auto;
     }
 
-    /* ----- header blocks ----- */
-    .header {
+    /* ----- header blocks (original German Fernandez layout) ----- */
+    .header-block {
       display: flex;
       flex-direction: column;
       width: 100%;
       max-width: 1200px;
       margin: 0 auto;
+      padding-top: 90px; /* space for fixed header */
     }
 
     .franja1, .franja2 {
@@ -127,7 +214,6 @@
       letter-spacing: 2px;
     }
 
-    /* ----- thumbnail / icon row (franja5) ----- */
     .franja5 {
       display: flex;
       flex-wrap: wrap;
@@ -157,7 +243,6 @@
       color: transparent;
     }
 
-    /* ----- subtitle ----- */
     .franja6 {
       margin: 0.5rem 0;
     }
@@ -170,7 +255,6 @@
       text-shadow: 0 0 10px #000;
     }
 
-    /* ----- bottom navigation (blog / contact) ----- */
     .franja7 {
       display: flex;
       gap: 1rem;
@@ -202,7 +286,6 @@
       letter-spacing: 2px;
     }
 
-    /* ----- footer / foot ----- */
     .foot {
       height: 2rem;
       width: 100%;
@@ -229,6 +312,9 @@
         width: 2.5rem;
         height: 2.5rem;
       }
+      .header-block {
+        padding-top: 70px;
+      }
     }
 
     @media (max-width: 480px) {
@@ -248,9 +334,11 @@
         width: 2rem;
         height: 2rem;
       }
+      .header-block {
+        padding-top: 60px;
+      }
     }
 
-    /* hidden preload helper (unused, but kept for reference) */
     .hidden {
       display: none;
     }
@@ -258,18 +346,36 @@
 </head>
 <body>
 
+  <!-- ===== New fixed header (white) ===== -->
+  <header>
+    <div class="header-content">
+      <a href="#" class="logo">German Fernandez</a>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="html/infographic1.html">Infographics</a></li>
+          <li><a href="html/illustration1.html">Illustrations</a></li>
+          <li><a href="html/other1.html">Other Works</a></li>
+          <li><a href="http://blogdegermanfernandez.blogspot.com">Blog</a></li>
+          <li><a href="illustration1.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
   <!-- ===== Full screen background carousel ===== -->
   <div class="carousel" id="carousel">
-    <!-- slides will be injected via JS, but we can put placeholders to avoid flash -->
     <div class="slide active" style="background-image: url('images/big/007.jpg');"></div>
-    <!-- other slides will be added by script -->
   </div>
 
-  <!-- ===== Overlay content ===== -->
+  <!-- ===== Overlay content (original German Fernandez layout) ===== -->
   <div class="overlay">
 
-    <!-- header region -->
-    <div class="header">
+    <div class="header-block">
       <div class="franja1">&nbsp;</div>
       <div class="franja3">
         <h1>German Fernandez</h1>
@@ -297,7 +403,6 @@
       <div class="franja2">&nbsp;</div>
     </div>
 
-    <!-- empty foot spacer -->
     <div class="foot"></div>
 
   </div>
@@ -306,6 +411,13 @@
   <script>
     (function() {
       'use strict';
+
+      // ============================================================
+      //  TIMING VARIABLE — change this single value to control
+      //  how long each image is displayed (in milliseconds).
+      //  Currently: 4000 ms = 4 seconds.
+      // ============================================================
+      const SLIDE_INTERVAL = 4000;
 
       // ---------- configuration ----------
       const IMAGES = [
@@ -322,31 +434,25 @@
         'images/big/023.jpg'
       ];
 
-      const FADE_DURATION = 800;       // ms, matches CSS transition
-      const SLIDE_INTERVAL = 4000;     // ms between slides
+      const FADE_DURATION = 800; // ms, matches CSS transition
 
       // ---------- DOM elements ----------
       const carousel = document.getElementById('carousel');
 
-      // If there is already a placeholder slide (from HTML), remove it
-      // so we can create all slides dynamically.
+      // Remove placeholder slide(s)
       while (carousel.firstChild) {
         carousel.removeChild(carousel.firstChild);
       }
 
-      // Create slides for each image
+      // Create slides
       const slides = [];
       IMAGES.forEach((src, index) => {
         const slide = document.createElement('div');
         slide.className = 'slide';
-        // Set background image directly
         slide.style.backgroundImage = `url('${src}')`;
-
-        // First slide starts as active
         if (index === 0) {
           slide.classList.add('active');
         }
-
         carousel.appendChild(slide);
         slides.push(slide);
       });
@@ -356,27 +462,17 @@
       const totalSlides = slides.length;
       let intervalId = null;
 
-      // Function to go to a specific slide index
       function goToSlide(index) {
-        // Normalize index (allow wrap-around)
         index = (index + totalSlides) % totalSlides;
-
-        // Remove active class from current slide
         slides[currentIndex].classList.remove('active');
-
-        // Set new current index
         currentIndex = index;
-
-        // Add active class to new slide
         slides[currentIndex].classList.add('active');
       }
 
-      // Advance to next slide
       function nextSlide() {
         goToSlide(currentIndex + 1);
       }
 
-      // Start automatic sliding
       function startCarousel() {
         if (intervalId) {
           clearInterval(intervalId);
@@ -384,22 +480,9 @@
         intervalId = setInterval(nextSlide, SLIDE_INTERVAL);
       }
 
-      // Start the carousel
       startCarousel();
 
-      // Optional: pause on hover for better UX (only if overlay doesn't block)
-      // But overlay covers whole screen with pointer-events: none on container
-      // and auto on children, so hovering over overlay children pauses.
-      // We can attach listeners to carousel itself; overlay children are above,
-      // so let's listen on the carousel and also on the overlay container.
-      // Actually, we want to pause when user interacts with any overlay element,
-      // but not pause when hovering carousel background? Simpler: pause on
-      // mouseenter on carousel, resume on mouseleave. Since overlay sits on top
-      // but has pointer-events: none except for its children, mouse events on
-      // carousel still fire when hovering over background (which is the carousel itself).
-      // But if the mouse is over a link, the carousel's mouseenter might still trigger.
-      // That's fine—we want to pause when user is exploring the UI.
-
+      // Pause on hover / focus loss
       carousel.addEventListener('mouseenter', function() {
         if (intervalId) {
           clearInterval(intervalId);
@@ -413,7 +496,6 @@
         }
       });
 
-      // Also pause when the window loses focus (optional)
       window.addEventListener('blur', function() {
         if (intervalId) {
           clearInterval(intervalId);
@@ -427,15 +509,13 @@
         }
       });
 
-      // ---------- Preload images for smoother transitions (optional) ----------
-      // The browser will cache them as they are set as background images.
-      // We can also create Image objects to force preload.
+      // Preload images
       IMAGES.forEach(src => {
         const img = new Image();
         img.src = src;
       });
 
-      // Expose a simple API for debugging (optional)
+      // Expose API for debugging
       window.__carousel = {
         goToSlide: goToSlide,
         nextSlide: nextSlide,
@@ -444,9 +524,15 @@
         getCurrentIndex: () => currentIndex
       };
 
+      // ---------- Hamburger menu toggle ----------
+      const hamburger = document.getElementById('hamburger');
+      const navMenu = document.getElementById('navMenu');
+      hamburger.addEventListener('click', function() {
+        navMenu.classList.toggle('open');
+      });
+
     })();
   </script>
 
-  <!-- no external scripts, no jQuery, no extra CSS files -->
 </body>
 </html>
