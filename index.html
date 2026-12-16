@@ -1,334 +1,457 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title> german fernandez | artist </title>
-  <style>
-    /* ----- global reset & base ----- */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="last-modified" content="Thu, 11 May 2025 19:11:42 GMT">
+    <meta name="description" content="Paintings and other works from this peruvian artist and designer/ Ilustraciones, infografias y otros trabajos de este disenador peruano.">
+    <meta name="keywords" content="Illustration, Infographics, Information graphics, Information design, design, art, artist, draughtsman, concept art, Painting, drawing, Infografia, Arte, Fine arts,contemporary art, contemporary design, peruvian artist, latin-american artist, identity, self-expression, information design dubai,illustration dubai, gefercan, first peruvian artist in Dubai, dibujo, pintura, pintura contemporanea, arte contemporaneo, infografia, arte, art, concept, idea, expression, gefercan, videoart, videoimage, dibujo, bocetti, acrylic painting, peru, visual thinking, visual art,peru art, creation, creator">
+    <meta name="author" content="German Fernandez, gefercan">
+    <meta name="copyright" content="© 2000-2026 german fernandez">
+    <meta name="HandheldFriendly" content="True">
+    <meta property="og:title" content="german fernandez cantos, portfolio">
+    <meta property="og:site_name" content="german-fernandez.com">
+    <meta property="og:description" content="Illustration, infographics and design//ilustración, infografía y diseño">
+    <meta property="og:url" content="http://www.german-fernandez.com">
+    <meta property="og:image" content="http://www.german-fernandez.com/images/fondo_elephant_1073.jpg">
+    <meta name="twitter:title" content="German Fernandez Cantos, portfolio ">
+    <meta name="twitter:description" content=" Illustration, infographics and design// ilustración, infografía y diseño">
+    <meta name="twitter:image" content="http://www.german-fernandez.com/images/fondo_elephant_1073.jpg">
+    <meta name="twitter:card" content="summary_large_image">
 
-    body {
-      background-color: #000;
-      font-family: 'Helvetica Neue', Arial, sans-serif;
-      color: #fff;
-      overflow: hidden;
-      height: 100vh;
-      width: 100vw;
-      position: relative;
-    }
+    <title> gefercan </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    /* ----- Header (no background, above carousel) ----- */
-    header {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      background: transparent;
-      z-index: 1000;
-      padding: 20px;
-    }
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #000;
+        }
 
-    .header-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: white;
+            z-index: 1000;
+            padding: 20px;
+        }
 
-    .logo {
-      font-size: 18px;
-      font-weight: normal;
-      color: #000;
-      text-decoration: none;
-    }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
 
-    nav ul {
-      display: flex;
-      list-style: none;
-      gap: 0;
-    }
+        .logo {
+            font-size: 18px;
+            font-weight: normal;
+            color: #000;
+            text-decoration: none;
+        }
 
-    nav ul li {
-      background: white;
-      border: 1px solid #000;
-      margin-left: -1px;
-    }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0;
+        }
 
-    nav ul li:first-child {
-      margin-left: 0;
-    }
+        nav ul li {
+            background: white;
+            border: 1px solid #000;
+            margin-left: -1px;
+        }
 
-    nav ul li a {
-      display: block;
-      padding: 12px 20px;
-      color: #000;
-      text-decoration: none;
-      transition: background-color 0.3s;
-    }
+        nav ul li:first-child {
+            margin-left: 0;
+        }
 
-    nav ul li a:hover,
-    nav ul li a.active {
-      background-color: #f0f0f0;
-    }
+        nav ul li a {
+            display: block;
+            padding: 12px 20px;
+            color: #000;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
 
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      cursor: pointer;
-      gap: 4px;
-    }
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: #f0f0f0;
+        }
 
-    .hamburger span {
-      width: 25px;
-      height: 2px;
-      background: #000;
-      transition: 0.3s;
-    }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
 
-    /* ----- responsive header ----- */
-    @media (max-width: 768px) {
-      .hamburger {
-        display: flex;
-      }
-      nav ul {
-        display: none;
-      }
-      nav ul.open {
-        display: flex;
-        flex-direction: column;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: white;
-      }
-    }
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: #000;
+            transition: 0.3s;
+        }
 
-    /* ----- White frame around the carousel ----- */
-    .carousel-frame {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;                 /* below header (1000) */
-      padding: 86px 26px 26px 26px;              /* white frame thickness */
-      background: #fff;           /* white frame */
-    }
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
 
-    /* ----- Carousel: light grey background, centered ----- */
-    .carousel {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      background: #FFFFFF;        /* light grey background */
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
+        .page {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
 
-    /* ----- Each slide holds an image at its original size ----- */
-    .carousel .slide {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.8s ease-in-out;
-      will-change: opacity;
-    }
+        .page.active {
+            display: block;
+        }
 
-    .carousel .slide.active {
-      opacity: 1;
-    }
+        /* Home Page */
+        .home-image {
+            width: 100%;
+            height: calc(100vh - 80px);
+            object-fit: cover;
+        }
 
-    /* Image keeps its original dimensions (aspect ratio),
-       is never cropped, and is centered */
-    .carousel .slide img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;        /* preserves original aspect ratio */
-      display: block;
-    }
+        /* Projects Page */
+        .projects-container {
+            background: white;
+            padding: 40px 20px;
+        }
 
-    .hidden {
-      display: none;
-    }
-  </style>
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        /* --- Project item: square image button, no padding --- */
+        .project-item {
+            position: relative;
+            padding: 0;                 /* no padding */
+            border: none;               /* no border */
+            display: block;
+            aspect-ratio: 1 / 1;        /* square */
+            overflow: hidden;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .project-item img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;          /* fills the square */
+            display: block;
+            transition: transform 0.4s ease, filter 0.4s ease;
+        }
+
+        /* Darken image on hover */
+        .project-item:hover img {
+            filter: brightness(0.45);
+            transform: scale(1.03);
+        }
+
+        /* Overlay holding title + intro, shown on hover */
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 24px;
+            color: #fff;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .project-item:hover .project-overlay,
+        .project-item:focus .project-overlay {
+            opacity: 1;
+        }
+
+        .project-overlay h3 {
+            font-size: 22px;
+            margin-bottom: 6px;
+            font-weight: normal;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .project-overlay h4 {
+            font-size: 14px;
+            margin-bottom: 14px;
+            font-weight: normal;
+            opacity: 0.9;
+        }
+
+        .project-overlay p {
+            font-size: 13px;
+            line-height: 1.5;
+            max-width: 90%;
+        }
+
+        .projects-section {
+            margin-bottom: 50px;
+        }
+
+        .projects-section h2 {
+            font-size: 24px;
+            margin-bottom: 30px;
+            font-weight: normal;
+        }
+
+        /* Works Page */
+        .works-container {
+            background: white;
+            padding: 40px 20px;
+        }
+
+        .works-submenu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+            margin-bottom: 40px;
+            border: 1px solid #000;
+        }
+
+        /* CV and Contact Pages */
+        .cv-container,
+        .contact-container {
+            background: white;
+            padding: 40px 20px;
+        }
+
+        .cv-container h1,
+        .contact-container h1 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            font-weight: normal;
+        }
+
+        .cv-container p,
+        .contact-container p {
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: 800px;
+        }
+
+        .text_body{
+            padding:4% 0% 0% 0%;
+        }
+
+        #page_title{
+            padding: 5% 0% 20% 0%;
+            font-weight:normal;
+        }
+
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: white;
+                flex-direction: column;
+                transition: left 0.3s;
+                border-top: 1px solid #eee;
+            }
+
+            nav ul.show {
+                left: 0;
+            }
+
+            nav ul li {
+                border: none;
+                border-bottom: 1px solid #eee;
+                margin: 0;
+            }
+
+            nav ul li a {
+                padding: 20px;
+                font-size: 3em;
+            }
+
+            nav ul li a:hover,
+            nav ul li a.active {
+                background-color: #f0f0f0;
+                font-size: 3em;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
 </head>
+
 <body>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo" > german fernandez cantos</a>
+            <nav>
+                <ul id="nav-menu">
+                    <li> projects </li>
+                    <li><a href="./gefercan_archive.html"> archive </a> </li>
+                    <li><a href="./gefercan_bio.html"> cv bio </a> </li>
+                    <li><a href="./gefercan_contact.html">contact</a> </li>
+                </ul>
+            </nav>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
 
-  <!-- ===== Header (transparent, on top) ===== -->
-  <header>
-    <div class="header-content">
-      <a href="#" class="logo">german fernandez cantos</a>
-      <nav>
-        <ul id="navMenu">
-          <li><a href="gefercan_projects.html">Projects</a></li>
-          <li><a href="gefercan_archive.html">Archive</a></li>
-          <li><a href="gefercan_bio">CV/Bio</a></li>
-          <li><a href="gefercan_contact">Contact</a></li>
-        </ul>
-      </nav>
-      <div class="hamburger" id="hamburger">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-    </div>
-  </header>
+    <main>
+        <!-- Projects Page -->
+        <div id="projects" class="page">
+            <div class="projects-container">
+                <div class="projects-section">
+                    <h1 id="page_title"> Project Dossiers </h1>
+                    <div class="projects-grid">
 
-  <!-- ===== Carousel inside white frame ===== -->
-  <div class="carousel-frame">
-    <div class="carousel" id="carousel">
-      <div class="slide active">
-        <img src="images/big/007.jpg" alt="">
-      </div>
-    </div>
-  </div>
+                        <!-- Project 1 -->
+                        <a class="project-item" href="gefercan_adcf.html" target="_blank">
+                            <img src="images/gefercan_abu_dhabi.png" alt="ID Entity">
+                            <div class="project-overlay">
+                                <h3>ID Entity</h3>
+                                <h4>Cultural Foundation</h4>
+                                <p>This project, developed during the residency at Abu Dhabi Cultural Foundation, consists of a series of digital collages, assemblages and paintings that explore the construction of a new identity as well as an exploration, using the mask as a costume/skin made of make-believe attempts, the makeshift costume of the mask as a performance, the mise en scene while looking for fragmentation and recontextualization using techniques as painting, AR and VR to explore the act of imagemaking from that point of view.</p>
+                            </div>
+                        </a>
 
-  <!-- ===== Plain JS: automatic carousel ===== -->
-  <script>
-    (function() {
-      'use strict';
+                        <!-- Project 2 -->
+                        <a class="project-item" href="gefercan_alserkal.html" target="_blank">
+                            <img src="images/gefercan_alserkal.png" alt="A-B=C">
+                            <div class="project-overlay">
+                                <h3>A-B=C</h3>
+                                <h4>Al Serkal Art Week</h4>
+                                <p>Videoinstallation comissioned by Alserkal Avenue during the 2022 Art Week: "In this work, the eye retains the projected image, even if objects placed before it 'break' its integrity. The will to persevere, the drive to remain, to resist ephemerality—we share this with the image's tumultuous self." (Kevin Jones, curator)</p>
+                            </div>
+                        </a>
 
-      // ============================================================
-      //  TIMING VARIABLE — change this single value to control
-      //  how long each image is displayed (in milliseconds).
-      //  Currently: 2500 ms = 2.5 seconds.
-      // ============================================================
-      const SLIDE_INTERVAL = 2500;
+                        <!-- Project 3 -->
+                        <a class="project-item" href="gefercan_rca_cass.html" target="_blank">
+                            <img src="images/gefercan_roomCreaturesRCA.png" alt="Room Creatures">
+                            <div class="project-overlay">
+                                <h3>Room Creatures</h3>
+                                <h4>RCA CASS</h4>
+                                <p>Videoinstallation, an evolution of the videoprojection, it is a series of videoprojections, developed during the RCA CASS, it expands about different topics such as identity, existence and permanence, using different referents from history as well as reflecting on transient fragility of nature.</p>
+                            </div>
+                        </a>
 
-      // ---------- configuration ----------
-      const IMAGES = [
-        'images/gefercan_journeyman.png',
-        'images/gefercan_retablo.png',
-        'images/gefercan_roomCreaturesRCA.png',
-        'images/gefercan_studio.jpg',
-        'images/gefercan_studio2.jpg',
-        'images/gefercan_wildThings.png',
-        'images/gefercan_draftForAnOpera.png',
-        'images/gefercan_studio3.jpg'
-      ];
+                        <!-- Project 4 -->
+                        <a class="project-item" href="gefercan_opera.html" target="_blank">
+                            <img src="images/gefercan_draftForAnOpera.png" alt="Draft for an Opera">
+                            <div class="project-overlay">
+                                <h3>Draft for an Opera</h3>
+                                <h4>Work in progress</h4>
+                                <p>A masked character travels in an alien enviroment, exploring different sensations and trying to forge new links and made sense of the new experience exploring an imaginary city where the city becomes the world. A mix of fantastic nostalgia of, allegedly, a world without humans. The feeling of catastrophe, chaos and the visual storytelling of traditional illustrations all made an appearance subtly disguised, letting spill some historical references of Peru in particular and LatAm in general.</p>
+                            </div>
+                        </a>
 
-      // ---------- DOM elements ----------
-      const carousel = document.getElementById('carousel');
+                        <!-- Project 5 -->
+                        <a class="project-item" href="gefercan_journeyman.html" target="_blank">
+                            <img src="images/gefercan_journeyman.png" alt="The Journeyman 1 and 2">
+                            <div class="project-overlay">
+                                <h3>The Journeyman 1 and 2</h3>
+                                <h4>FN Designs gallery</h4>
+                                <p>A masked character travels in an alien enviroment, exploring different sensations and trying to forge new links and made sense of the new experience exploring an imaginary city where the city becomes the world. A mix of fantastic nostalgia of, allegedly, a world without humans. The feeling of catastrophe, chaos and the visual storytelling of traditional illustrations all made an appearance subtly disguised, letting spill some historical references of Peru in particular and LatAm in general.</p>
+                            </div>
+                        </a>
 
-      // Remove placeholder slide(s)
-      while (carousel.firstChild) {
-        carousel.removeChild(carousel.firstChild);
-      }
+                        <!-- Project 6 -->
+                        <a class="project-item" href="gefercan_labyrinth.html" target="_blank">
+                            <img src="images/gefercan_retablo.png" alt="Retablo">
+                            <div class="project-overlay">
+                                <h3>Retablo</h3>
+                                <p>A series of small "mise en scene" exploring images of the subconscious from the construction of the identity to the hidden realities of the mind through surrealist scenes. The figures were destroyed after the photography was taken, being the record, the photo used in the collages and assemblages the only thing that remains of the figurines, exploring at the same time the nature of the image as presence and vestige as well as creation and ideation.</p>
+                            </div>
+                        </a>
 
-      // Create slides, each containing an <img> at original size
-      const slides = [];
-      IMAGES.forEach((src, index) => {
-        const slide = document.createElement('div');
-        slide.className = 'slide';
+                        <!-- Project 7 -->
+                        <a class="project-item" href="https://gefercan.github.io/poem1/poem1_index.html" target="_blank">
+                            <img src="images/poemWeb_gefercan.png" alt="Poetic Web">
+                            <div class="project-overlay">
+                                <h3>Poetic Web</h3>
+                                <p>Explorations, via basic computer-generated artworks, of basic abstract form and its combinations of translated numbers and visual aesthetics and digital interpretations of natural forms, exploring the intersection between organic structures and geometric patterns.</p>
+                            </div>
+                        </a>
 
-        const img = document.createElement('img');
-        img.src = src;
-        img.alt = '';
-        // Prevent drag on images
-        img.draggable = false;
+                        <!-- Project 8 -->
+                        <a class="project-item" href="https://www.behance.net/gallery/69450235/Illustrated-posters-Creatures.pdf" target="_self">
+                            <img src="images/gefercan_zoomorphic.png" alt="Zoomorphic anthropomorphic">
+                            <div class="project-overlay">
+                                <h3>Zoomorphic anthropomorphic</h3>
+                                <p>A proposal for urban interventions. Traditional and digital interpretations of natural forms, exploring the intersection between organic structures and geometric patterns.</p>
+                            </div>
+                        </a>
 
-        slide.appendChild(img);
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
 
-        if (index === 0) {
-          slide.classList.add('active');
+    <script>
+        // Navigation functions
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => link.classList.remove('active'));
+
+            document.getElementById('nav-menu').classList.remove('show');
         }
 
-        carousel.appendChild(slide);
-        slides.push(slide);
-      });
-
-      // ---------- carousel logic ----------
-      let currentIndex = 0;
-      const totalSlides = slides.length;
-      let intervalId = null;
-
-      function goToSlide(index) {
-        index = (index + totalSlides) % totalSlides;
-        slides[currentIndex].classList.remove('active');
-        currentIndex = index;
-        slides[currentIndex].classList.add('active');
-      }
-
-      function nextSlide() {
-        goToSlide(currentIndex + 1);
-      }
-
-      function startCarousel() {
-        if (intervalId) {
-          clearInterval(intervalId);
+        function toggleMenu() {
+            const navMenu = document.getElementById('nav-menu');
+            navMenu.classList.toggle('show');
         }
-        intervalId = setInterval(nextSlide, SLIDE_INTERVAL);
-      }
 
-      startCarousel();
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const nav = document.querySelector('nav');
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.getElementById('nav-menu');
 
-      // Pause on hover / focus loss
-      carousel.addEventListener('mouseenter', function() {
-        if (intervalId) {
-          clearInterval(intervalId);
-          intervalId = null;
-        }
-      });
-
-      carousel.addEventListener('mouseleave', function() {
-        if (!intervalId) {
-          startCarousel();
-        }
-      });
-
-      window.addEventListener('blur', function() {
-        if (intervalId) {
-          clearInterval(intervalId);
-          intervalId = null;
-        }
-      });
-
-      window.addEventListener('focus', function() {
-        if (!intervalId) {
-          startCarousel();
-        }
-      });
-
-      // Preload images
-      IMAGES.forEach(src => {
-        const img = new Image();
-        img.src = src;
-      });
-
-      // Expose API for debugging
-      window.__carousel = {
-        goToSlide: goToSlide,
-        nextSlide: nextSlide,
-        start: startCarousel,
-        slides: slides,
-        getCurrentIndex: () => currentIndex
-      };
-
-      // ---------- Hamburger menu toggle ----------
-      const hamburger = document.getElementById('hamburger');
-      const navMenu = document.getElementById('navMenu');
-      hamburger.addEventListener('click', function() {
-        navMenu.classList.toggle('open');
-      });
-
-    })();
-  </script>
-
+            if (!nav.contains(e.target) && !hamburger.contains(e.target)) {
+                navMenu.classList.remove('show');
+            }
+        });
+    </script>
 </body>
 </html>
