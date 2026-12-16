@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>German Fernandez | Infographics | Illustration | Design</title>
+  <style>
+    /* ----- global reset & base ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #000;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      color: #fff;
+      overflow: hidden;           /* no scroll, full screen carousel */
+      height: 100vh;
+      width: 100vw;
+      position: relative;
+    }
+
+    /* ----- full screen carousel container ----- */
+    .carousel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .carousel .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out;
+      will-change: opacity;
+    }
+
+    .carousel .slide.active {
+      opacity: 1;
+    }
+
+    /* ----- overlay content (header / navigation) ----- */
+    .overlay {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5rem 2rem;
+      pointer-events: none;       /* let clicks pass to carousel if needed, but nav has pointer-events auto */
+    }
+
+    /* every direct child of overlay gets pointer-events back */
+    .overlay > * {
+      pointer-events: auto;
+    }
+
+    /* ----- header blocks ----- */
+    .header {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .franja1, .franja2 {
+      height: 0.25rem;
+      background: rgba(255, 255, 255, 0.2);
+      width: 100%;
+      margin: 0.5rem 0;
+    }
+
+    .franja3 h1 {
+      font-size: 2.5rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 0 20px rgba(0,0,0,0.8);
+      margin: 0.5rem 0;
+      color: #fff;
+    }
+
+    .franja4 {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 0.5rem 0;
+    }
+
+    .bloque1, .bloque2, .bloque3 {
+      flex: 1 1 150px;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 0.75rem 0;
+      text-align: center;
+      transition: background 0.2s;
+    }
+
+    .bloque1:hover, .bloque2:hover, .bloque3:hover {
+      background: rgba(0, 0, 0, 0.75);
+    }
+
+    .bloque1 a, .bloque2 a, .bloque3 a {
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .bloque1 h2, .bloque2 h2, .bloque3 h2 {
+      font-size: 1.25rem;
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    /* ----- thumbnail / icon row (franja5) ----- */
+    .franja5 {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+
+    .imagen18 {
+      width: 3rem;
+      height: 3rem;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    .imagen18:hover {
+      background: rgba(255,255,255,0.35);
+    }
+
+    .imagen18 a {
+      display: block;
+      width: 100%;
+      height: 100%;
+      text-decoration: none;
+      color: transparent;
+    }
+
+    /* ----- subtitle ----- */
+    .franja6 {
+      margin: 0.5rem 0;
+    }
+
+    .franja6 h3 {
+      font-size: 1rem;
+      font-weight: 300;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.8);
+      text-shadow: 0 0 10px #000;
+    }
+
+    /* ----- bottom navigation (blog / contact) ----- */
+    .franja7 {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-start;
+      margin: 0.5rem 0;
+    }
+
+    .bloque4, .bloque5 {
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 0.6rem 1.5rem;
+      transition: background 0.2s;
+    }
+
+    .bloque4:hover, .bloque5:hover {
+      background: rgba(0,0,0,0.8);
+    }
+
+    .bloque4 a, .bloque5 a {
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .bloque4 h2, .bloque5 h2 {
+      font-size: 1rem;
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    /* ----- footer / foot ----- */
+    .foot {
+      height: 2rem;
+      width: 100%;
+    }
+
+    /* ----- responsive adjustments ----- */
+    @media (max-width: 768px) {
+      .overlay {
+        padding: 1rem;
+      }
+      .franja3 h1 {
+        font-size: 1.8rem;
+      }
+      .franja4 {
+        flex-direction: column;
+      }
+      .bloque1, .bloque2, .bloque3 {
+        flex: 1 1 auto;
+      }
+      .franja7 {
+        flex-wrap: wrap;
+      }
+      .imagen18 {
+        width: 2.5rem;
+        height: 2.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .franja3 h1 {
+        font-size: 1.4rem;
+      }
+      .franja6 h3 {
+        font-size: 0.85rem;
+      }
+      .bloque4 h2, .bloque5 h2 {
+        font-size: 0.85rem;
+      }
+      .franja5 {
+        gap: 0.3rem;
+      }
+      .imagen18 {
+        width: 2rem;
+        height: 2rem;
+      }
+    }
+
+    /* hidden preload helper (unused, but kept for reference) */
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Full screen background carousel ===== -->
+  <div class="carousel" id="carousel">
+    <!-- slides will be injected via JS, but we can put placeholders to avoid flash -->
+    <div class="slide active" style="background-image: url('images/big/007.jpg');"></div>
+    <!-- other slides will be added by script -->
+  </div>
+
+  <!-- ===== Overlay content ===== -->
+  <div class="overlay">
+
+    <!-- header region -->
+    <div class="header">
+      <div class="franja1">&nbsp;</div>
+      <div class="franja3">
+        <h1>German Fernandez</h1>
+      </div>
+      <div class="franja4">
+        <div class="bloque1"><a href="html/infographic1.html"><h2>infographics</h2></a></div>
+        <div class="bloque2"><a href="html/illustration1.html"><h2>illustrations</h2></a></div>
+        <div class="bloque3"><a href="html/other1.html"><h2>other works</h2></a></div>
+      </div>
+      <div class="franja5">
+        <div class="imagen18"><a href="infographic1.html"><h4>&nbsp;</h4></a></div>
+        <div class="imagen18"><a href="illlustration1.html"><h4>&nbsp;</h4></a></div>
+        <div class="imagen18"><a href="index.html#contact"><h4>&nbsp;</h4></a></div>
+        <div class="imagen18"><a href="infographic1.html"><h4>&nbsp;</h4></a></div>
+        <div class="imagen18"><a href="illustration1.html"><h4>&nbsp;</h4></a></div>
+        <div class="imagen18"><a href="index.html#contact"><h4>&nbsp;</h4></a></div>
+      </div>
+      <div class="franja6">
+        <h3>Portfolio of visual works <br/>(1999-2012)</h3>
+      </div>
+      <div class="franja7">
+        <div class="bloque4"><a href="http://blogdegermanfernandez.blogspot.com"><h2>blog</h2></a></div>
+        <div class="bloque5"><a href="illustration1.html"><h2>contact</h2></a></div>
+      </div>
+      <div class="franja2">&nbsp;</div>
+    </div>
+
+    <!-- empty foot spacer -->
+    <div class="foot"></div>
+
+  </div>
+
+  <!-- ===== Plain JS: full screen automatic carousel ===== -->
+  <script>
+    (function() {
+      'use strict';
+
+      // ---------- configuration ----------
+      const IMAGES = [
+        'images/big/007.jpg',
+        'images/big/027.jpg',
+        'images/big/025.jpg',
+        'images/big/004.jpg',
+        'images/big/005.jpg',
+        'images/big/003.jpg',
+        'images/big/001.jpg',
+        'images/big/008.jpg',
+        'images/big/021.jpg',
+        'images/big/026.jpg',
+        'images/big/023.jpg'
+      ];
+
+      const FADE_DURATION = 800;       // ms, matches CSS transition
+      const SLIDE_INTERVAL = 4000;     // ms between slides
+
+      // ---------- DOM elements ----------
+      const carousel = document.getElementById('carousel');
+
+      // If there is already a placeholder slide (from HTML), remove it
+      // so we can create all slides dynamically.
+      while (carousel.firstChild) {
+        carousel.removeChild(carousel.firstChild);
+      }
+
+      // Create slides for each image
+      const slides = [];
+      IMAGES.forEach((src, index) => {
+        const slide = document.createElement('div');
+        slide.className = 'slide';
+        // Set background image directly
+        slide.style.backgroundImage = `url('${src}')`;
+
+        // First slide starts as active
+        if (index === 0) {
+          slide.classList.add('active');
+        }
+
+        carousel.appendChild(slide);
+        slides.push(slide);
+      });
+
+      // ---------- carousel logic ----------
+      let currentIndex = 0;
+      const totalSlides = slides.length;
+      let intervalId = null;
+
+      // Function to go to a specific slide index
+      function goToSlide(index) {
+        // Normalize index (allow wrap-around)
+        index = (index + totalSlides) % totalSlides;
+
+        // Remove active class from current slide
+        slides[currentIndex].classList.remove('active');
+
+        // Set new current index
+        currentIndex = index;
+
+        // Add active class to new slide
+        slides[currentIndex].classList.add('active');
+      }
+
+      // Advance to next slide
+      function nextSlide() {
+        goToSlide(currentIndex + 1);
+      }
+
+      // Start automatic sliding
+      function startCarousel() {
+        if (intervalId) {
+          clearInterval(intervalId);
+        }
+        intervalId = setInterval(nextSlide, SLIDE_INTERVAL);
+      }
+
+      // Start the carousel
+      startCarousel();
+
+      // Optional: pause on hover for better UX (only if overlay doesn't block)
+      // But overlay covers whole screen with pointer-events: none on container
+      // and auto on children, so hovering over overlay children pauses.
+      // We can attach listeners to carousel itself; overlay children are above,
+      // so let's listen on the carousel and also on the overlay container.
+      // Actually, we want to pause when user interacts with any overlay element,
+      // but not pause when hovering carousel background? Simpler: pause on
+      // mouseenter on carousel, resume on mouseleave. Since overlay sits on top
+      // but has pointer-events: none except for its children, mouse events on
+      // carousel still fire when hovering over background (which is the carousel itself).
+      // But if the mouse is over a link, the carousel's mouseenter might still trigger.
+      // That's fine—we want to pause when user is exploring the UI.
+
+      carousel.addEventListener('mouseenter', function() {
+        if (intervalId) {
+          clearInterval(intervalId);
+          intervalId = null;
+        }
+      });
+
+      carousel.addEventListener('mouseleave', function() {
+        if (!intervalId) {
+          startCarousel();
+        }
+      });
+
+      // Also pause when the window loses focus (optional)
+      window.addEventListener('blur', function() {
+        if (intervalId) {
+          clearInterval(intervalId);
+          intervalId = null;
+        }
+      });
+
+      window.addEventListener('focus', function() {
+        if (!intervalId) {
+          startCarousel();
+        }
+      });
+
+      // ---------- Preload images for smoother transitions (optional) ----------
+      // The browser will cache them as they are set as background images.
+      // We can also create Image objects to force preload.
+      IMAGES.forEach(src => {
+        const img = new Image();
+        img.src = src;
+      });
+
+      // Expose a simple API for debugging (optional)
+      window.__carousel = {
+        goToSlide: goToSlide,
+        nextSlide: nextSlide,
+        start: startCarousel,
+        slides: slides,
+        getCurrentIndex: () => currentIndex
+      };
+
+    })();
+  </script>
+
+  <!-- no external scripts, no jQuery, no extra CSS files -->
+</body>
+</html>
