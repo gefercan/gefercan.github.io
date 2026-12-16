@@ -22,40 +22,12 @@
       position: relative;
     }
 
-    /* ----- full screen carousel container ----- */
-    .carousel {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-    }
-
-    .carousel .slide {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-      opacity: 0;
-      transition: opacity 0.8s ease-in-out;
-      will-change: opacity;
-    }
-
-    .carousel .slide.active {
-      opacity: 1;
-    }
-
-    /* ----- Header (unchanged from your spec) ----- */
+    /* ----- Header (no background, above carousel) ----- */
     header {
       position: fixed;
       top: 0;
       width: 100%;
-      background: white;
+      background: transparent;
       z-index: 1000;
       padding: 20px;
     }
@@ -137,206 +109,42 @@
       }
     }
 
-    /* ----- overlay content (existing header/nav) ----- */
-    .overlay {
+    /* ----- Full screen carousel with white frame ----- */
+    .carousel-frame {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;                 /* below header (1000) */
+      padding: 16px;              /* white frame thickness */
+      background: #fff;           /* white frame */
+    }
+
+    .carousel {
       position: relative;
-      z-index: 10;
       width: 100%;
       height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 1.5rem 2rem;
-      pointer-events: none;
+      overflow: hidden;
+      background: #000;
     }
 
-    .overlay > * {
-      pointer-events: auto;
-    }
-
-    /* ----- header blocks (original German Fernandez layout) ----- */
-    .header-block {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding-top: 90px; /* space for fixed header */
-    }
-
-    .franja1, .franja2 {
-      height: 0.25rem;
-      background: rgba(255, 255, 255, 0.2);
-      width: 100%;
-      margin: 0.5rem 0;
-    }
-
-    .franja3 h1 {
-      font-size: 2.5rem;
-      font-weight: 300;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      text-shadow: 0 0 20px rgba(0,0,0,0.8);
-      margin: 0.5rem 0;
-      color: #fff;
-    }
-
-    .franja4 {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin: 0.5rem 0;
-    }
-
-    .bloque1, .bloque2, .bloque3 {
-      flex: 1 1 150px;
-      background: rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(255,255,255,0.25);
-      padding: 0.75rem 0;
-      text-align: center;
-      transition: background 0.2s;
-    }
-
-    .bloque1:hover, .bloque2:hover, .bloque3:hover {
-      background: rgba(0, 0, 0, 0.75);
-    }
-
-    .bloque1 a, .bloque2 a, .bloque3 a {
-      text-decoration: none;
-      color: #fff;
-    }
-
-    .bloque1 h2, .bloque2 h2, .bloque3 h2 {
-      font-size: 1.25rem;
-      font-weight: 300;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-    }
-
-    .franja5 {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.5rem;
-      margin: 0.75rem 0;
-    }
-
-    .imagen18 {
-      width: 3rem;
-      height: 3rem;
-      background: rgba(255,255,255,0.15);
-      border: 1px solid rgba(255,255,255,0.4);
-      border-radius: 4px;
-      transition: background 0.2s;
-    }
-
-    .imagen18:hover {
-      background: rgba(255,255,255,0.35);
-    }
-
-    .imagen18 a {
-      display: block;
+    .carousel .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
-      text-decoration: none;
-      color: transparent;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out;
+      will-change: opacity;
     }
 
-    .franja6 {
-      margin: 0.5rem 0;
-    }
-
-    .franja6 h3 {
-      font-size: 1rem;
-      font-weight: 300;
-      letter-spacing: 1px;
-      color: rgba(255,255,255,0.8);
-      text-shadow: 0 0 10px #000;
-    }
-
-    .franja7 {
-      display: flex;
-      gap: 1rem;
-      justify-content: flex-start;
-      margin: 0.5rem 0;
-    }
-
-    .bloque4, .bloque5 {
-      background: rgba(0,0,0,0.5);
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(255,255,255,0.25);
-      padding: 0.6rem 1.5rem;
-      transition: background 0.2s;
-    }
-
-    .bloque4:hover, .bloque5:hover {
-      background: rgba(0,0,0,0.8);
-    }
-
-    .bloque4 a, .bloque5 a {
-      text-decoration: none;
-      color: #fff;
-    }
-
-    .bloque4 h2, .bloque5 h2 {
-      font-size: 1rem;
-      font-weight: 300;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-    }
-
-    .foot {
-      height: 2rem;
-      width: 100%;
-    }
-
-    /* ----- responsive adjustments ----- */
-    @media (max-width: 768px) {
-      .overlay {
-        padding: 1rem;
-      }
-      .franja3 h1 {
-        font-size: 1.8rem;
-      }
-      .franja4 {
-        flex-direction: column;
-      }
-      .bloque1, .bloque2, .bloque3 {
-        flex: 1 1 auto;
-      }
-      .franja7 {
-        flex-wrap: wrap;
-      }
-      .imagen18 {
-        width: 2.5rem;
-        height: 2.5rem;
-      }
-      .header-block {
-        padding-top: 70px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .franja3 h1 {
-        font-size: 1.4rem;
-      }
-      .franja6 h3 {
-        font-size: 0.85rem;
-      }
-      .bloque4 h2, .bloque5 h2 {
-        font-size: 0.85rem;
-      }
-      .franja5 {
-        gap: 0.3rem;
-      }
-      .imagen18 {
-        width: 2rem;
-        height: 2rem;
-      }
-      .header-block {
-        padding-top: 60px;
-      }
+    .carousel .slide.active {
+      opacity: 1;
     }
 
     .hidden {
@@ -346,7 +154,7 @@
 </head>
 <body>
 
-  <!-- ===== New fixed header (white) ===== -->
+  <!-- ===== Header (transparent, on top) ===== -->
   <header>
     <div class="header-content">
       <a href="#" class="logo">German Fernandez</a>
@@ -367,44 +175,11 @@
     </div>
   </header>
 
-  <!-- ===== Full screen background carousel ===== -->
-  <div class="carousel" id="carousel">
-    <div class="slide active" style="background-image: url('images/big/007.jpg');"></div>
-  </div>
-
-  <!-- ===== Overlay content (original German Fernandez layout) ===== -->
-  <div class="overlay">
-
-    <div class="header-block">
-      <div class="franja1">&nbsp;</div>
-      <div class="franja3">
-        <h1>German Fernandez</h1>
-      </div>
-      <div class="franja4">
-        <div class="bloque1"><a href="html/infographic1.html"><h2>infographics</h2></a></div>
-        <div class="bloque2"><a href="html/illustration1.html"><h2>illustrations</h2></a></div>
-        <div class="bloque3"><a href="html/other1.html"><h2>other works</h2></a></div>
-      </div>
-      <div class="franja5">
-        <div class="imagen18"><a href="infographic1.html"><h4>&nbsp;</h4></a></div>
-        <div class="imagen18"><a href="illlustration1.html"><h4>&nbsp;</h4></a></div>
-        <div class="imagen18"><a href="index.html#contact"><h4>&nbsp;</h4></a></div>
-        <div class="imagen18"><a href="infographic1.html"><h4>&nbsp;</h4></a></div>
-        <div class="imagen18"><a href="illustration1.html"><h4>&nbsp;</h4></a></div>
-        <div class="imagen18"><a href="index.html#contact"><h4>&nbsp;</h4></a></div>
-      </div>
-      <div class="franja6">
-        <h3>Portfolio of visual works <br/>(1999-2012)</h3>
-      </div>
-      <div class="franja7">
-        <div class="bloque4"><a href="http://blogdegermanfernandez.blogspot.com"><h2>blog</h2></a></div>
-        <div class="bloque5"><a href="illustration1.html"><h2>contact</h2></a></div>
-      </div>
-      <div class="franja2">&nbsp;</div>
+  <!-- ===== Full screen carousel inside white frame ===== -->
+  <div class="carousel-frame">
+    <div class="carousel" id="carousel">
+      <div class="slide active" style="background-image: url('images/big/007.jpg');"></div>
     </div>
-
-    <div class="foot"></div>
-
   </div>
 
   <!-- ===== Plain JS: full screen automatic carousel ===== -->
@@ -433,8 +208,6 @@
         'images/big/026.jpg',
         'images/big/023.jpg'
       ];
-
-      const FADE_DURATION = 800; // ms, matches CSS transition
 
       // ---------- DOM elements ----------
       const carousel = document.getElementById('carousel');
