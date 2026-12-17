@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="last-modified" content="Thu, 11 May 2025 19:11:42 GMT">
+    <meta name="description" content="Paintings and other works from this peruvian artist and designer/ Ilustraciones, infografias y otros trabajos de este disenador peruano.">
+    <meta name="keywords" content="Illustration, Infographics, Information graphics, Information design, design, art, artist, draughtsman, concept art, Painting, drawing, Infografia, Arte, Fine arts,contemporary art, contemporary design, peruvian artist, latin-american artist, identity, self-expression, information design dubai,illustration dubai, gefercan, first peruvian artist in Dubai, dibujo, pintura, pintura contemporanea, arte contemporaneo, infografia, arte, art, concept, idea, expression, gefercan, videoart, videoimage, dibujo, bocetti, acrylic painting, peru, visual thinking, visual art,peru art, creation, creator">
+<!--here comes og tags for google verification-->
+    <meta name="author" content="German Fernandez, gefercan">
+    <meta name="copyright" content="© 2000-2026 german fernandez">
+    <meta charset="utf-8">
+    <meta name="HandheldFriendly" content="True">
+<!--here comes og tags for social media-->
+    <meta property="og:title" content="german fernandez cantos, portfolio">
+    <meta property="og:site_name" content="german-fernandez.com">
+    <meta property="og:description" content="Illustration, infographics and design//ilustración, infografía y diseño">
+    <meta property="og:url" content="http://www.german-fernandez.com">
+    <meta property="og:image" content="http://www.german-fernandez.com/images/fondo_elephant_1073.jpg">
+    <meta name="twitter:title" content="German Fernandez Cantos, portfolio ">
+    <meta name="twitter:description" content=" Illustration, infographics and design// ilustración, infografía y diseño">
+    <meta name="twitter:image" content="http://www.german-fernandez.com/images/fondo_elephant_1073.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <title> gefercan </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #000;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: white;
+            z-index: 1000;
+            padding: 20px;
+            /*-----------border-bottom: 1px solid #eee;--------*/
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: normal;
+            color: #000;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0;
+        }
+
+        nav ul li {
+            background: white;
+            border: 1px solid #000;
+            margin-left: -1px;
+        }
+
+        nav ul li:first-child {
+            margin-left: 0;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 12px 20px;
+            color: #000;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: #f0f0f0;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: #000;
+            transition: 0.3s;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+
+        .page {
+    
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Home Page */
+        .home-image {
+            width: 100%;
+            height: calc(100vh - 80px);
+            object-fit: cover;
+        }
+
+        /* Projects Page */
+        .projects-container {
+            background: white;
+            padding: 40px 20px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .project-item {
+            padding: 20px 0px 20px 0px;
+            border-width: 1px 0px 0px 0px;
+            border-style: solid;
+            border-color: #eee;
+        }
+
+        .project-item h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+            font-weight: normal;
+        }
+
+		.project-item h4 {
+            font-size: 15px;
+            margin-bottom: 15px;
+            font-weight: normal;
+        }
+
+        .project-item p {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .projects-section {
+            margin-bottom: 50px;
+        }
+
+        .projects-section h2 {
+            font-size: 24px;
+            margin-bottom: 30px;
+            font-weight: normal;
+        }
+
+        /* Works Page */
+        .works-container {
+            background: white;
+            padding: 40px 20px;
+        }
+
+        .works-submenu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+            margin-bottom: 40px;
+            border: 1px solid #000;
+        }
+
+
+        /* CV and Contact Pages */
+        .cv-container,
+        .contact-container {
+            background: white;
+            padding: 40px 20px;
+        }
+
+        .cv-container h1,
+        .contact-container h1 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            font-weight: normal;
+        }
+
+        .cv-container p,
+        .contact-container p {
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: 800px;
+        }
+
+
+		.text_body{
+			padding:4% 0% 0% 0%;
+		}
+
+		#page_title{
+			padding: 5% 0% 20% 0%;
+			font-weight:normal;
+		}
+        
+        
+            /* ===== Writings: sidebar filters + toolbar (same look as archive) ===== */
+        .texts-container {
+            background: white;
+            padding: 40px 20px;
+        }
+
+        .texts-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .texts-sidebar {
+            position: sticky;
+            top: 110px;
+            max-height: calc(100vh - 130px);
+            overflow-y: auto;
+            border-top: 1px solid #000;
+            padding-top: 16px;
+        }
+
+        .texts-sidebar-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .texts-filters {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .texts-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .texts-field select,
+        .texts-field input {
+            font-family: inherit;
+            font-size: 14px;
+            color: #000;
+            padding: 6px 8px;
+            width: 100%;
+            border: 1px solid #000;
+            border-radius: 0;
+            background: #fff;
+        }
+
+        .texts-reset,
+        .texts-filter-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: #fff;
+            border: 1px solid #000;
+            padding: 8px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            color: #000;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .texts-reset:hover,
+        .texts-filter-toggle:hover {
+            background-color: #f0f0f0;
+        }
+
+        .texts-filter-toggle {
+            display: none;
+        }
+
+        .texts-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 20px;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #000;
+        }
+
+        .texts-toolbar-left {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .texts-toolbar h1 {
+            font-size: 24px;
+            font-weight: normal;
+        }
+
+        .texts-count {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .texts-sort {
+            flex-direction: row;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .texts-sort select {
+            width: auto;
+        }
+
+
+        /* ===== Writings list: one entry over another, in table manner ===== */
+        .texts-list-head,
+        .text-row {
+            display: grid;
+            grid-template-columns: 110px 1fr 32px;
+            gap: 24px;
+        }
+
+        .texts-list-head {
+            font-size: 12px;
+            color: #666;
+            padding: 10px 8px;
+            border-bottom: 1px solid #000;
+        }
+
+        .text-row {
+            padding: 20px 8px;
+            border-bottom: 1px solid #eee;
+            color: #000;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        a.text-row:hover,
+        a.text-row:focus-visible {
+            background-color: #f0f0f0;
+            outline: none;
+        }
+
+        .text-date {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .text-date .text-year {
+            display: block;
+            font-size: 16px;
+            color: #000;
+        }
+
+        .text-title {
+            font-size: 18px;
+            font-weight: normal;
+            line-height: 1.3;
+        }
+
+        .text-subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-top: 2px;
+        }
+		
+        /* Preview: first three lines only */
+        .text-preview {
+            margin-top: 8px;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #333;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .text-go {
+            align-self: center;
+            width: 24px;
+            overflow: hidden;
+            color: #666;
+        }
+
+        .texts-empty {
+            padding: 40px 8px;
+            color: #666;
+        }
+
+
+
+		
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: white;
+                flex-direction: column;
+                transition: left 0.3s;
+                border-top: 1px solid #eee;
+            }
+
+            nav ul.show {
+                left: 0;
+            }
+
+            nav ul li {
+                border: none;
+                border-bottom: 1px solid #eee;
+                margin: 0;
+            }
+
+            nav ul li a {
+                padding: 20px;
+				font-size:3em;
+            }
+
+
+        	nav ul li a:hover,
+        	nav ul li a.active {
+            background-color: #f0f0f0;font-size:3em;
+        }
+
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+             /* ===== Mobile ===== */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: white;
+                flex-direction: column;
+                transition: left 0.3s;
+                border-top: 1px solid #eee;
+            }
+
+            nav ul.show {
+                left: 0;
+            }
+
+            nav ul li {
+                border: none;
+                border-bottom: 1px solid #eee;
+                margin: 0;
+            }
+
+            nav ul li a {
+                padding: 20px;
+                font-size: 3em;
+            }
+
+            .texts-container {
+                padding: 24px 0;
+            }
+
+            .texts-layout {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .texts-sidebar {
+                position: static;
+                max-height: none;
+                display: none;
+                padding-bottom: 20px;
+                margin-bottom: 20px;
+                border-bottom: 1px solid #000;
+            }
+
+            .texts-sidebar.open {
+                display: block;
+            }
+
+            .texts-filter-toggle {
+                display: inline-flex;
+            }
+
+            .texts-sort {
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+            }
+
+            .texts-sort select {
+                width: 100%;
+            }
+
+            .texts-list-head {
+                display: none;
+            }
+
+            .text-row {
+                grid-template-columns: 1fr 24px;
+                gap: 4px 12px;
+                padding: 18px 0;
+            }
+
+            .text-date {
+                grid-column: 1 / -1;
+            }
+
+            .text-date .text-year {
+                display: inline;
+                font-size: 12px;
+                color: #666;
+            }
+        }
+	  	
+        
+    </style>
+</head>
+
+
+
+
+
+
+
+
+<body>
+    <header>
+        <div class="header-content">
+            <a href="./index.html" class="logo" > /// german fernandez cantos</a>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="./gefercan_projects.html"> projects </a>  </li>
+                    <li><a href="./gefercan_archive.html"> archive </a> </li>
+                    <li> writings </li>
+                    <li><a href="./gefercan_bio.html"> cv bio </a> </li>
+                    <li><a href="./gefercan_contact.html">contact</a> </li>                  
+                </ul>
+            </nav>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+
+
+  <main>
+        <div class="page">
+
+            <h1 id="page_title"> Writings et al. </h1>
+            <div class="texts-container">
+                <div class="texts-layout">
+
+                    <!-- Filters sidebar -->
+                    <aside class="texts-sidebar" id="texts-sidebar">
+                        <div class="texts-sidebar-head">
+                            <span class="material-symbols-outlined">tune</span> filters
+                        </div>
+                        <div class="texts-filters">
+                            <label class="texts-field">search
+                                <input type="search" id="texts-search" placeholder="title, words…" oninput="setSearch(this.value)">
+                            </label>
+                            <label class="texts-field">year
+                                <select id="texts-year" onchange="setYear(this.value)">
+                                    <option value="">all</option>
+                                </select>
+                            </label>
+                            <button class="texts-reset" onclick="resetTextFilters()">clear filters</button>
+                        </div>
+                    </aside>
+
+                    <div class="texts-main">
+                        <div class="texts-toolbar">
+                            <div class="texts-toolbar-left">
+                                <button class="texts-filter-toggle" onclick="toggleTextFilters()">
+                                    <span class="material-symbols-outlined">tune</span> filters
+                                </button>
+                                
+                                <span class="texts-count" id="texts-count"></span>
+                            </div>
+                            <label class="texts-field texts-sort">
+                                <span class="material-symbols-outlined">sort</span>
+                                <select id="texts-sort" onchange="setSort(this.value)" aria-label="sort by">
+                                    <option value="date-desc" selected>chronological (newest first)</option>
+                                    <option value="date-asc">chronological (oldest first)</option>
+                                    <option value="title-asc">alphabetical (A–Z)</option>
+                                    <option value="title-desc">alphabetical (Z–A)</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <div class="texts-list-head" aria-hidden="true">
+                            <span>date</span>
+                            <span>title / preview</span>
+                            <span></span>
+                        </div>
+                        <div class="texts-list" id="texts-list">
+                            <!-- Entries are generated from TEXTS by JavaScript -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+     
+       
+
+
+     
+   <script>
+        // ===== TEXTS =====
+        // One entry per text. Fields:
+        //   title     the text's title
+        //   subtitle  optional
+        //   date      "YYYY-MM-DD" (or "YYYY-MM", or just "YYYY")
+        //   url       its page, e.g. "./text_01.html". A link starting with http (Substack, Medium…)
+        //             opens in a new tab. Leave "" while the page doesn't exist yet.
+        //   preview   the opening of the text; only the first three lines are shown
+        const TEXTS = [
+            {
+                title: "Text title 01",
+                subtitle: "A subtitle for the first text",
+                date: "2026-11-20",
+                url: "./text_01.html",
+                preview: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla. Maecenas faucibus mollis interdum. Vestibulum id ligula porta felis euismod semper."
+            },
+            {
+                title: "Sample text 02",
+                subtitle: "",
+                date: "2025-06-03",
+                url: "",
+                preview: "Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Nullam quis risus eget urna mollis ornare vel eu leo. Aenean lacinia bibendum nulla sed consectetur. Curabitur blandit tempus porttitor. Etiam porta sem malesuada magna mollis euismod. Nulla vitae elit libero, a pharetra augue."
+            },
+            {
+                title: "Sample text 03",
+                subtitle: "Notes on a subtitle",
+                date: "2024-09-15",
+                url: "",
+                preview: "Donec sed odio dui. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Sed posuere consectetur est at lobortis."
+            },
+            {
+                title: "Another sample text 04",
+                subtitle: "",
+                date: "2024-02-01",
+                url: "",
+                preview: "Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Maecenas sed diam eget risus varius blandit sit amet non magna. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit."
+            },
+            {
+                title: "Sample text 05",
+                subtitle: "",
+                date: "2023-07",
+                url: "",
+                preview: "Etiam porta sem malesuada magna mollis euismod. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Nullam id dolor id nibh ultricies vehicula ut id elit. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum."
+            },
+            {
+                title: "Sample text 06",
+                subtitle: "",
+                date: "2022",
+                url: "",
+                preview: "Vestibulum id ligula porta felis euismod semper. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Maecenas faucibus mollis interdum."
+            }
+        ];
+
+        // ===== Writings list =====
+        const textsState = { sort: 'date-desc', year: '', search: '' };
+        const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+        function escapeHtml(value) {
+            return String(value == null ? '' : value)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        // "2026-11-20" -> { year: "2026", label: "20 Nov", sortKey: "2026-11-20" }
+        function parseDate(value) {
+            const [y = '', m = '', d = ''] = String(value || '').trim().split('-');
+            const month = MONTHS[parseInt(m, 10) - 1] || '';
+            const day = parseInt(d, 10) || '';
+            return {
+                year: y,
+                label: [day, month].filter(Boolean).join(' '),
+                sortKey: [y || '0000', m.padStart(2, '0') || '00', String(d).padStart(2, '0') || '00'].join('-')
+            };
+        }
+
+        function buildYearFilter() {
+            const years = [...new Set(TEXTS.map(t => parseDate(t.date).year).filter(Boolean))].sort((a, b) => b - a);
+            document.getElementById('texts-year').innerHTML = '<option value="">all</option>' + years.map(y => {
+                const count = TEXTS.filter(t => parseDate(t.date).year === y).length;
+                return `<option value="${y}">${y} (${count})</option>`;
+            }).join('');
+        }
+
+        function getVisibleTexts() {
+            const query = textsState.search.trim().toLowerCase();
+            const list = TEXTS.filter(text => {
+                if (textsState.year && parseDate(text.date).year !== textsState.year) return false;
+                if (!query) return true;
+                return [text.title, text.subtitle, text.preview].join(' ').toLowerCase().includes(query);
+            });
+
+            const byTitle = (a, b) => a.title.localeCompare(b.title, 'es', { sensitivity: 'base' });
+            const byDate = (a, b) => parseDate(a.date).sortKey.localeCompare(parseDate(b.date).sortKey);
+            const sorters = {
+                'date-desc': (a, b) => byDate(b, a) || byTitle(a, b),
+                'date-asc': (a, b) => byDate(a, b) || byTitle(a, b),
+                'title-asc': (a, b) => byTitle(a, b) || byDate(b, a),
+                'title-desc': (a, b) => byTitle(b, a) || byDate(b, a)
+            };
+            return list.sort(sorters[textsState.sort]);
+        }
+
+        function renderTexts() {
+            const list = getVisibleTexts();
+            const container = document.getElementById('texts-list');
+
+            document.getElementById('texts-count').textContent =
+                list.length === TEXTS.length ? `${TEXTS.length} texts` : `${list.length} of ${TEXTS.length} texts`;
+
+            if (!list.length) {
+                container.innerHTML = '<p class="texts-empty">No texts match these filters.</p>';
+                return;
+            }
+
+            container.innerHTML = list.map(text => {
+                const date = parseDate(text.date);
+                const external = /^https?:\/\//i.test(text.url || '');
+                const inner = `
+                    <div class="text-date">
+                        <span class="text-year">${escapeHtml(date.year)}</span>
+                        ${escapeHtml(date.label)}
+                    </div>
+                    <div class="text-body">
+                        <h2 class="text-title">${escapeHtml(text.title)}</h2>
+                        ${text.subtitle ? `<p class="text-subtitle">${escapeHtml(text.subtitle)}</p>` : ''}
+                        <p class="text-preview">${escapeHtml(text.preview)}</p>
+                    </div>`;
+
+                if (!text.url) {
+                    return `<div class="text-row">${inner}<span></span></div>`;
+                }
+                return `<a class="text-row" href="${escapeHtml(text.url)}"${external ? ' target="_blank" rel="noopener"' : ''}>
+                        ${inner}
+                        <span class="material-symbols-outlined text-go">${external ? 'open_in_new' : 'arrow_forward'}</span>
+                    </a>`;
+            }).join('');
+        }
+
+        function setSort(sort) {
+            textsState.sort = sort;
+            renderTexts();
+        }
+
+        function setYear(year) {
+            textsState.year = year;
+            renderTexts();
+        }
+
+        function setSearch(value) {
+            textsState.search = value;
+            renderTexts();
+        }
+
+        function resetTextFilters() {
+            textsState.year = '';
+            textsState.search = '';
+            document.getElementById('texts-year').value = '';
+            document.getElementById('texts-search').value = '';
+            renderTexts();
+        }
+
+        function toggleTextFilters() {
+            document.getElementById('texts-sidebar').classList.toggle('open');
+        }
+
+        // ===== Navigation =====
+        function toggleMenu() {
+            document.getElementById('nav-menu').classList.toggle('show');
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const nav = document.querySelector('nav');
+            const hamburger = document.querySelector('.hamburger');
+            if (!nav.contains(e.target) && !hamburger.contains(e.target)) {
+                document.getElementById('nav-menu').classList.remove('show');
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            buildYearFilter();
+            renderTexts();
+        });
+    </script>
+
+
+
+
+
+
+</body>
+</html>
