@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Text title 01 — a text by German Fernandez Cantos.">
+    <meta name="author" content="German Fernandez">
+    <meta name="copyright" content="© 2000-2026 german fernandez">
+    <meta property="og:title" content="Text title 01 · german fernandez cantos">
+    <meta property="og:site_name" content="german-fernandez.com">
+
+    <title> gefercan · Text title 01 </title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" />
+
+    <style>
+        /* ===== Base, header and navigation (same as archive) ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #000;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: white;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: normal;
+            color: #000;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0;
+        }
+
+        nav ul li {
+            background: white;
+            border: 1px solid #000;
+            margin-left: -1px;
+        }
+
+        nav ul li:first-child {
+            margin-left: 0;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 12px 20px;
+            color: #000;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: #f0f0f0;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: #000;
+            transition: 0.3s;
+        }
+
+        main {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+
+        .page {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: 300;
+            font-style: normal;
+            font-size: 20px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            direction: ltr;
+            -webkit-font-smoothing: antialiased;
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+            vertical-align: middle;
+        }
+
+        /* ===== Text page ===== */
+        .text-article {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 40px 0 20px;
+        }
+
+        .text-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: #000;
+            text-decoration: none;
+            border: 1px solid #000;
+            padding: 6px 14px 6px 10px;
+            margin-bottom: 40px;
+            transition: background-color 0.3s;
+        }
+
+        .text-back:hover {
+            background-color: #f0f0f0;
+        }
+
+        .text-head {
+            border-bottom: 1px solid #000;
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+        }
+
+        .text-head h1 {
+            font-size: 36px;
+            font-weight: normal;
+            line-height: 1.2;
+        }
+
+        .text-head .text-subtitle {
+            font-size: 20px;
+            color: #444;
+            line-height: 1.4;
+            margin-top: 10px;
+        }
+
+        .text-head .text-date {
+            font-size: 14px;
+            color: #666;
+            margin-top: 16px;
+        }
+
+        .text-body p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 1.3em;
+        }
+
+        /* ===== Related works (same table as archive) ===== */
+        .related {
+            max-width: 960px;
+            margin: 40px auto 0;
+        }
+
+        .related h2 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 20px;
+            font-weight: normal;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #000;
+        }
+
+        .related-note {
+            font-size: 12px;
+            color: #666;
+            padding: 20px 0;
+        }
+
+        .works-table-wrap {
+            overflow-x: auto;
+        }
+
+        .works-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .works-table th {
+            text-align: left;
+            font-weight: normal;
+            font-size: 12px;
+            color: #666;
+            padding: 8px;
+            border-bottom: 1px solid #000;
+            white-space: nowrap;
+        }
+
+        .works-table td {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+            vertical-align: middle;
+        }
+
+        .works-table tbody tr {
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .works-table tbody tr:hover {
+            background-color: #f0f0f0;
+        }
+
+        .works-table td:first-child {
+            width: 72px;
+        }
+
+        .work-placeholder {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            aspect-ratio: 9/8;
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .work-placeholder span {
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .work-placeholder.has-image img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: #f5f5f5;
+        }
+
+        .works-thumb {
+            width: 72px;
+            min-width: 72px;
+            font-size: 10px;
+        }
+
+        /* ===== Lightbox (same as archive) ===== */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: none;
+            background: rgba(17, 17, 17, 0.97);
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-stage {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 80px;
+            min-width: 0;
+        }
+
+        .lightbox-stage img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .lightbox-placeholder {
+            width: min(70%, 520px);
+            aspect-ratio: 9/8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid #555;
+            color: #999;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .lightbox-placeholder .material-symbols-outlined {
+            font-size: 40px;
+        }
+
+        .lightbox-btn {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background: transparent;
+            border: 1px solid #fff;
+            color: #fff;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .lightbox-btn:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        .lightbox-btn .material-symbols-outlined {
+            font-size: 28px;
+        }
+
+        .lightbox-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+        .lightbox-next { right: 20px; top: 50%; transform: translateY(-50%); }
+        .lightbox-close { right: 20px; top: 20px; }
+
+        .lightbox-counter {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            color: #ccc;
+            font-size: 12px;
+        }
+
+        .lightbox-info {
+            width: 360px;
+            flex-shrink: 0;
+            background: #fff;
+            overflow-y: auto;
+            padding: 40px 30px;
+        }
+
+        .lightbox-info h3 {
+            font-size: 22px;
+            font-weight: normal;
+            line-height: 1.3;
+            margin-bottom: 4px;
+        }
+
+        .lightbox-year {
+            color: #666;
+            margin-bottom: 24px;
+        }
+
+        .lightbox-info dl {
+            display: grid;
+            grid-template-columns: 110px 1fr;
+            border-top: 1px solid #000;
+            font-size: 14px;
+        }
+
+        .lightbox-info dt,
+        .lightbox-info dd {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .lightbox-info dt {
+            color: #666;
+            font-size: 12px;
+            padding-top: 10px;
+        }
+
+        .lightbox-info dd {
+            word-break: break-word;
+        }
+
+        .lightbox-empty {
+            color: #bbb;
+        }
+
+        body.lightbox-lock {
+            overflow: hidden;
+        }
+
+        /* ===== Mobile ===== */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: white;
+                flex-direction: column;
+                transition: left 0.3s;
+                border-top: 1px solid #eee;
+            }
+
+            nav ul.show {
+                left: 0;
+            }
+
+            nav ul li {
+                border: none;
+                border-bottom: 1px solid #eee;
+                margin: 0;
+            }
+
+            nav ul li a {
+                padding: 20px;
+                font-size: 3em;
+            }
+
+            .text-article {
+                padding-top: 20px;
+            }
+
+            .text-head h1 {
+                font-size: 28px;
+            }
+
+            .text-head .text-subtitle {
+                font-size: 18px;
+            }
+
+            .text-body p {
+                font-size: 17px;
+            }
+
+            .works-table .col-hide-sm {
+                display: none;
+            }
+
+            .works-table {
+                font-size: 12px;
+            }
+
+            .works-table th,
+            .works-table td {
+                padding: 6px 4px;
+                white-space: normal;
+                overflow-wrap: anywhere;
+                vertical-align: top;
+            }
+
+            .works-table th {
+                font-size: 10px;
+            }
+
+            .works-table td:first-child {
+                padding-left: 0;
+            }
+
+            .works-table .col-keep {
+                overflow-wrap: normal;
+            }
+
+            .lightbox {
+                flex-direction: column;
+                overflow-y: auto;
+            }
+
+            .lightbox-stage {
+                flex: none;
+                min-height: 60vh;
+                padding: 70px 16px 80px;
+            }
+
+            .lightbox-prev,
+            .lightbox-next {
+                top: auto;
+                bottom: 16px;
+                transform: none;
+            }
+
+            .lightbox-info {
+                width: 100%;
+                overflow: visible;
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-content">
+            <a href="./index.html" class="logo"> german fernandez cantos</a>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="./gefercan_projects.html"> projects </a></li>
+                    <li><a href="./gefercan_archive.html"> archive </a></li>
+                    <li><a href="./gefercan_writings.html" class="active"> writings </a></li>
+                    <li><a href="./gefercan_bio.html"> cv bio </a></li>
+                    <li><a href="./gefercan_contact.html"> contact </a></li>
+                </ul>
+            </nav>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="page">
+
+            <!-- ===== CONTENT: replace title, subtitle, date and paragraphs ===== -->
+            <article class="text-article">
+                <a class="text-back" href="./gefercan_writings.html">
+                    <span class="material-symbols-outlined">arrow_back</span> writings
+                </a>
+
+                <div class="text-head">
+                    <h1>Text title 01</h1>
+                    <p class="text-subtitle">A subtitle for the first text</p>
+                    <p class="text-date"><time datetime="2026-11-20">20 November 2026</time></p>
+                </div>
+
+                <div class="text-body">
+                    <p> February 7, 2019
+
+Comparisons are used to rank, to rate, to quantify and qualify. Is this better than that? Which one is the best? The wider? The record achieving one? Is this one the best ever? (this last one an expression designed to irk anyone with an acceptable grasp of history). Do not compare, we are told. It is true that in a world of records, of top charts and top tens lists and rankings based in comparisons, could make experiences meaningless if they are not part of what numbers rank as the top of the tops of all-ever top lists. Ever.
+
+But comparisons can have a more enlightening purpose.
+
+Anchored in the calm waters of Abu Dhabi's Saadiyat, a mini-cultural port, a floating city deposited in a building that has succeeded in being a tourist's attraction by itself, the vision proposed by the Louvre Abu Dhabi Museum is an embracing one, a view that gives us a glance at the development of humankind as a whole, bidding for bread of understanding above specific depth. And while is not the first time a museum has proposed a global vision for the development of human civilisation, the one in the Abu Dhabi museum feels an updated and refreshing one.
+
+This is a vision, of course, that has been nurtured by the knowledge contained in thousands of objects from civilisations across the world, gathered in the extensive collection of the main venue of the Louvre in Paris, which is in itself a city of museums, three, four, five or six museums in one, such is the immensity of this collection of collections that expands room after room of aggregated history, from the forgotten civilisations of Egypt to Republican France. Concretely, the museum builds this panoramic understanding showing us the connections that can be seen through art and culture. That is, through sensorial and symbolic manifestations.
+
+The museum makes the essential step of relegating geographic segmentations that disturb the perception of a connected world. A vision of areas separated by geographic regions or old historic periods, while allowing a more detailed view of the inner working of a specific historical dynamic, could lead to a static and compartmented view of History, that can only be avoided by a permanent calibration of your memory to locate different milestones in the history of mankind (was the fall of Granada before or after the fall of Constantinople? Fifty years later? What does that mean in terms of the speed of the 15th century? Who was ruling China or India at the time? Were the Mayas already in decline?).
+
+We said dynamic, and that means movement and connection. Enlightening comparisons are the core of the exhibition, and there are many instances of this approach that are great to make the great public understand the vision behind the collection. In this, the Louvre succeeds placing, for example, side by side a Quran, a Bible, a Torah and a selection of Upanishads, illustrating with this delicate and beautiful objects the longing of man for a transcendental existence. Or when placing the heads of two Buddhas statues, adapted to the local facial type. Or the Phoenician sarcophagi. Or the Portuguese traders depicted on a Japanese wooden screen. How are we seen? How do we see others?. Is our experience the same?. And as the globe became more connected by trade and mobility, our experiences reflected that. Our answers were similar without we know that, as we started relatively isolated in different regions but confronting basically the same experiences: the invention of writing, the discovery of agriculture, the rising of the cities, our conceptions of afterlife and the way we organise our societies, and our definition of every stage of the human life. Who are we? Why are we here? How long will we be here? What after all this?. And more importantly, why?. It is one thing to talk about these things with your friends or your neighbours or with every person who thinks in the same way you think, to believe you are in the right reasoning, as the infamous echo chambers of our online algorithmic world have made evident. It is another to see the experience of people who have different answers to the same questions, and this museum shows us this in an enriching and illuminating way.
+
+And this approach works because, in the end, the same basic questions of identity, belonging and understanding that today puzzle us, puzzled the bearded Sumerian watching the stars from the now ruined towers of Mesopotamia.
+
+We try to answer our emotions by talking to our perceptions. And that is important, because, we could change and evolve across technologies that get obsolete and fashions that decay after some years, but the common questions about how we see and contemplate our existence in this world are still are a common link that travels through years, places and styles.
+
+Art enhances an object giving quality to its sensorial presence. This knowledge is valuable to anyone, but especially to people working in the visual fields, as it allows them to have conversations with people who have had different or similar ideas in different ages. Art is at that point, a kind of philosophy. Even conceptual and performance artists need a tangible record or material that stand as witness to their actions. As we need our bodies to interact with the world, objects are vehicles for ideas and experiences.
+
+It is a refreshing approach that is entirely pertinent in this moment of sectarisms and tensions across boundaries of regions, religions, races and nationalities. Visions such as the one of the Louvre Abu Dhabi are needed now more than ever.
+
+
+Notes
+
+1) The pulse of time. https://www.louvreabudhabi.ae/en/Whats-Online/the-pulse-of-time. also in https://vimeo.com/520636117
+
+2) Peck, Amelia et al. Period rooms in the Metropolitan Museum of Art, 2004. Yale University Press.
+
+3) Damrosch, David. Global regionalism. European Review, vol 15, No. 1, 135–143 , 2007. https://warwick.ac.uk/fac/arts/english/currentstudents/postgraduate/masters/modules/resourcefictions/damroschglobalreg.pdf and What is World Literature? Princeton, 2003. https://ithacaglobalnovel.files.wordpress.com/2012/09/what-is-world-lit-damrosch.pdf
+
+4) Lenfield, Spencer Lee. A World of literature: David Damrosch's literary global reach. Harvard Magazine, 2019. https://www.harvardmagazine.com/sites/default/files/pdf/2019/09-pdfs/0919-48.pdf
+
+5) Puchner, Martin. Readers of the world, unite. Aeon magazine. September 20th, 2017. Retrieved from: https://aeon.co/essays/world-literature-is-both-a-market-reality-and-a-global-ideal
+
+6)Adelman, Jeremy. What is Global History now?Aeon magazine. March 2nd, 2017. Retrieved from: https://aeon.co/essays/is-global-history-still-possible-or-has-it-had-its-moment
+
+7)Kirloskar-Steinbach, Monika and Kalmanson, Leah. Views from everywhere. Aeon magazine, 7th march 2022. https://aeon.co/essays/how-academic-philosophy-can-become-truly-diverse-and-global This article could be seen as extending the term "world literature" or global literature" to the field of philosophy, with a more acerbic and critical approach.</p>
+                </div>
+            </article>
+
+            <!-- ===== Related works from the archive (list them in RELATED_WORKS in the script) ===== -->
+            <section class="related" id="related">
+                <h2><span class="material-symbols-outlined">collections</span> related works from the archive</h2>
+                <div class="works-table-wrap">
+                    <table class="works-table">
+                        <thead>
+                            <tr>
+                                <th>image</th>
+                                <th>title</th>
+                                <th class="col-keep">year</th>
+                                <th class="col-keep">technique</th>
+                                <th class="col-hide-sm">medium / support</th>
+                                <th class="col-hide-sm">size (cm)</th>
+                                <th class="col-hide-sm">event</th>
+                                <th class="col-hide-sm">availability</th>
+                            </tr>
+                        </thead>
+                        <tbody id="works-table-body"></tbody>
+                    </table>
+                </div>
+                <p class="related-note" id="related-note"></p>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Work Lightbox -->
+    <div id="work-modal" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+        <div class="lightbox-stage" id="lightbox-stage">
+            <span class="lightbox-counter" id="lightbox-counter"></span>
+            <div id="lightbox-media"></div>
+            <button class="lightbox-btn lightbox-prev" onclick="stepLightbox(-1)" aria-label="previous work">
+                <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+            <button class="lightbox-btn lightbox-next" onclick="stepLightbox(1)" aria-label="next work">
+                <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+            <button class="lightbox-btn lightbox-close" onclick="closeWorkModal()" aria-label="close">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <div class="lightbox-info">
+            <h3 id="lightbox-title"></h3>
+            <div class="lightbox-year" id="lightbox-year"></div>
+            <dl id="lightbox-details"></dl>
+        </div>
+    </div>
+
+    <script>
+        // ===== RELATED WORKS =====
+        // Titles of the archive works related to this text, in the order you want them shown.
+        // They must match the "title" column of the archive CSV (capitals and extra spaces don't matter).
+        // If two works share a title, add the year after a "|", e.g. "Sin titulo I | 2004".
+        const RELATED_WORKS = [
+            "Track 01: Provisional Dictionary of Interpretations",
+            "Map of the City, which includes the Universe",
+            "Battle scene"
+        ];
+
+        // The page loads the same CSV as the archive page (same folder on the server).
+        const CSV_FILE = 'archive_gefercan.csv';
+
+        // Fallback when the CSV file can't be loaded (e.g. page opened from your computer):
+        // paste the header row plus the rows of the related works here.
+        const RELATED_WORKS_CSV = `
+year,title,event,size height (cm),size width (cm),technique,medium,support,category,availability,image (jpeg),thumbnail (webmp),print available,price,commentary,keywords
+2016,Track 01: Provisional Dictionary of Interpretations,The Journeyman 2,180,150,painting,acrylic,canvas (stretched),fantastic image,painted over/changed,gefercan.github.io/images/archive/lightbox/track01.png,gefercan.github.io/images/archive/thumbnails/track01.png,no,,,
+2016,"Map of the City, which includes the Universe",The Journeyman 2,120,150,painting,acrylic,canvas (stretched),fantastic image,sold,gefercan.github.io/images/archive/lightbox/map.jpeg,gefercan.github.io/images/archive/thumbnails/map.jpeg,no,,,
+2013,Battle scene,The Journeyman 1,40,40,drawing,ballpoint pen,paper (collaged),fantastic image,available,gefercan.github.io/images/archive/lightbox/battle.jpeg,gefercan.github.io/images/archive/thumbnails/battle.jpeg,no,,,
+`;
+
+        // ===== CSV reading (same as archive page) =====
+        const IMAGE_BASE = 'https://gefercan.github.io/images/archive/';
+        const LIGHTBOX_FOLDER = 'lightbox/';
+        const THUMBNAIL_FOLDER = 'thumbnails/';
+
+        const COLUMN_RULES = [
+            ['thumbnail',    h => h.includes('thumb')],
+            ['lightbox',     h => h.includes('lightbox') || h.startsWith('image') || h === 'jpeg'],
+            ['height',       h => h.includes('height')],
+            ['width',        h => h.includes('width')],
+            ['print',        h => h.includes('print')],
+            ['availability', h => h.includes('availab')],
+            ['year',         h => h === 'year'],
+            ['title',        h => h.includes('title')],
+            ['event',        h => h.includes('event')],
+            ['technique',    h => h.includes('technique')],
+            ['medium',       h => h.includes('medium')],
+            ['support',      h => h.includes('support')],
+            ['category',     h => h.includes('category')],
+            ['price',        h => h.includes('price')],
+            ['commentary',   h => h.includes('comment')],
+            ['keywords',     h => h.includes('keyword')]
+        ];
+        const FIELD_ORDER = ['year', 'title', 'event', 'height', 'width', 'technique', 'medium', 'support',
+                             'category', 'availability', 'lightbox', 'thumbnail', 'print', 'price', 'commentary', 'keywords'];
+
+        function splitCsvRow(row) {
+            const out = [];
+            let cur = '', quoted = false;
+            for (let i = 0; i < row.length; i++) {
+                const ch = row[i];
+                if (ch === '"' && quoted && row[i + 1] === '"') { cur += '"'; i++; }
+                else if (ch === '"') quoted = !quoted;
+                else if (ch === ',' && !quoted) { out.push(cur.trim()); cur = ''; }
+                else cur += ch;
+            }
+            out.push(cur.trim());
+            return out;
+        }
+
+        function resolveImageUrl(value, folder) {
+            let src = String(value || '').trim().replace(/^"|"$/g, '');
+            if (!src) return '';
+            src = src.replace(/,(jpe?g|png|webp|gif|avif)$/i, '.$1');
+            if (!/\.(jpe?g|png|webp|gif|avif)(\?.*)?$/i.test(src)) return '';
+            if (/^(https?:)?\/\//i.test(src) || src.startsWith('/') || src.startsWith('./') || src.startsWith('data:')) return src;
+            if (/^[\w-]+(\.[\w-]+)+\//.test(src)) return 'https://' + src;
+            if (src.includes('/')) return src;
+            return IMAGE_BASE + folder + src;
+        }
+
+        function csvToWorks(csvText) {
+            const lines = String(csvText).replace(/^\uFEFF/, '').replace(/\r/g, '')
+                .split('\n').map(l => l.trim()).filter(l => l !== '');
+
+            let start = lines.findIndex(l => /^"?year"?\s*,/i.test(l));
+            const hasHeader = start !== -1;
+            if (!hasHeader) start = lines.findIndex(l => /^\d{4}\s*,/.test(l));
+            if (start === -1) return [];
+
+            let header = '';
+            const records = [];
+            lines.slice(start).forEach((line, i) => {
+                if (/^\d{4}\s*,/.test(line)) records.push(line);
+                else if (records.length) records[records.length - 1] += ' ' + line;
+                else if (hasHeader) header += (i ? ' ' : '') + line;
+            });
+
+            let columns = FIELD_ORDER;
+            if (header) {
+                const found = splitCsvRow(header).map(h => {
+                    const name = h.toLowerCase().replace(/\s+/g, ' ').trim();
+                    const rule = COLUMN_RULES.find(([, test]) => test(name));
+                    return rule ? rule[0] : null;
+                });
+                if (found.filter(Boolean).length >= 5) columns = found;
+            }
+
+            const fixes = { distroyed: 'destroyed' };
+
+            return records.map(record => {
+                const values = splitCsvRow(record);
+                const work = {};
+                FIELD_ORDER.forEach(key => work[key] = '');
+                columns.forEach((key, i) => { if (key && !work[key]) work[key] = values[i] !== undefined ? values[i] : ''; });
+
+                work.year = parseInt(work.year, 10) || work.year;
+                work.height = parseFloat(work.height) || work.height;
+                work.width = parseFloat(work.width) || work.width;
+                if (!work.title || work.title.toLowerCase() === 'na') work.title = 'Untitled';
+                const av = work.availability.toLowerCase();
+                if (fixes[av]) work.availability = fixes[av];
+
+                work.lightbox = resolveImageUrl(work.lightbox, LIGHTBOX_FOLDER);
+                work.thumbnail = resolveImageUrl(work.thumbnail, THUMBNAIL_FOLDER);
+                if (!work.thumbnail) work.thumbnail = work.lightbox;
+                if (!work.lightbox) work.lightbox = work.thumbnail;
+                work.image = work.thumbnail;
+                return work;
+            });
+        }
+
+        // ===== Related works table =====
+        let relatedWorks = [];
+
+        function normalize(text) {
+            return String(text || '').toLowerCase().replace(/\s+/g, ' ').trim();
+        }
+
+        // Picks the works named in RELATED_WORKS, in that order
+        function pickRelated(allWorks) {
+            const picked = [];
+            RELATED_WORKS.forEach(entry => {
+                const [title, year] = String(entry).split('|').map(normalize);
+                allWorks
+                    .filter(w => normalize(w.title) === title && (!year || String(w.year) === year))
+                    .forEach(w => { if (!picked.includes(w)) picked.push(w); });
+            });
+            return picked;
+        }
+
+        async function loadRelated() {
+            let list = [];
+            try {
+                const res = await fetch(CSV_FILE + '?v=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) throw new Error(res.status);
+                list = pickRelated(csvToWorks(await res.text()));
+            } catch (err) {
+                console.warn(`Could not load ${CSV_FILE} (${err.message}); using RELATED_WORKS_CSV.`);
+            }
+            if (!list.length) list = pickRelated(csvToWorks(RELATED_WORKS_CSV));
+            relatedWorks = list;
+            renderRelated();
+        }
+
+        function escapeHtml(value) {
+            return String(value == null ? '' : value)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function hasValue(value) {
+            return value !== undefined && value !== null && String(value).trim() !== '' && String(value).toLowerCase() !== 'na';
+        }
+
+        function workSize(work) {
+            return hasValue(work.height) && hasValue(work.width) ? `${work.height} × ${work.width}` : '';
+        }
+
+        function imageFailed(img) {
+            const fallback = img.dataset.fallback;
+            if (fallback && img.src !== fallback) {
+                img.dataset.fallback = '';
+                img.src = fallback;
+                return;
+            }
+            const box = img.parentElement;
+            img.remove();
+            if (box) box.classList.remove('has-image');
+        }
+
+        function workThumb(work, extraClass) {
+            const label = `<span>${escapeHtml(work.technique)}<br>${escapeHtml(work.year)}</span>`;
+            if (hasValue(work.thumbnail)) {
+                const fallback = work.lightbox !== work.thumbnail ? escapeHtml(work.lightbox) : '';
+                return `<div class="work-placeholder has-image ${extraClass}">${label}<img src="${escapeHtml(work.thumbnail)}" data-fallback="${fallback}" alt="${escapeHtml(work.title)}" loading="lazy" decoding="async" onerror="imageFailed(this)"></div>`;
+            }
+            return `<div class="work-placeholder ${extraClass}">${label}</div>`;
+        }
+
+        function renderRelated() {
+            const section = document.getElementById('related');
+            const tableBody = document.getElementById('works-table-body');
+            const note = document.getElementById('related-note');
+
+            if (!RELATED_WORKS.length) {
+                section.style.display = 'none';
+                return;
+            }
+
+            tableBody.innerHTML = '';
+            relatedWorks.forEach(work => {
+                const row = document.createElement('tr');
+                row.tabIndex = 0;
+                row.innerHTML = `
+                    <td>${workThumb(work, 'works-thumb')}</td>
+                    <td>${escapeHtml(work.title)}</td>
+                    <td class="col-keep">${escapeHtml(work.year)}</td>
+                    <td class="col-keep">${escapeHtml(work.technique)}</td>
+                    <td class="col-hide-sm">${escapeHtml(work.medium)} on ${escapeHtml(work.support)}</td>
+                    <td class="col-hide-sm col-keep">${escapeHtml(workSize(work))}</td>
+                    <td class="col-hide-sm">${escapeHtml(work.event)}</td>
+                    <td class="col-hide-sm">${escapeHtml(work.availability)}</td>
+                `;
+                row.onclick = () => openWorkModal(work);
+                row.onkeydown = e => { if (e.key === 'Enter') openWorkModal(work); };
+                tableBody.appendChild(row);
+            });
+
+            const found = relatedWorks.length;
+            note.textContent = found
+                ? `${found} ${found === 1 ? 'work' : 'works'}`
+                : 'The related works could not be found in the archive.';
+        }
+
+        // ===== Lightbox (same as archive; browses the related works) =====
+        let lightboxList = [];
+        let lightboxIndex = 0;
+
+        function openWorkModal(work) {
+            lightboxList = relatedWorks;
+            lightboxIndex = Math.max(0, lightboxList.indexOf(work));
+            renderLightbox();
+            document.getElementById('work-modal').classList.add('open');
+            document.body.classList.add('lightbox-lock');
+            document.querySelector('.lightbox-close').focus();
+        }
+
+        function stepLightbox(direction) {
+            if (!lightboxList.length) return;
+            lightboxIndex = (lightboxIndex + direction + lightboxList.length) % lightboxList.length;
+            renderLightbox();
+        }
+
+        function renderLightbox() {
+            const work = lightboxList[lightboxIndex];
+            const media = document.getElementById('lightbox-media');
+
+            const placeholder = `<div class="lightbox-placeholder">
+                        <span class="material-symbols-outlined">image</span>
+                        <span>image not available yet</span>
+                   </div>`;
+            const showPlaceholder = () => {
+                media.innerHTML = placeholder;
+                media.style.cssText = 'display:contents;';
+            };
+            if (hasValue(work.lightbox)) {
+                media.style.cssText = 'width:100%;height:100%;display:flex;align-items:center;justify-content:center;';
+                media.innerHTML = '';
+                const img = new Image();
+                img.alt = work.title;
+                let triedFallback = false;
+                img.onerror = () => {
+                    if (!triedFallback && hasValue(work.thumbnail) && work.thumbnail !== work.lightbox) {
+                        triedFallback = true;
+                        img.src = work.thumbnail;
+                    } else if (lightboxList[lightboxIndex] === work) {
+                        showPlaceholder();
+                    }
+                };
+                img.src = work.lightbox;
+                media.appendChild(img);
+            } else {
+                showPlaceholder();
+            }
+
+            document.getElementById('lightbox-counter').textContent = `${lightboxIndex + 1} / ${lightboxList.length}`;
+            document.getElementById('lightbox-title').textContent = work.title;
+            document.getElementById('lightbox-year').textContent = work.year;
+
+            const fields = [
+                ['year', work.year],
+                ['technique', work.technique],
+                ['medium', work.medium],
+                ['support', work.support],
+                ['size', workSize(work) ? `${workSize(work)} cm (h × w)` : ''],
+                ['theme', work.category],
+                ['event', work.event],
+                ['availability', work.availability],
+                ['print available', work.print],
+                ['price', work.price],
+                ['commentary', work.commentary],
+                ['keywords', work.keywords]
+            ];
+            document.getElementById('lightbox-details').innerHTML = fields
+                .map(([label, value]) => `<dt>${label}</dt><dd>${hasValue(value) ? escapeHtml(value) : '<span class="lightbox-empty">—</span>'}</dd>`)
+                .join('');
+
+            const single = lightboxList.length < 2;
+            document.querySelector('.lightbox-prev').style.display = single ? 'none' : '';
+            document.querySelector('.lightbox-next').style.display = single ? 'none' : '';
+        }
+
+        function closeWorkModal() {
+            document.getElementById('work-modal').classList.remove('open');
+            document.body.classList.remove('lightbox-lock');
+        }
+
+        document.getElementById('work-modal').onclick = function(e) {
+            if (e.target === this || e.target.id === 'lightbox-stage') closeWorkModal();
+        };
+
+        document.addEventListener('keydown', function(e) {
+            if (!document.getElementById('work-modal').classList.contains('open')) return;
+            if (e.key === 'Escape') closeWorkModal();
+            if (e.key === 'ArrowLeft') stepLightbox(-1);
+            if (e.key === 'ArrowRight') stepLightbox(1);
+        });
+
+        (function() {
+            let startX = null;
+            const stage = document.getElementById('lightbox-stage');
+            stage.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+            stage.addEventListener('touchend', e => {
+                if (startX === null) return;
+                const dx = e.changedTouches[0].clientX - startX;
+                if (Math.abs(dx) > 50) stepLightbox(dx < 0 ? 1 : -1);
+                startX = null;
+            });
+        })();
+
+        // ===== Navigation =====
+        function toggleMenu() {
+            document.getElementById('nav-menu').classList.toggle('show');
+        }
+
+        document.addEventListener('click', function(e) {
+            const nav = document.querySelector('nav');
+            const hamburger = document.querySelector('.hamburger');
+            if (!nav.contains(e.target) && !hamburger.contains(e.target)) {
+                document.getElementById('nav-menu').classList.remove('show');
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', loadRelated);
+    </script>
+</body>
+
+</html>
