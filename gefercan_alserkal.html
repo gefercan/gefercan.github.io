@@ -439,6 +439,433 @@
                 grid-template-columns: 1fr;
             }
         }
+                /* ===== Related works + related texts (same look as archive / writings) ===== */
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: 300;
+            font-style: normal;
+            font-size: 20px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            direction: ltr;
+            -webkit-font-smoothing: antialiased;
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+            vertical-align: middle;
+        }
+
+        .related-section + .related-section {
+            padding-top: 0;
+        }
+
+        .related-head {
+            margin-bottom: 24px;
+        }
+
+        .related-head a {
+            color: #000;
+        }
+
+        .related-foot {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #666;
+            padding-top: 16px;
+        }
+
+        .related-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .related-foot a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: #000;
+            text-decoration: none;
+            border: 1px solid #000;
+            padding: 6px 14px;
+            transition: background-color 0.3s;
+        }
+
+        .related-foot a:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* Related works table (archive table view) */
+        .works-table-wrap {
+            overflow-x: auto;
+        }
+
+        .works-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            border-top: 1px solid #000;
+        }
+
+        .works-table th {
+            text-align: left;
+            font-weight: normal;
+            font-size: 12px;
+            color: #666;
+            padding: 8px;
+            border-bottom: 1px solid #000;
+            white-space: nowrap;
+        }
+
+        .works-table td {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+            vertical-align: middle;
+        }
+
+        .works-table tbody tr {
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .works-table tbody tr:hover,
+        .works-table tbody tr:focus-visible {
+            background-color: #f0f0f0;
+            outline: none;
+        }
+
+        .works-table td:first-child {
+            width: 72px;
+        }
+
+        .work-placeholder {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            aspect-ratio: 9/8;
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .work-placeholder span {
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .work-placeholder.has-image img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: #f5f5f5;
+        }
+
+        .works-thumb {
+            width: 72px;
+            min-width: 72px;
+            font-size: 10px;
+        }
+
+        /* Related texts list (writings view) */
+        .texts-list-head,
+        .text-row {
+            display: grid;
+            grid-template-columns: 110px 1fr 32px;
+            gap: 24px;
+        }
+
+        .texts-list-head {
+            font-size: 12px;
+            color: #666;
+            padding: 10px 8px;
+            border-top: 1px solid #000;
+            border-bottom: 1px solid #000;
+        }
+
+        .text-row {
+            padding: 20px 8px;
+            border-bottom: 1px solid #eee;
+            color: #000;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        a.text-row:hover,
+        a.text-row:focus-visible {
+            background-color: #f0f0f0;
+            outline: none;
+        }
+
+        .text-date {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .text-date .text-year {
+            display: block;
+            font-size: 16px;
+            color: #000;
+        }
+
+        .text-title {
+            font-size: 18px;
+            font-weight: normal;
+            line-height: 1.3;
+        }
+
+        .text-subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .text-preview {
+            margin-top: 8px;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #333;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .text-go {
+            align-self: center;
+            width: 24px;
+            overflow: hidden;
+            color: #666;
+        }
+
+        /* Lightbox (same as archive) */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: none;
+            background: rgba(17, 17, 17, 0.97);
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-stage {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 80px;
+            min-width: 0;
+        }
+
+        .lightbox-stage img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .lightbox-placeholder {
+            width: min(70%, 520px);
+            aspect-ratio: 9/8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid #555;
+            color: #999;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .lightbox-placeholder .material-symbols-outlined {
+            font-size: 40px;
+        }
+
+        .lightbox-btn {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background: transparent;
+            border: 1px solid #fff;
+            color: #fff;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .lightbox-btn:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        .lightbox-btn .material-symbols-outlined {
+            font-size: 28px;
+        }
+
+        .lightbox-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+        .lightbox-next { right: 20px; top: 50%; transform: translateY(-50%); }
+        .lightbox-close { right: 20px; top: 20px; }
+
+        .lightbox-counter {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            color: #ccc;
+            font-size: 12px;
+        }
+
+        .lightbox-info {
+            width: 360px;
+            flex-shrink: 0;
+            background: #fff;
+            overflow-y: auto;
+            padding: 40px 30px;
+        }
+
+        .lightbox-info h3 {
+            font-size: 22px;
+            font-weight: normal;
+            line-height: 1.3;
+            margin-bottom: 4px;
+        }
+
+        .lightbox-year {
+            color: #666;
+            margin-bottom: 24px;
+        }
+
+        .lightbox-info dl {
+            display: grid;
+            grid-template-columns: 110px 1fr;
+            border-top: 1px solid #000;
+            font-size: 14px;
+        }
+
+        .lightbox-info dt,
+        .lightbox-info dd {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .lightbox-info dt {
+            color: #666;
+            font-size: 12px;
+            padding-top: 10px;
+        }
+
+        .lightbox-info dd {
+            word-break: break-word;
+        }
+
+        .lightbox-empty {
+            color: #bbb;
+        }
+
+        body.lightbox-lock {
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            /* Works table: only image, title, year, technique */
+            .works-table .col-hide-sm {
+                display: none;
+            }
+
+            .works-table {
+                font-size: 12px;
+            }
+
+            .works-table th,
+            .works-table td {
+                padding: 6px 4px;
+                white-space: normal;
+                overflow-wrap: anywhere;
+                vertical-align: top;
+            }
+
+            .works-table th {
+                font-size: 10px;
+            }
+
+            .works-table td:first-child {
+                padding-left: 0;
+            }
+
+            .works-table .col-keep {
+                overflow-wrap: normal;
+            }
+
+            /* Texts list: date above title */
+            .texts-list-head {
+                display: none;
+            }
+
+            .text-row {
+                grid-template-columns: 1fr 24px;
+                gap: 4px 12px;
+                padding: 18px 0;
+                border-top: none;
+            }
+
+            .texts-list .text-row:first-child {
+                border-top: 1px solid #000;
+            }
+
+            .text-date {
+                grid-column: 1 / -1;
+            }
+
+            .text-date .text-year {
+                display: inline;
+                font-size: 12px;
+                color: #666;
+            }
+
+            /* Lightbox stacked */
+            .lightbox {
+                flex-direction: column;
+                overflow-y: auto;
+            }
+
+            .lightbox-stage {
+                flex: none;
+                min-height: 60vh;
+                padding: 70px 16px 80px;
+            }
+
+            .lightbox-prev,
+            .lightbox-next {
+                top: auto;
+                bottom: 16px;
+                transform: none;
+            }
+
+            .lightbox-info {
+                width: 100%;
+                overflow: visible;
+                padding: 30px 20px;
+            }
+        }
+
     </style>
 </head>
 
@@ -452,12 +879,12 @@
         <div class="header-content">
             <a href="index.html" class="logo" > german fernandez cantos</a>
             <nav>
-                <ul id="nav-menu">
-                    <li> projects </li>
+                             <ul id="nav-menu">
+                    <li> projects   </li>
                     <li><a href="./gefercan_archive.html"> archive </a> </li>
+                    <li><a href="./gefercan_writings.html"> writings </a></li>
                     <li><a href="./gefercan_bio.html"> cv bio </a> </li>
-                    <li><a href="./gefercan_contact.html">contact</a> </li>
-
+                    <li><a href="./gefercan_contact.html">contact</a> </li>                  
                 </ul>
             </nav>
             <div class="hamburger" onclick="toggleMenu()">
@@ -486,7 +913,7 @@
 
         <!-- 2. Specs bar -->
         <div class="wrap">
-            <ul class="specs">
+                     <ul class="specs">
                 <li><span>year</span>2022</li>
                 <li><span>type</span>Video installation</li>
                 <li><span>medium</span>Light projection, objects</li>
@@ -574,6 +1001,26 @@ What will remain of it? Or is the object a more proper comparison, animated by t
             </div>
         </section>
 
+        <!-- 9. Title left + text right — What makes the work interesting? -->
+        <section>
+            <div class="wrap split">
+                <div>
+                    <span class="label">why it matters</span>
+                    <h2>The viewer finishes the image.</h2>
+                </div>
+                <div>
+                    <p>The installation uses perception. The image can only be whole in the
+                    viewer's eye, which joins the scattered pieces back into one picture.
+                    Looking becomes part of the work.</p>
+                    <p>Using historical images adds a second layer: the old images
+                    persist when interrupted, just as the projection does. The installation
+                    stages, at small scale, how images survive being cut, moved and
+                    reframed.</p>
+                </div>
+            </div>
+        </section>
+
+
         <!-- 7. Title left + three numbered blocks right — What was the context? -->
         <section>
             <div class="wrap split">
@@ -619,33 +1066,9 @@ What will remain of it? Or is the object a more proper comparison, animated by t
             </div>
         </section>
 
-        <!-- 8. Image -->
-        <div class="wrap">
-            <!-- swap for an exhibition/audience photo when available -->
-            <figure>
-                <img src="https://gefercan.github.io/images/archive/lightbox/tiepolo1.png" alt="Movement (Tiepolo), related video work, 2022">
-                <figcaption>Related work: Movement (Tiepolo), 2023, video.</figcaption>
-            </figure>
-        </div>
+   
 
-        <!-- 9. Title left + text right — What makes the work interesting? -->
-        <section>
-            <div class="wrap split">
-                <div>
-                    <span class="label">why it matters</span>
-                    <h2>The viewer finishes the image.</h2>
-                </div>
-                <div>
-                    <p>The installation uses perception. The image can only be whole in the
-                    viewer's eye, which joins the scattered pieces back into one picture.
-                    Looking becomes part of the work.</p>
-                    <p>Using historical images adds a second layer: the old images
-                    persist when interrupted, just as the projection does. The installation
-                    stages, at small scale, how images survive being cut, moved and
-                    reframed.</p>
-                </div>
-            </div>
-        </section>
+
 
         <!-- 10. Caption -->
         <div class="wrap">
@@ -659,56 +1082,483 @@ What will remain of it? Or is the object a more proper comparison, animated by t
         </div>
 
         <!-- 11. Links to archive images -->
-        <section>
+               <!-- 11. Related works (archive table view) -->
+        <section class="related-section">
             <div class="wrap">
-                <div class="split" style="margin-bottom:40px;">
-                    <h2>From the archive</h2>
-                    <p class="brief" style="font-size:14px;color:#333;">Video works from 2022
-                    that share A-B=C's source material.
-                    <a href="./gefercan_archive.html" style="color:#000;">Open full archive &gt;</a></p>
+                <div class="split related-head">
+                    <div>
+                        <span class="label">related works</span>
+                        <h2>From the archive</h2>
+                    </div>
+               
                 </div>
-                <div class="archive-links">
-                    <a href="https://gefercan.github.io/images/archive/lightbox/AminusBequalsC.png" target="_blank">
-                        <img src="https://gefercan.github.io/images/archive/thumbnails/AminusBequalsC.png" alt="A-B=C" loading="lazy">
-                        <span>A-B=C <small>2022</small></span>
-                    </a>
-                    <a href="https://gefercan.github.io/images/archive/lightbox/tiepolo2.png" target="_blank">
-                        <img src="https://gefercan.github.io/images/archive/thumbnails/tiepolo2.png" alt="Movement (Tiepolo 2)" loading="lazy">
-                        <span>Movement (Tiepolo 2) <small>2022</small></span>
-                    </a>
-                    <a href="https://gefercan.github.io/images/archive/lightbox/liotard.png" target="_blank">
-                        <img src="https://gefercan.github.io/images/archive/thumbnails/liotard.png" alt="Liotard" loading="lazy">
-                        <span>Liotard <small>2022</small></span>
-                    </a>
-                    <a href="https://gefercan.github.io/images/archive/lightbox/rosslin.png" target="_blank">
-                        <img src="https://gefercan.github.io/images/archive/thumbnails/rosslin.png" alt="Movement (Rosslin)" loading="lazy">
-                        <span>Movement (Rosslin) <small>2022</small></span>
-                    </a>
-                    <a href="https://gefercan.github.io/images/archive/lightbox/multirostroGerome.png" target="_blank">
-                        <img src="https://gefercan.github.io/images/archive/thumbnails/multirostroGerome.png" alt="MultiRostro (Gerome)" loading="lazy">
-                        <span>MultiRostro (Gerome) <small>2022</small></span>
-                    </a>
-                    <a href="https://gefercan.github.io/images/archive/lightbox/portraitMotion.png" target="_blank">
-                        <img src="https://gefercan.github.io/images/archive/thumbnails/portraitMotion.png" alt="Portrait in Motion" loading="lazy">
-                        <span>Portrait in Motion <small>2022</small></span>
-                    </a>
-                    <a href="https://gefercan.github.io/images/archive/lightbox/18211871.png" target="_blank">
-                        <img src="https://gefercan.github.io/images/archive/thumbnails/18211871.png" alt="1821, 1871, 1971, 2020" loading="lazy">
-                        <span>1821, 1871, 1971, 2020 <small>2022</small></span>
-                    </a>
-                    <a href="https://drive.google.com/file/d/1rtayY-63rvKqib2EIHUUA4lkzc1rX7HX/view?usp=drive_link" target="_blank">
-                        <img src="images/gefercan_alserkal.png" alt="A-B=C dossier" loading="lazy">
-                        <span>Full dossier (PDF) <small>&gt;</small></span>
-                    </a>
+
+                <div class="works-table-wrap">
+                    <table class="works-table">
+                        <thead>
+                            <tr>
+                                <th>image</th>
+                                <th>title</th>
+                                <th class="col-keep">year</th>
+                                <th class="col-keep">technique</th>
+                                <th class="col-hide-sm">medium / support</th>
+                                <th class="col-hide-sm">size (cm)</th>
+                                <th class="col-hide-sm">event</th>
+                                <th class="col-hide-sm">availability</th>
+                            </tr>
+                        </thead>
+                        <tbody id="works-table-body"></tbody>
+                    </table>
+                </div>
+
+                <div class="related-foot">
+                    <span id="related-works-count"></span>
+                    <span class="related-links">
+                        <a href="https://drive.google.com/file/d/1rtayY-63rvKqib2EIHUUA4lkzc1rX7HX/view?usp=drive_link" target="_blank" rel="noopener">
+                            <span class="material-symbols-outlined">download</span> full dossier (PDF)
+                        </a>
+                         
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12. Related texts (writings view) -->
+        <section class="related-section">
+            <div class="wrap">
+                <div class="split related-head">
+                    <div>
+                        <span class="label">related texts</span>
+                        <h2>From the writings</h2>
+                    </div>
+                   
+                </div>
+
+                <div class="texts-list-head" aria-hidden="true">
+                    <span>date</span>
+                    <span>title / preview</span>
+                    <span></span>
+                </div>
+                <div class="texts-list" id="related-texts">
+                    <!-- Generated from RELATED_TEXTS in the script -->
+                </div>
+
+                <div class="related-foot">
+                    <span id="related-texts-count"></span>
+                  
                 </div>
 
                 <a class="back" href="./gefercan_projects.html">&lt; back to projects</a>
             </div>
         </section>
 
+        <!-- Work Lightbox (opens from the related works table) -->
+        <div id="work-modal" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+            <div class="lightbox-stage" id="lightbox-stage">
+                <span class="lightbox-counter" id="lightbox-counter"></span>
+                <div id="lightbox-media"></div>
+                <button class="lightbox-btn lightbox-prev" onclick="stepLightbox(-1)" aria-label="previous work">
+                    <span class="material-symbols-outlined">chevron_left</span>
+                </button>
+                <button class="lightbox-btn lightbox-next" onclick="stepLightbox(1)" aria-label="next work">
+                    <span class="material-symbols-outlined">chevron_right</span>
+                </button>
+                <button class="lightbox-btn lightbox-close" onclick="closeWorkModal()" aria-label="close">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="lightbox-info">
+                <h3 id="lightbox-title"></h3>
+                <div class="lightbox-year" id="lightbox-year"></div>
+                <dl id="lightbox-details"></dl>
+            </div>
+        </div>
+
     </main>
 
+
+
     <script>
+        // ===================== RELATED WORKS =====================
+        // Titles of archive works to show, in this order. They must match the "title"
+        // column of the archive CSV (capitals and extra spaces don't matter).
+        // If two works share a title, add the year after a "|", e.g. "Sin titulo I | 2004".
+  const RELATED_FIELD = 'event';     // column: event, year, technique, medium, category, keywords…
+const RELATED_VALUE = 'Alserkal Week';  // word to look for (part of the text is enough)
+
+        // Same CSV as the archive page (same folder on the server)
+        const CSV_FILE = 'archive_gefercan.csv';
+
+        // Backup if the CSV file can't be loaded (e.g. page opened from your computer):
+        // header row + the rows of the related works.
+        const RELATED_WORKS_CSV = `
+year,title,event,size height (cm),size width (cm),technique,medium,support,category,availability,image (jpeg),thumbnail (webmp),print available,price,commentary,keywords
+2022,A-B=C,Alserkal Week ,variable,variable,videoart,light projector,other,historical image,available,gefercan.github.io/images/archive/lightbox/AminusBequalsC.png,gefercan.github.io/images/archive/thumbnails/AminusBequalsC.png,no,,,
+2022,Movement (Tiepolo2),Other,1000,1000,videoart,video,online (web),other,available,gefercan.github.io/images/archive/lightbox/tiepolo2.png,gefercan.github.io/images/archive/thumbnails/tiepolo2.png,,,,
+2022,Liotard,Other,1000,1000,videoart,video,online (web),other,available,gefercan.github.io/images/archive/lightbox/liotard.png,gefercan.github.io/images/archive/thumbnails/liotard.png,,,,
+2022,Movement (Rosslin),Other,1000,1000,videoart,video,online (web),other,available,gefercan.github.io/images/archive/lightbox/rosslin.png,gefercan.github.io/images/archive/thumbnails/rosslin.png,,,,
+2022,MultiRostro (Gerome),Other,1000,1000,videoart,video,online (web),other,available,gefercan.github.io/images/archive/lightbox/multirostroGerome.png,gefercan.github.io/images/archive/thumbnails/multirostroGerome.png,,,,
+2022,Portrait in Motion,Other,1000,1000,videoart,video,online (web),other,available,gefercan.github.io/images/archive/lightbox/portraitMotion.png,gefercan.github.io/images/archive/thumbnails/portraitMotion.png,,,,
+2022,"1821, 1871, 1971, 2020",Other,1000,1000,videoart,video,online (web),other,available,gefercan.github.io/images/archive/lightbox/18211871.png,gefercan.github.io/images/archive/thumbnails/18211871.png,no,,,
+`;
+
+        // ===================== RELATED TEXTS =====================
+        // Same fields as TEXTS in writings.html. A url starting with http opens in a new tab;
+        // leave url "" if the text has no page yet.
+        const RELATED_TEXTS = [
+            {
+                title: "Text title 01",
+                subtitle: "A subtitle for the first text",
+                date: "2026-11-20",
+                url: "./text_01.html",
+                preview: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla. Maecenas faucibus mollis interdum."
+            },
+            {
+                title: "Sample text 02",
+                subtitle: "",
+                date: "2025-06-03",
+                url: "",
+                preview: "Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Nullam quis risus eget urna mollis ornare vel eu leo. Aenean lacinia bibendum nulla sed consectetur. Curabitur blandit tempus porttitor."
+            }
+        ];
+
+        // ===================== CSV reading (same as archive page) =====================
+        const IMAGE_BASE = 'https://gefercan.github.io/images/archive/';
+        const LIGHTBOX_FOLDER = 'lightbox/';
+        const THUMBNAIL_FOLDER = 'thumbnails/';
+
+        const COLUMN_RULES = [
+            ['thumbnail',    h => h.includes('thumb')],
+            ['lightbox',     h => h.includes('lightbox') || h.startsWith('image') || h === 'jpeg'],
+            ['height',       h => h.includes('height')],
+            ['width',        h => h.includes('width')],
+            ['print',        h => h.includes('print')],
+            ['availability', h => h.includes('availab')],
+            ['year',         h => h === 'year'],
+            ['title',        h => h.includes('title')],
+            ['event',        h => h.includes('event')],
+            ['technique',    h => h.includes('technique')],
+            ['medium',       h => h.includes('medium')],
+            ['support',      h => h.includes('support')],
+            ['category',     h => h.includes('category')],
+            ['price',        h => h.includes('price')],
+            ['commentary',   h => h.includes('comment')],
+            ['keywords',     h => h.includes('keyword')]
+        ];
+        const FIELD_ORDER = ['year', 'title', 'event', 'height', 'width', 'technique', 'medium', 'support',
+                             'category', 'availability', 'lightbox', 'thumbnail', 'print', 'price', 'commentary', 'keywords'];
+
+        function splitCsvRow(row) {
+            const out = [];
+            let cur = '', quoted = false;
+            for (let i = 0; i < row.length; i++) {
+                const ch = row[i];
+                if (ch === '"' && quoted && row[i + 1] === '"') { cur += '"'; i++; }
+                else if (ch === '"') quoted = !quoted;
+                else if (ch === ',' && !quoted) { out.push(cur.trim()); cur = ''; }
+                else cur += ch;
+            }
+            out.push(cur.trim());
+            return out;
+        }
+
+        function resolveImageUrl(value, folder) {
+            let src = String(value || '').trim().replace(/^"|"$/g, '');
+            if (!src) return '';
+            src = src.replace(/,(jpe?g|png|webp|gif|avif)$/i, '.$1');
+            if (!/\.(jpe?g|png|webp|gif|avif)(\?.*)?$/i.test(src)) return '';
+            if (/^(https?:)?\/\//i.test(src) || src.startsWith('/') || src.startsWith('./') || src.startsWith('data:')) return src;
+            if (/^[\w-]+(\.[\w-]+)+\//.test(src)) return 'https://' + src;
+            if (src.includes('/')) return src;
+            return IMAGE_BASE + folder + src;
+        }
+
+        function csvToWorks(csvText) {
+            const lines = String(csvText).replace(/^\uFEFF/, '').replace(/\r/g, '')
+                .split('\n').map(l => l.trim()).filter(l => l !== '');
+
+            let start = lines.findIndex(l => /^"?year"?\s*,/i.test(l));
+            const hasHeader = start !== -1;
+            if (!hasHeader) start = lines.findIndex(l => /^\d{4}\s*,/.test(l));
+            if (start === -1) return [];
+
+            let header = '';
+            const records = [];
+            lines.slice(start).forEach((line, i) => {
+                if (/^\d{4}\s*,/.test(line)) records.push(line);
+                else if (records.length) records[records.length - 1] += ' ' + line;
+                else if (hasHeader) header += (i ? ' ' : '') + line;
+            });
+
+            let columns = FIELD_ORDER;
+            if (header) {
+                const found = splitCsvRow(header).map(h => {
+                    const name = h.toLowerCase().replace(/\s+/g, ' ').trim();
+                    const rule = COLUMN_RULES.find(([, test]) => test(name));
+                    return rule ? rule[0] : null;
+                });
+                if (found.filter(Boolean).length >= 5) columns = found;
+            }
+
+            const fixes = { distroyed: 'destroyed' };
+
+            return records.map(record => {
+                const values = splitCsvRow(record);
+                const work = {};
+                FIELD_ORDER.forEach(key => work[key] = '');
+                columns.forEach((key, i) => { if (key && !work[key]) work[key] = values[i] !== undefined ? values[i] : ''; });
+
+                work.year = parseInt(work.year, 10) || work.year;
+                work.height = parseFloat(work.height) || work.height;
+                work.width = parseFloat(work.width) || work.width;
+                if (!work.title || work.title.toLowerCase() === 'na') work.title = 'Untitled';
+                const av = work.availability.toLowerCase();
+                if (fixes[av]) work.availability = fixes[av];
+
+                work.lightbox = resolveImageUrl(work.lightbox, LIGHTBOX_FOLDER);
+                work.thumbnail = resolveImageUrl(work.thumbnail, THUMBNAIL_FOLDER);
+                if (!work.thumbnail) work.thumbnail = work.lightbox;
+                if (!work.lightbox) work.lightbox = work.thumbnail;
+                return work;
+            });
+        }
+
+        // ===================== Helpers =====================
+        function escapeHtml(value) {
+            return String(value == null ? '' : value)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function hasValue(value) {
+            return value !== undefined && value !== null && String(value).trim() !== '' && String(value).toLowerCase() !== 'na';
+        }
+
+        function normalize(text) {
+            return String(text || '').toLowerCase().replace(/\s+/g, ' ').trim();
+        }
+
+        function workSize(work) {
+            return hasValue(work.height) && hasValue(work.width) ? `${work.height} × ${work.width}` : '';
+        }
+
+        // ===================== Related works table =====================
+        let relatedWorks = [];
+
+function pickRelated(allWorks) {
+    const word = normalize(RELATED_VALUE);
+    return allWorks.filter(w => normalize(w[RELATED_FIELD]).includes(word));
+}
+
+        async function loadRelatedWorks() {
+            let list = [];
+            try {
+                const res = await fetch(CSV_FILE + '?v=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) throw new Error(res.status);
+                list = pickRelated(csvToWorks(await res.text()));
+            } catch (err) {
+                console.warn(`Could not load ${CSV_FILE} (${err.message}); using RELATED_WORKS_CSV.`);
+            }
+            if (!list.length) list = pickRelated(csvToWorks(RELATED_WORKS_CSV));
+            relatedWorks = list;
+            renderRelatedWorks();
+        }
+
+        function imageFailed(img) {
+            const fallback = img.dataset.fallback;
+            if (fallback && img.src !== fallback) {
+                img.dataset.fallback = '';
+                img.src = fallback;
+                return;
+            }
+            const box = img.parentElement;
+            img.remove();
+            if (box) box.classList.remove('has-image');
+        }
+
+        function workThumb(work) {
+            const label = `<span>${escapeHtml(work.technique)}<br>${escapeHtml(work.year)}</span>`;
+            if (hasValue(work.thumbnail)) {
+                const fallback = work.lightbox !== work.thumbnail ? escapeHtml(work.lightbox) : '';
+                return `<div class="work-placeholder has-image works-thumb">${label}<img src="${escapeHtml(work.thumbnail)}" data-fallback="${fallback}" alt="${escapeHtml(work.title)}" loading="lazy" decoding="async" onerror="imageFailed(this)"></div>`;
+            }
+            return `<div class="work-placeholder works-thumb">${label}</div>`;
+        }
+
+        function renderRelatedWorks() {
+            const tableBody = document.getElementById('works-table-body');
+            tableBody.innerHTML = '';
+            relatedWorks.forEach(work => {
+                const row = document.createElement('tr');
+                row.tabIndex = 0;
+                row.innerHTML = `
+                    <td>${workThumb(work)}</td>
+                    <td>${escapeHtml(work.title)}</td>
+                    <td class="col-keep">${escapeHtml(work.year)}</td>
+                    <td class="col-keep">${escapeHtml(work.technique)}</td>
+                    <td class="col-hide-sm">${escapeHtml(work.medium)} on ${escapeHtml(work.support)}</td>
+                    <td class="col-hide-sm col-keep">${escapeHtml(workSize(work))}</td>
+                    <td class="col-hide-sm">${escapeHtml(work.event)}</td>
+                    <td class="col-hide-sm">${escapeHtml(work.availability)}</td>
+                `;
+                row.onclick = () => openWorkModal(work);
+                row.onkeydown = e => { if (e.key === 'Enter') openWorkModal(work); };
+                tableBody.appendChild(row);
+            });
+            const n = relatedWorks.length;
+            document.getElementById('related-works-count').textContent =
+                n ? `${n} ${n === 1 ? 'work' : 'works'}` : 'The related works could not be found in the archive.';
+        }
+
+        // ===================== Related texts list =====================
+        const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+        function parseDate(value) {
+            const [y = '', m = '', d = ''] = String(value || '').trim().split('-');
+            const month = MONTHS[parseInt(m, 10) - 1] || '';
+            const day = parseInt(d, 10) || '';
+            return {
+                year: y,
+                label: [day, month].filter(Boolean).join(' '),
+                sortKey: [y || '0000', m.padStart(2, '0'), String(d).padStart(2, '0')].join('-')
+            };
+        }
+
+        function renderRelatedTexts() {
+            const container = document.getElementById('related-texts');
+            const list = [...RELATED_TEXTS].sort((a, b) =>
+                parseDate(b.date).sortKey.localeCompare(parseDate(a.date).sortKey));   // newest first
+
+            container.innerHTML = list.map(text => {
+                const date = parseDate(text.date);
+                const external = /^https?:\/\//i.test(text.url || '');
+                const inner = `
+                    <div class="text-date">
+                        <span class="text-year">${escapeHtml(date.year)}</span>
+                        ${escapeHtml(date.label)}
+                    </div>
+                    <div class="text-body">
+                        <h3 class="text-title">${escapeHtml(text.title)}</h3>
+                        ${text.subtitle ? `<p class="text-subtitle">${escapeHtml(text.subtitle)}</p>` : ''}
+                        <p class="text-preview">${escapeHtml(text.preview)}</p>
+                    </div>`;
+                if (!text.url) return `<div class="text-row">${inner}<span></span></div>`;
+                return `<a class="text-row" href="${escapeHtml(text.url)}"${external ? ' target="_blank" rel="noopener"' : ''}>
+                        ${inner}
+                        <span class="material-symbols-outlined text-go">${external ? 'open_in_new' : 'arrow_forward'}</span>
+                    </a>`;
+            }).join('');
+
+            const n = RELATED_TEXTS.length;
+            document.getElementById('related-texts-count').textContent = `${n} ${n === 1 ? 'text' : 'texts'}`;
+        }
+
+        // ===================== Lightbox (same as archive) =====================
+        let lightboxList = [];
+        let lightboxIndex = 0;
+
+        function openWorkModal(work) {
+            lightboxList = relatedWorks;
+            lightboxIndex = Math.max(0, lightboxList.indexOf(work));
+            renderLightbox();
+            document.getElementById('work-modal').classList.add('open');
+            document.body.classList.add('lightbox-lock');
+            document.querySelector('.lightbox-close').focus();
+        }
+
+        function stepLightbox(direction) {
+            if (!lightboxList.length) return;
+            lightboxIndex = (lightboxIndex + direction + lightboxList.length) % lightboxList.length;
+            renderLightbox();
+        }
+
+        function renderLightbox() {
+            const work = lightboxList[lightboxIndex];
+            const media = document.getElementById('lightbox-media');
+            const showPlaceholder = () => {
+                media.innerHTML = `<div class="lightbox-placeholder">
+                        <span class="material-symbols-outlined">image</span>
+                        <span>image not available yet</span>
+                    </div>`;
+                media.style.cssText = 'display:contents;';
+            };
+
+            if (hasValue(work.lightbox)) {
+                media.style.cssText = 'width:100%;height:100%;display:flex;align-items:center;justify-content:center;';
+                media.innerHTML = '';
+                const img = new Image();
+                img.alt = work.title;
+                let triedFallback = false;
+                img.onerror = () => {
+                    if (!triedFallback && hasValue(work.thumbnail) && work.thumbnail !== work.lightbox) {
+                        triedFallback = true;
+                        img.src = work.thumbnail;
+                    } else if (lightboxList[lightboxIndex] === work) {
+                        showPlaceholder();
+                    }
+                };
+                img.src = work.lightbox;
+                media.appendChild(img);
+            } else {
+                showPlaceholder();
+            }
+
+            document.getElementById('lightbox-counter').textContent = `${lightboxIndex + 1} / ${lightboxList.length}`;
+            document.getElementById('lightbox-title').textContent = work.title;
+            document.getElementById('lightbox-year').textContent = work.year;
+
+            const fields = [
+                ['year', work.year],
+                ['technique', work.technique],
+                ['medium', work.medium],
+                ['support', work.support],
+                ['size', workSize(work) ? `${workSize(work)} cm (h × w)` : ''],
+                ['theme', work.category],
+                ['event', work.event],
+                ['availability', work.availability],
+                ['print available', work.print],
+                ['price', work.price],
+                ['commentary', work.commentary],
+                ['keywords', work.keywords]
+            ];
+            document.getElementById('lightbox-details').innerHTML = fields
+                .map(([label, value]) => `<dt>${label}</dt><dd>${hasValue(value) ? escapeHtml(value) : '<span class="lightbox-empty">—</span>'}</dd>`)
+                .join('');
+
+            const single = lightboxList.length < 2;
+            document.querySelector('.lightbox-prev').style.display = single ? 'none' : '';
+            document.querySelector('.lightbox-next').style.display = single ? 'none' : '';
+        }
+
+        function closeWorkModal() {
+            document.getElementById('work-modal').classList.remove('open');
+            document.body.classList.remove('lightbox-lock');
+        }
+
+        document.getElementById('work-modal').onclick = function(e) {
+            if (e.target === this || e.target.id === 'lightbox-stage') closeWorkModal();
+        };
+
+        document.addEventListener('keydown', function(e) {
+            if (!document.getElementById('work-modal').classList.contains('open')) return;
+            if (e.key === 'Escape') closeWorkModal();
+            if (e.key === 'ArrowLeft') stepLightbox(-1);
+            if (e.key === 'ArrowRight') stepLightbox(1);
+        });
+
+        (function() {
+            let startX = null;
+            const stage = document.getElementById('lightbox-stage');
+            stage.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+            stage.addEventListener('touchend', e => {
+                if (startX === null) return;
+                const dx = e.changedTouches[0].clientX - startX;
+                if (Math.abs(dx) > 50) stepLightbox(dx < 0 ? 1 : -1);
+                startX = null;
+            });
+        })();
+
+        // ===================== Navigation (unchanged) =====================
         function toggleMenu() {
             document.getElementById('nav-menu').classList.toggle('show');
         }
@@ -721,6 +1571,12 @@ What will remain of it? Or is the object a more proper comparison, animated by t
             if (!nav.contains(e.target) && !hamburger.contains(e.target)) {
                 navMenu.classList.remove('show');
             }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadRelatedWorks();
+            renderRelatedTexts();
         });
     </script>
 
