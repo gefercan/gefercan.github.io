@@ -1,25 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="description" content="A-B=C, video installation by German Fernandez Cantos (gefercan), commissioned by Alserkal Avenue for Alserkal Art Week 2022.">
-    <meta name="keywords" content="gefercan, German Fernandez Cantos, A-B=C, Alserkal Avenue, Alserkal Art Week 2022, video installation, projection, videoart, contemporary art, Dubai, peruvian artist">
+    <meta name="keywords" content="gefercan, German Fernandez Cantos, A-B=C, Alserkal Avenue, video installation, projection, videoart, contemporary art, Dubai">
     <meta name="author" content="German Fernandez, gefercan">
     <meta name="copyright" content="© 2000-2026 german fernandez">
-    <meta name="HandheldFriendly" content="True">
-    <!--here comes og tags for social media-->
+
     <meta property="og:title" content="A-B=C — german fernandez cantos">
     <meta property="og:site_name" content="german-fernandez.com">
     <meta property="og:description" content="Video installation commissioned by Alserkal Avenue, Art Week 2022">
-    <meta property="og:url" content="http://www.german-fernandez.com">
+    <meta property="og:url" content="https://www.german-fernandez.com">
     <meta property="og:image" content="https://gefercan.github.io/images/gefercan_alserkal.png">
+
     <meta name="twitter:title" content="A-B=C — German Fernandez Cantos">
     <meta name="twitter:description" content="Video installation commissioned by Alserkal Avenue, Art Week 2022">
     <meta name="twitter:image" content="https://gefercan.github.io/images/gefercan_alserkal.png">
     <meta name="twitter:card" content="summary_large_image">
 
-    <title> gefercan — draft Opera </title>
+    <title>gefercan — A-B=C</title>
+
     <style>
         * {
             margin: 0;
@@ -33,7 +36,8 @@
             color: #000;
         }
 
-        /* Header (unchanged) */
+        /* HEADER */
+
         header {
             position: fixed;
             top: 0;
@@ -98,13 +102,95 @@
             width: 25px;
             height: 2px;
             background: #000;
-            transition: 0.3s;
         }
 
-        /* Main */
+        /* MAIN */
+
         main {
             margin-top: 80px;
             min-height: calc(100vh - 80px);
+        }
+
+        #page_title {
+            padding: 5% 0 20%;
+            font-weight: normal;
+        }
+
+        .projects-page-title {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 40px 0;
+        }
+
+        /* PROJECT PAGE LAYOUT */
+
+        .project-layout {
+            display: grid;
+            grid-template-columns: 240px minmax(0, 1fr);
+            gap: 40px;
+            align-items: start;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .project-sidebar {
+            position: sticky;
+            top: 110px;
+            max-height: calc(100vh - 130px);
+            overflow-y: auto;
+            border-top: 1px solid #000;
+            padding-top: 16px;
+        }
+
+        .project-sidebar h2 {
+            font-size: 14px;
+            font-weight: normal;
+            margin-bottom: 16px;
+        }
+
+        .project-sidebar ol {
+            list-style: none;
+            border-top: 1px solid #eee;
+        }
+
+        .project-sidebar li {
+            border-bottom: 1px solid #eee;
+        }
+
+        .project-sidebar a {
+            display: grid;
+            grid-template-columns: 28px minmax(0, 1fr);
+            gap: 8px;
+            padding: 12px 0;
+            color: #000;
+            text-decoration: none;
+            font-size: 14px;
+            line-height: 1.4;
+            transition: background-color 0.2s;
+        }
+
+        .project-sidebar a:hover,
+        .project-sidebar a[aria-current="page"] {
+            background: #f0f0f0;
+        }
+
+        .project-number {
+            color: #777;
+            font-size: 11px;
+            padding-top: 2px;
+        }
+
+        .project-content {
+            min-width: 0;
+        }
+
+        .project-content .wrap {
+            max-width: none;
+            margin-left: 0;
+            margin-right: 0;
+            padding-left: 0;
+            padding-right: 0;
         }
 
         .wrap {
@@ -113,11 +199,17 @@
             padding: 0 40px;
         }
 
+        /* GENERAL SECTIONS */
+
         section {
             padding: 80px 0;
         }
 
-        /* Two-column row: title/subtitle left, text right */
+        .intro {
+            padding-top: 0;
+            padding-bottom: 50px;
+        }
+
         .split {
             display: grid;
             grid-template-columns: 5fr 7fr;
@@ -138,20 +230,6 @@
             letter-spacing: 0;
             margin-bottom: 18px;
             color: #555;
-        }
-
-        /* Image placeholder */
-        .img-placeholder {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            border: 1px dashed #999;
-            background: #f5f5f5;
-            color: #777;
-            font-size: 13px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-transform: lowercase;
         }
 
         .split h2 {
@@ -183,13 +261,8 @@
             color: #333;
         }
 
-        /* Project intro */
-        .intro {
-            padding-top: 120px;
-            padding-bottom: 50px;
-        }
+        /* PROJECT SPECIFICATIONS */
 
-        /* Specs bar: horizontal, divided vertically (same language as nav) */
         .specs {
             display: grid;
             grid-template-columns: repeat(6, 1fr);
@@ -217,9 +290,10 @@
             margin-bottom: 4px;
         }
 
-        /* Images */
+        /* IMAGES */
+
         figure {
-            margin: 0;
+            margin: 0 0 40px;
         }
 
         figure img {
@@ -228,28 +302,21 @@
             height: auto;
         }
 
+        .img-placeholder {
+            width: 100%;
+            background: #f5f5f5;
+            color: #777;
+            font-size: 13px;
+        }
+
         figure figcaption {
             font-size: 12px;
             color: #777;
             margin-top: 10px;
         }
 
-        /* Black block */
-        .dark {
-            background: #000;
-            color: #fff;
-        }
+        /* NUMBERED BLOCKS */
 
-        .dark .label,
-        .dark figcaption {
-            color: #999;
-        }
-
-        .dark .split p {
-            color: #ddd;
-        }
-
-        /* Numbered blocks */
         .steps {
             list-style: none;
             display: grid;
@@ -281,7 +348,8 @@
             color: #333;
         }
 
-        /* Caption / quote */
+        /* CAPTION / QUOTE */
+
         .caption {
             padding: 60px 0;
             border-top: 1px solid #eee;
@@ -302,41 +370,217 @@
             margin-top: 16px;
         }
 
-        /* Archive links */
-        .archive-links {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
+        /* RELATED WORKS AND RELATED TEXTS */
+
+        .related-section {
+            padding: 80px 0;
         }
 
-        .archive-links a {
+        .related-head {
+            margin-bottom: 30px;
+        }
+
+        .related-head a {
+            color: #000;
+        }
+
+        .related-head p {
+            font-size: 14px;
+            color: #333;
+        }
+
+        /* Related works table */
+
+        .works-table-wrap {
+            overflow-x: auto;
+        }
+
+        .works-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            border-top: 1px solid #000;
+        }
+
+        .works-table th {
+            text-align: left;
+            font-weight: normal;
+            font-size: 12px;
+            color: #666;
+            padding: 8px;
+            border-bottom: 1px solid #000;
+            white-space: nowrap;
+        }
+
+        .works-table td {
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+            vertical-align: middle;
+        }
+
+        .works-table tbody tr {
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .works-table tbody tr:hover,
+        .works-table tbody tr:focus-visible {
+            background-color: #f0f0f0;
+            outline: none;
+        }
+
+        .works-table td:first-child {
+            width: 72px;
+        }
+
+        .works-thumb {
+            display: block;
+            width: 72px;
+            min-width: 72px;
+            aspect-ratio: 9 / 8;
+            object-fit: cover;
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+        }
+
+        .work-placeholder {
+            width: 72px;
+            min-width: 72px;
+            aspect-ratio: 9 / 8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            color: #777;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        /* Related texts list */
+
+        .texts-list-head,
+        .text-row {
+            display: grid;
+            grid-template-columns: 110px minmax(0, 1fr) 32px;
+            gap: 24px;
+        }
+
+        .texts-list-head {
+            font-size: 12px;
+            color: #666;
+            padding: 10px 8px;
+            border-top: 1px solid #000;
+            border-bottom: 1px solid #000;
+        }
+
+        .text-row {
+            display: grid;
+            padding: 20px 8px;
+            border-bottom: 1px solid #eee;
             color: #000;
             text-decoration: none;
-            display: block;
+            transition: background-color 0.3s;
         }
 
-        .archive-links img {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-            display: block;
-            border: 1px solid #eee;
-            transition: opacity 0.3s;
+        .text-row:hover,
+        .text-row:focus-visible {
+            background-color: #f0f0f0;
+            outline: none;
         }
 
-        .archive-links a:hover img {
-            opacity: 0.75;
+        .text-date {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
         }
 
-        .archive-links span {
+        .text-date .text-year {
             display: block;
-            font-size: 13px;
+            font-size: 16px;
+            color: #000;
+        }
+
+        .text-title {
+            font-size: 18px;
+            font-weight: normal;
+            line-height: 1.3;
+        }
+
+        .text-subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .text-preview {
             margin-top: 8px;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #333;
         }
 
-        .archive-links small {
-            color: #777;
+        .text-go {
+            align-self: center;
+            width: 24px;
+            overflow: hidden;
+            color: #666;
         }
+
+        /* RELATED SECTION FOOTER */
+
+        .related-foot {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #666;
+            padding-top: 16px;
+        }
+
+        .related-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .related-foot a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: #000;
+            text-decoration: none;
+            border: 1px solid #000;
+            padding: 6px 14px;
+            transition: background-color 0.3s;
+        }
+
+        .related-foot a:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* MATERIAL SYMBOLS */
+
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: 300;
+            font-style: normal;
+            font-size: 20px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            direction: ltr;
+            -webkit-font-smoothing: antialiased;
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+            vertical-align: middle;
+        }
+
+        /* BACK LINK */
 
         .back {
             display: inline-block;
@@ -352,8 +596,10 @@
             background-color: #f0f0f0;
         }
 
-        /* Mobile */
+        /* MOBILE */
+
         @media (max-width: 768px) {
+
             .hamburger {
                 display: flex;
             }
@@ -388,7 +634,33 @@
             nav ul li a:hover,
             nav ul li a.active {
                 background-color: #f0f0f0;
-                font-size: 3em;
+            }
+
+            .projects-page-title {
+                padding: 24px 20px 0;
+            }
+
+            .project-layout {
+                grid-template-columns: 1fr;
+                gap: 0;
+                padding: 0 20px;
+            }
+
+            .project-sidebar {
+                position: static;
+                max-height: none;
+                margin-bottom: 28px;
+                padding-top: 12px;
+            }
+
+            .project-sidebar ol {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                column-gap: 20px;
+            }
+
+            .project-sidebar a {
+                padding: 10px 4px;
             }
 
             .wrap {
@@ -400,7 +672,7 @@
             }
 
             .intro {
-                padding-top: 60px;
+                padding-top: 0;
             }
 
             .split {
@@ -428,50 +700,174 @@
                 border-left: 1px solid #000;
             }
 
-            .archive-links {
-                grid-template-columns: repeat(2, 1fr);
+            .project-content .wrap {
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .texts-list-head,
+            .text-row {
+                grid-template-columns: 75px minmax(0, 1fr) 20px;
+                gap: 12px;
+            }
+
+            .works-table {
+                font-size: 12px;
+            }
+
+            .works-table th,
+            .works-table td {
+                padding: 6px 4px;
+                white-space: normal;
+                overflow-wrap: anywhere;
+                vertical-align: top;
+            }
+
+            .works-table th {
+                font-size: 10px;
+            }
+
+            .works-table .col-hide-sm {
+                display: none;
+            }
+
+            .works-table .col-keep {
+                overflow-wrap: normal;
+                hyphens: none;
+            }
+
+            .works-table td:first-child {
+                padding-left: 0;
+            }
+
+            .related-foot {
+                align-items: flex-start;
             }
         }
 
-        /* Stack columns only on small phones */
         @media (max-width: 600px) {
             .split {
                 grid-template-columns: 1fr;
             }
         }
     </style>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
+
 </head>
 
-
-
-
 <body>
+
+    <!-- HEADER -->
+
     <header>
         <div class="header-content">
-            <a href="index.html" class="logo" >/// german fernandez cantos</a>
+
+            <a href="./index.html" class="logo">
+                /// german fernandez cantos
+            </a>
+
             <nav>
-  <ul id="nav-menu">
-                    <li> projects <a href="./gefercan_projects.html"> </a>   </li>
-                    <li><a href="./gefercan_archive.html"> archive </a> </li>
-                    <li><a href="./gefercan_writings.html"> writings </a></li>
-                    <li><a href="./gefercan_bio.html"> cv bio </a> </li>
-                    <li><a href="./gefercan_contact.html">contact</a> </li>                  
+                <ul id="nav-menu">
+                    <li><a href="./gefercan_projects.html">projects</a></li>
+                    <li><a href="./gefercan_archive.html">archive</a></li>
+                    <li><a href="./gefercan_writings.html">writings</a></li>
+                    <li><a href="./gefercan_bio.html">cv bio</a></li>
+                    <li><a href="./gefercan_contact.html">contact</a></li>
                 </ul>
             </nav>
+
             <div class="hamburger" onclick="toggleMenu()">
                 <span></span>
                 <span></span>
                 <span></span>
             </div>
+
         </div>
     </header>
 
+
     <main>
 
-        <!-- 1. Title + brief — What is the project? -->
+        <!-- FULL-WIDTH PAGE TITLE -->
+
+        <div class="projects-page-title">
+            <h1 id="page_title">Projects</h1>
+        </div>
+
+
+        <!-- SIDEBAR AND PROJECT CONTENT -->
+
+        <div class="project-layout">
+
+            <!-- PROJECT SIDEBAR -->
+
+            <aside class="project-sidebar" aria-label="Project navigation">
+
+                <h2>selected projects</h2>
+
+                <ol>
+                    <li>
+                        <a href="./gefercan_projects.html#project-01" >
+                            <span class="project-number">01</span>
+                            <span>ID Entity</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./gefercan_projects.html#project-02" >
+                            <span class="project-number">02</span>
+                            <span>A-B=C</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./gefercan_projects.html#project-03"  >
+                            <span class="project-number">03</span>
+                            <span>Room Creatures</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./gefercan_projects.html#project-04" aria-current="page">
+                            <span class="project-number">04</span>
+                            <span>Draft for an Opera</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./gefercan_projects.html#project-05" >
+                            <span class="project-number">05</span>
+                            <span>The Journeyman</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./gefercan_projects.html#project-06">
+                            <span class="project-number">06</span>
+                            <span>Poetic Web</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./gefercan_projects.html#project-06">
+                            <span class="project-number">06</span>
+                            <span>Polyptich of Marvels</span>
+                        </a>
+                    </li>
+                </ol>
+
+            </aside>
+
+
+            <!-- PROJECT CONTENT -->
+
+            <div class="project-content" id="project-01">
+  
+
+   <!-- 1. Title + brief — What is the project? -->
         <section class="intro">
             <div class="wrap split">
-                <h1><small>Studio, 2025</small>Draft for an Opera</h1>
+                <h1><small>Abu Dhabi Cultural Foundation, 2024</small>ID Entity</h1>
                 <div class="brief">
                     <span class="label">what is the project</span>
                     <p>A-B=C is a video installation commissioned by Alserkal Avenue for
@@ -483,31 +879,26 @@
         </section>
 
         <!-- 2. Specs bar -->
+
+
+
         <div class="wrap">
-            <ul class="specs">
-                <li><span>year</span>2025</li>
-                <li><span>type</span>Video installation</li>
-                <li><span>medium</span>Light projection, objects</li>
-                <li><span>source</span>Historical images</li>
-                <li><span>dimensions</span>Variable</li>
-                <li><span>commission</span>To be defined</li>
-            </ul>
+
 
             <!-- 3. Image placeholder: replace the div with
                  <img src="images/YOUR_IMAGE.png" alt="..."> -->
-             <figure>
-                <img src="images/projects/05/draftOpera8.jpg" alt="Movement (Tiepolo), related video work, 2022">
-                <figcaption>Related work: Movement (Tiepolo), 2022, video.</figcaption>
-            </figure>
-             <figure>
-                <img src="images/projects/05/draftOpera1.jpg" alt="Movement (Tiepolo), related video work, 2022">
-                <figcaption>Related work: Movement (Tiepolo), 2022, video.</figcaption>
+            <figure>
+                <div class="img-placeholder">
+                    <img src="images/projects/01/adcf_01.jpg" alt="A-B=C, projected historical image interrupted by objects">  
+                </div>
+                <figcaption>A-B=C, installation view. Alserkal Avenue, Dubai, 2022.</figcaption>
             </figure>
             <figure>
-                <img src="images/projects/05/draftOpera6.jpg" alt="Movement (Tiepolo), related video work, 2022">
-                <figcaption>Related work: Movement (Tiepolo), 2022, video.</figcaption>
+                <div class="img-placeholder">
+                    <img src="images/projects/01/adcf_000.jpg" alt="A-B=C, projected historical image interrupted by objects">  
+                </div>
+                <figcaption>A-B=C, installation view. Alserkal Avenue, Dubai, 2022.</figcaption>
             </figure>
-            
         </div>
 
         <!-- 4. Subtitle + text — What is the central question? -->
@@ -518,13 +909,15 @@
                     <h2>What is left of an image when something gets in its way?</h2>
                 </div>
                 <div>
-                    <p>Identity is permutable, permeable, and despite this, a keystone to build our individual and collective structures. To explore the different vertex of the question that surround identity, picking just two now: both in time (vanitas) and in space ( geography) and how they permeate a construction. What is in a role? What is in a costume, an appearance?. A simulacrum, a disguise, an appearance, designed for an speciﬁc point of view.
-The mask as a key catalyst of a performance, the mise en scene and the permanent simulacre, the performance is a game of roles and actions that occurs as a set up is put in place, dealing with the appearances of an imported normality, a cosmos, chaos briddled thanks to this hierarchical act. 
-The social fabric is maintained by symbols of different guise. The banner, the heraldic crest, the altar, all of them offer a superimposed layer to our organisational reality, thus building a new layer to our identity. The improvisational nature of the objects is witness of the need to build and cover.</p>
-                    <p>These compositions were composed as animical works that enter the latent space of the world that aims to be the one where the project develops. It has an aesthetic of black and white photography of early 19th century. This brings the aura of an early medium capturing a reality that is changing
-The characters however also live beyond this layers and could not help but discern its alterity from those layers.
-But what are the real identities of each? Is there such a thing?
-The characters are isolated but also they represent themselves in portraits as the summum of all the layers that form the reality in which they live and operate, mythical entities and symbolic superstructures upon them.</p>
+                    <p>The title is a subtraction. A is the projected image, B is
+                    whatever stands between the projector and the wall, and C is what
+                    reaches the surface: a broken image the viewer still reads as a whole.</p>
+                    <p>The work asks how much an image can lose and stay itself. It treats
+                    the projection as something that holds on: it keeps going, even
+                    when it is cut into pieces.</p>
+                    <p>The slow and historically sanctioned process of a painting, simple juxtaposition that hacks the perceptual system in a simple gestalt conﬁgured to catch a moment and a memory.
+The act of painting is made over a patched surface, a geography of pasted canvas, cut and torn in pieces and collaged back into a textured canvas.
+In a time where the media is the message, the object is fragmented, pulverized, to achieve a transmuted permanence, but nevertheless enact an act of data gathering, a fragmented recollection where the interstices are ﬁlled, imagined, assimilated, The temporary physical conﬁguration mets its deadline and what remains is the recollection, the attempt, the variation. Born again.</p>
                 </div>
 
             </div>
@@ -533,19 +926,34 @@ The characters are isolated but also they represent themselves in portraits as t
         <!-- 5. Image -->
         <div class="wrap">
             <!-- swap for an installation/detail photo when available -->
-             <figure>
-                <img src="images/projects/05/draftOpera5.jpg" alt="Movement (Tiepolo), related video work, 2022">
-                <figcaption>Related work: Movement (Tiepolo), 2022, video.</figcaption>
+            <figure>
+                <img src="images/projects/01/adcf_02.jpg" alt="A-B=C, projected historical image interrupted by objects">
+                <figcaption>Detail: objects in the projector's beam.</figcaption>
             </figure>
-             <figure>
-                <img src="images/projects/05/draftOpera7.jpg" alt="Movement (Tiepolo), related video work, 2022">
-                <figcaption>Related work: Movement (Tiepolo), 2022, video.</figcaption>
+            <figure>
+                <img src="images/projects/01/adcf_03.jpg" alt="A-B=C, projected historical image interrupted by objects">
+                <figcaption>A-B=C, installation view. Alserkal Avenue, Dubai, 2022.</figcaption>
             </figure>
-             <figure>
-                <img src="images/projects/05/draftOpera9.jpg" alt="Movement (Tiepolo), related video work, 2022">
-                <figcaption>Related work: Movement (Tiepolo), 2022, video.</figcaption>
+            <figure>
+                <img src="images/projects/01/adcf_05.jpg" alt="A-B=C, projected historical image interrupted by objects">
+                <figcaption>A-B=C, installation view. Alserkal Avenue, Dubai, 2022.</figcaption>
             </figure>
         </div>
+
+   <!-- 8. specs -->
+
+      <div class="wrap">
+            <ul class="specs">
+                <li><span>year</span>2024</li>
+                <li><span>type</span>painting,collage, installation</li>
+                <li><span>medium</span>Light projection,acrylic on canvas, collage, objects</li>
+                <li><span>dimensions</span>Variable</li>
+                <li><span>commission</span>self· curated </li>
+            </ul>
+
+         
+        </div>
+
 
         <!-- 6. Black block — What did you actually produce? -->
   
@@ -556,18 +964,49 @@ The characters are isolated but also they represent themselves in portraits as t
                     <h2>A site-specific projection, built from historical images and objects.</h2>
                 </div>
                 <div>
-                    <p>Illusion
-This project also delves a little into the staging as an act of creation where the simulacrum gets realised and where gestures and positions are performed and read across the space. These readings are displayed in most of the images of the project. BEhind them, the scenery needs to be constructed and set up.
-</p><p>
-Attempts
-The body without organs as an starting point , the initial impulse, the starting palpitation that allows the continuation to become, to remain, and the indication of a present absence,a vestige or a carcass, or a symbol, or a skin, or a costume: a protective layer that hide and show at the same time, a ritual renovated everyday, a layering, a stratiﬁcation.
-</p><p>
-Variations
-The imagery spreads trough differentes pieces such as this one exhibited in the Art Festival of Ras Al Khaimah. This time a hanging piece where the characters are all depicted in a universe of a fantastic realm.</p>
+                    <p>The body without organs as an starting point , the initial impulse, the starting palpitation that allows the continuation to become, to remain, and the indication of a present absence,a vestige or a carcass, or a symbol, or a skin, or a costume: a protective layer that hide and show at the same time, a ritual renovated everyday, a layering, a stratiﬁcation.
+The mask as a key catalyst of a performance, the mise en scene and the permanent simulacre, the performance is a game of roles and actions that occurs as a set up is put in place, dealing with the appearances of an imported normality, a cosmos, chaos briddled thanks to this hierarchical act
+When the identity is so diffused , how you build an identity that is not other than your reality, and your context?. If an identity is build upon choices and intermediations, skin and boundaries, how you build it? How you perform it? </p>
+                    <p>The object is reconstructed and virtualized, transmuted, recontextualized, re-placed and replaced via a sosias, a remembrance, a memory, a revival, a conﬁguration that evoques the original, but is it enough? is it the same? it brings more questions than answers but remains a symbolic act encompassing our quest for permanence.
+The object is reconstructed and virtualized, transmuted, recontextualized, re-placed and replaced via a sosias, a remembrance, a memory, a revival, a conﬁguration that evoques the original, but is it enough? is it the same? it brings more questions than answers but remains a symbolic act encompassing our quest for permanence.
+The object is reconstructed and virtualized, recontextualized, re-placed and replaced via a sosias, a remembrance, a memory, a revival, a conﬁguration that evoques the original, but is it enough? is it the same? it brings more questions than answers but remains a symbolic act encompassing our quest for permanence..</p>
                 </div>
 
             </div>
         </section>
+
+
+
+
+        <!-- 8. Image -->
+        <div class="wrap">
+            <!-- swap for an exhibition/audience photo when available -->
+            <figure>
+                <img src="https://gefercan.github.io/images/archive/lightbox/tiepolo1.png" alt="Movement (Tiepolo), related video work, 2022">
+                <figcaption>Related work: Movement (Tiepolo), 2022, video.</figcaption>
+            </figure>
+        </div>
+
+        <!-- 9. Title left + text right — What makes the work interesting? -->
+        <section>
+            <div class="wrap split">
+                <div>
+                    <span class="label">why it matters</span>
+                    <h2>The viewer finishes the image.</h2>
+                </div>
+                <div>
+                    <p>The installation uses perception. The image can only be whole in the
+                    viewer's eye, which joins the scattered pieces back into one picture.
+                    Looking becomes part of the work.</p>
+                    <p>Using historical images adds a second layer: the old images
+                    persist when interrupted, just as the projection does. The installation
+                    stages, at small scale, how images survive being cut, moved and
+                    reframed.</p>
+                </div>
+            </div>
+        </section>
+
+
 
         <!-- 7. Title left + three numbered blocks right — What was the context? -->
         <section>
@@ -607,40 +1046,15 @@ The imagery spreads trough differentes pieces such as this one exhibited in the 
                         <div>
                             <h3>DOWNLOAD DOSSIER</h3>
                             <p>Summary of images and texts </p>
-                            <a class="link" href="https://drive.google.com/file/d/1lotoEbnlpGtzp935Ipjgjnwv7DZ9o2VQ/view"> &lt; download PDF </a>
+                            <a class="link" href="https://drive.google.com/file/d/1eWg-TG1020Fg7JxaUp-URxWaue8MhgTZ/view"> &lt; download PDF </a>
                         </div>
                     </li>
                 </ol>
             </div>
         </section>
 
-        <!-- 8. Image -->
-        <div class="wrap">
-            <!-- swap for an exhibition/audience photo when available -->
-            <figure>
-                <img src="https://gefercan.github.io/images/archive/lightbox/tiepolo1.png" alt="Movement (Tiepolo), related video work, 2022">
-                <figcaption>Related work: Movement (Tiepolo), 2022, video.</figcaption>
-            </figure>
-        </div>
 
-        <!-- 9. Title left + text right — What makes the work interesting? -->
-        <section>
-            <div class="wrap split">
-                <div>
-                    <span class="label">why it matters</span>
-                    <h2>The viewer finishes the image.</h2>
-                </div>
-                <div>
-                    <p>The installation uses perception. The image can only be whole in the
-                    viewer's eye, which joins the scattered pieces back into one picture.
-                    Looking becomes part of the work.</p>
-                    <p>Using historical images adds a second layer: the old images
-                    persist when interrupted, just as the projection does. The installation
-                    stages, at small scale, how images survive being cut, moved and
-                    reframed.</p>
-                </div>
-            </div>
-        </section>
+
 
         <!-- 10. Caption -->
         <div class="wrap">
@@ -653,70 +1067,437 @@ The imagery spreads trough differentes pieces such as this one exhibited in the 
             </div>
         </div>
 
-        <!-- 11. Links to archive images -->
-        <section>
-            <div class="wrap">
-                <div class="split" style="margin-bottom:40px;">
-                    <h2>From the archive</h2>
-                    <p class="brief" style="font-size:14px;color:#333;">Video works from 2022
-                    that share A-B=C's source material.
-                    <a href="./gefercan_archive.html" style="color:#000;">Open full archive &gt;</a></p>
-                </div>
-                <div class="archive-links">
-                    <a href="https://gefercan.github.io/images/archive/lightbox/AminusBequalsC.png" target="_blank">
-                        <img src="https://gefercan.github.io/images/archive/thumbnails/AminusBequalsC.png" alt="A-B=C" loading="lazy">
-                        <span>A-B=C <small>2022</small></span>
-                    </a>
-                    <a href="https://gefercan.github.io/images/archive/lightbox/tiepolo2.png" target="_blank">
-                        <img src="https://gefercan.github.io/images/archive/thumbnails/tiepolo2.png" alt="Movement (Tiepolo 2)" loading="lazy">
-                        <span>Movement (Tiepolo 2) <small>2022</small></span>
-                    </a>
-                    <a href="https://gefercan.github.io/images/archive/lightbox/liotard.png" target="_blank">
-                        <img src="https://gefercan.github.io/images/archive/thumbnails/liotard.png" alt="Liotard" loading="lazy">
-                        <span>Liotard <small>2022</small></span>
-                    </a>
-                    <a href="https://gefercan.github.io/images/archive/lightbox/rosslin.png" target="_blank">
-                        <img src="https://gefercan.github.io/images/archive/thumbnails/rosslin.png" alt="Movement (Rosslin)" loading="lazy">
-                        <span>Movement (Rosslin) <small>2022</small></span>
-                    </a>
-                    <a href="https://gefercan.github.io/images/archive/lightbox/multirostroGerome.png" target="_blank">
-                        <img src="https://gefercan.github.io/images/archive/thumbnails/multirostroGerome.png" alt="MultiRostro (Gerome)" loading="lazy">
-                        <span>MultiRostro (Gerome) <small>2022</small></span>
-                    </a>
-                    <a href="https://gefercan.github.io/images/archive/lightbox/portraitMotion.png" target="_blank">
-                        <img src="https://gefercan.github.io/images/archive/thumbnails/portraitMotion.png" alt="Portrait in Motion" loading="lazy">
-                        <span>Portrait in Motion <small>2022</small></span>
-                    </a>
-                    <a href="https://gefercan.github.io/images/archive/lightbox/18211871.png" target="_blank">
-                        <img src="https://gefercan.github.io/images/archive/thumbnails/18211871.png" alt="1821, 1871, 1971, 2020" loading="lazy">
-                        <span>1821, 1871, 1971, 2020 <small>2022</small></span>
-                    </a>
-                    <a href="https://drive.google.com/file/d/1rtayY-63rvKqib2EIHUUA4lkzc1rX7HX/view?usp=drive_link" target="_blank">
-                        <img src="images/gefercan_alserkal.png" alt="A-B=C dossier" loading="lazy">
-                        <span>Full dossier (PDF) <small>&gt;</small></span>
-                    </a>
+
+
+
+
+                <!-- 9. QUOTE / CAPTION -->
+
+              <div class="wrap">
+            <div class="caption">
+                <blockquote>“In this work, the eye retains the projected image, even if objects
+                placed before it ‘break’ its integrity. The will to persevere, the drive to
+                remain, to resist ephemerality—we share this with the image’s tumultuous
+                self.”</blockquote>
+                <cite>Kevin Jones, curator, Alserkal Art Week 2022</cite>
+            </div>
+        </div>
+
+
+                <!-- 10. PROJECT CONTEXT -->
+
+                <section>
+
+                    <div class="wrap split">
+
+                        <div>
+                            <span class="label">context</span>
+                            <h2>
+                                A project developed through historical
+                                research and visual experimentation.
+                            </h2>
+                        </div>
+
+                        <ol class="steps">
+
+                            <li>
+                                <div class="num">01</div>
+                                <div>
+                                    <h3>Research</h3>
+                                    <p>
+                                        The project draws on historical
+                                        images, visual archives and
+                                        references from different periods.
+                                    </p>
+                                </div>
+                            </li>
+
+                            <li>
+                                <div class="num">02</div>
+                                <div>
+                                    <h3>Production</h3>
+                                    <p>
+                                        These references are transformed
+                                        through painting, collage and
+                                        the construction of spatial
+                                        relationships.
+                                    </p>
+                                </div>
+                            </li>
+
+                            <li>
+                                <div class="num">03</div>
+                                <div>
+                                    <h3>Presentation</h3>
+                                    <p>
+                                        The resulting works are presented
+                                        as a series of connected images
+                                        and objects, allowing different
+                                        historical references to coexist.
+                                    </p>
+                                </div>
+                            </li>
+
+                        </ol>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PROJECT DOSSIER -->
+
+                <div class="wrap">
+
+                    <div class="related-foot">
+
+                        <span>
+                            Additional project documentation
+                        </span>
+
+                        <span class="related-links">
+                            <a href="https://drive.google.com/file/d/1rtayY-63rvKqib2EIHUUA4lkzc1rX7HX/view?usp=drive_link"
+                               target="_blank"
+                               rel="noopener">
+                                <span class="material-symbols-outlined">download</span>
+                                full dossier (PDF)
+                            </a>
+                        </span>
+
+                    </div>
+
                 </div>
 
-                <a class="back" href="./gefercan_projects.html">&lt; back to projects</a>
+
+                <!-- 11. RELATED WORKS -->
+
+                <section class="related-section">
+
+                    <div class="wrap">
+
+                        <div class="split related-head">
+
+                            <div>
+                                <span class="label">related works</span>
+                                <h2>From the archive</h2>
+                            </div>
+
+                            <div>
+                                <p>
+                                    A selection of works connected to this
+                                    project through their use of historical
+                                    imagery, painting and visual research.
+                                </p>
+
+                                <p>
+                                    <a href="./gefercan_archive.html">
+                                        Open full archive &gt;
+                                    </a>
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <!-- STATIC RELATED WORKS TABLE -->
+
+                        <div class="works-table-wrap">
+
+                            <table class="works-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>image</th>
+                                        <th>title</th>
+                                        <th class="col-keep">year</th>
+                                        <th class="col-keep">technique</th>
+                                        <th class="col-hide-sm">medium / support</th>
+                                        <th class="col-hide-sm">size (cm)</th>
+                                        <th class="col-hide-sm">event</th>
+                                        <th class="col-hide-sm">availability</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    <tr tabindex="0">
+                                        <td>
+                                            <img class="works-thumb"
+                                                 src="images/archive/thumbnails/AminusBequalsC.png"
+                                                 alt="A-B=C thumbnail">
+                                        </td>
+                                        <td>A-B=C</td>
+                                        <td class="col-keep">2022</td>
+                                        <td class="col-keep">Video installation</td>
+                                        <td class="col-hide-sm">Digital projection</td>
+                                        <td class="col-hide-sm">Variable</td>
+                                        <td class="col-hide-sm">Alserkal Art Week</td>
+                                        <td class="col-hide-sm">Documentation</td>
+                                    </tr>
+
+                                    <tr tabindex="0">
+                                        <td>
+                                            <img class="works-thumb"
+                                                 src="images/archive/thumbnails/MultiRostro.png"
+                                                 alt="MultiRostro thumbnail">
+                                        </td>
+                                        <td>MultiRostro (Gerome)</td>
+                                        <td class="col-keep">2022</td>
+                                        <td class="col-keep">Digital collage</td>
+                                        <td class="col-hide-sm">Digital image</td>
+                                        <td class="col-hide-sm">Variable</td>
+                                        <td class="col-hide-sm">Independent work</td>
+                                        <td class="col-hide-sm">Digital archive</td>
+                                    </tr>
+
+                                    <tr tabindex="0">
+                                        <td>
+                                            <img class="works-thumb"
+                                                 src="images/archive/thumbnails/portraitMotion.png"
+                                                 alt="Portrait in Motion thumbnail">
+                                        </td>
+                                        <td>Portrait in Motion</td>
+                                        <td class="col-keep">2022</td>
+                                        <td class="col-keep">Video</td>
+                                        <td class="col-hide-sm">Digital video</td>
+                                        <td class="col-hide-sm">Variable</td>
+                                        <td class="col-hide-sm">Independent work</td>
+                                        <td class="col-hide-sm">Documentation</td>
+                                    </tr>
+
+                                    <tr tabindex="0">
+                                        <td>
+                                            <img class="works-thumb"
+                                                 src="images/archive/thumbnails/18211871.png"
+                                                 alt="1821, 1871, 1971, 2020 thumbnail">
+                                        </td>
+                                        <td>1821, 1871, 1971, 2020</td>
+                                        <td class="col-keep">2022</td>
+                                        <td class="col-keep">Digital collage</td>
+                                        <td class="col-hide-sm">Digital image</td>
+                                        <td class="col-hide-sm">Variable</td>
+                                        <td class="col-hide-sm">Independent work</td>
+                                        <td class="col-hide-sm">Digital archive</td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <div class="related-foot">
+
+                            <span>
+                                4 related works
+                            </span>
+
+                            <span class="related-links">
+                                <a href="./gefercan_archive.html">
+                                    view complete archive &gt;
+                                </a>
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- 12. RELATED TEXTS -->
+
+                <section class="related-section">
+
+                    <div class="wrap">
+
+                        <div class="split related-head">
+
+                            <div>
+                                <span class="label">related texts</span>
+                                <h2>From the writings</h2>
+                            </div>
+
+                            <div>
+                                <p>
+                                    Selected texts and notes that provide
+                                    additional context for the themes,
+                                    references and visual methods explored
+                                    in this project.
+                                </p>
+
+                                <p>
+                                    <a href="./gefercan_writings.html">
+                                        Open all writings &gt;
+                                    </a>
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <!-- STATIC RELATED TEXTS LIST -->
+
+                        <div class="texts-list-head" aria-hidden="true">
+                            <span>date</span>
+                            <span>title / preview</span>
+                            <span></span>
+                        </div>
+
+
+                        <div class="texts-list">
+
+                            <a class="text-row"
+                               href="./gefercan_writings.html">
+
+                                <span class="text-date">
+                                    <span class="text-year">2022</span>
+                                    Research
+                                </span>
+
+                                <span>
+                                    <span class="text-title">
+                                        The Persistence of Images
+                                    </span>
+
+                                    <span class="text-subtitle">
+                                        Historical images and contemporary visual culture
+                                    </span>
+
+                                    <span class="text-preview">
+                                        A short reflection on the ways historical
+                                        images remain active in the present, and
+                                        how their meanings change through
+                                        reproduction, displacement and reinterpretation.
+                                    </span>
+                                </span>
+
+                                <span class="text-go">
+                                    <span class="material-symbols-outlined">arrow_forward</span>
+                                </span>
+
+                            </a>
+
+
+                            <a class="text-row"
+                               href="./gefercan_writings.html">
+
+                                <span class="text-date">
+                                    <span class="text-year">2021</span>
+                                    Essay
+                                </span>
+
+                                <span>
+                                    <span class="text-title">
+                                        The Image as Historical Material
+                                    </span>
+
+                                    <span class="text-subtitle">
+                                        Notes on archives, appropriation and visual memory
+                                    </span>
+
+                                    <span class="text-preview">
+                                        This text considers the archive not simply
+                                        as a repository of images, but as a field
+                                        of relationships that can be reorganised
+                                        through artistic practice.
+                                    </span>
+                                </span>
+
+                                <span class="text-go">
+                                    <span class="material-symbols-outlined">arrow_forward</span>
+                                </span>
+
+                            </a>
+
+
+                            <a class="text-row"
+                               href="./gefercan_writings.html">
+
+                                <span class="text-date">
+                                    <span class="text-year">2020</span>
+                                    Notes
+                                </span>
+
+                                <span>
+                                    <span class="text-title">
+                                        Reconstructing the Past
+                                    </span>
+
+                                    <span class="text-subtitle">
+                                        Drawing, memory and historical representation
+                                    </span>
+
+                                    <span class="text-preview">
+                                        A collection of notes about the relationship
+                                        between drawing, historical representation
+                                        and the reconstruction of visual traditions.
+                                    </span>
+                                </span>
+
+                                <span class="text-go">
+                                    <span class="material-symbols-outlined">arrow_forward</span>
+                                </span>
+
+                            </a>
+
+                        </div>
+
+
+                        <div class="related-foot">
+
+                            <span>
+                                3 related texts
+                            </span>
+
+                            <span class="related-links">
+                                <a href="./gefercan_writings.html">
+                                    view all writings &gt;
+                                </a>
+                            </span>
+
+                        </div>
+
+
+                        <a class="back" href="./gefercan_projects.html">
+                            &lt; back to projects
+                        </a>
+
+                    </div>
+
+                </section>
+
             </div>
-        </section>
+            <!-- END PROJECT CONTENT -->
+
+        </div>
+        <!-- END PROJECT LAYOUT -->
 
     </main>
 
+
+    <!-- JAVASCRIPT -->
+
     <script>
+
         function toggleMenu() {
             document.getElementById('nav-menu').classList.toggle('show');
         }
 
         // Close mobile menu when clicking outside
+
         document.addEventListener('click', function(e) {
+
             const nav = document.querySelector('nav');
             const hamburger = document.querySelector('.hamburger');
             const navMenu = document.getElementById('nav-menu');
+
             if (!nav.contains(e.target) && !hamburger.contains(e.target)) {
                 navMenu.classList.remove('show');
             }
+
         });
+
     </script>
 
 </body>
