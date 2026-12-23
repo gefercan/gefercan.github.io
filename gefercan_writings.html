@@ -224,19 +224,19 @@
         
         
             /* ===== Writings: sidebar filters + toolbar (same look as archive) ===== */
-        .texts-container {
+        .articles-container {
             background: white;
             padding: 40px 20px;
         }
 
-        .texts-layout {
+        .articles-layout {
             display: grid;
             grid-template-columns: 240px 1fr;
             gap: 40px;
             align-items: start;
         }
 
-        .texts-sidebar {
+        .articles-sidebar {
             position: sticky;
             top: 110px;
             max-height: calc(100vh - 130px);
@@ -245,7 +245,7 @@
             padding-top: 16px;
         }
 
-        .texts-sidebar-head {
+        .articles-sidebar-head {
             display: flex;
             align-items: center;
             gap: 8px;
@@ -253,13 +253,13 @@
             margin-bottom: 16px;
         }
 
-        .texts-filters {
+        .articles-filters {
             display: flex;
             flex-direction: column;
             gap: 14px;
         }
 
-        .texts-field {
+        .articles-field {
             display: flex;
             flex-direction: column;
             gap: 4px;
@@ -267,8 +267,8 @@
             color: #666;
         }
 
-        .texts-field select,
-        .texts-field input {
+        .articles-field select,
+        .articles-field input {
             font-family: inherit;
             font-size: 14px;
             color: #000;
@@ -279,8 +279,8 @@
             background: #fff;
         }
 
-        .texts-reset,
-        .texts-filter-toggle {
+        .articles-reset,
+        .articles-filter-toggle {
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -295,16 +295,16 @@
             transition: background-color 0.3s;
         }
 
-        .texts-reset:hover,
-        .texts-filter-toggle:hover {
+        .articles-reset:hover,
+        .articles-filter-toggle:hover {
             background-color: #f0f0f0;
         }
 
-        .texts-filter-toggle {
+        .articles-filter-toggle {
             display: none;
         }
 
-        .texts-toolbar {
+        .articles-toolbar {
             display: flex;
             flex-wrap: wrap;
             gap: 16px 20px;
@@ -314,43 +314,43 @@
             border-bottom: 1px solid #000;
         }
 
-        .texts-toolbar-left {
+        .articles-toolbar-left {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             gap: 16px;
         }
 
-        .texts-toolbar h1 {
+        .articles-toolbar h1 {
             font-size: 24px;
             font-weight: normal;
         }
 
-        .texts-count {
+        .articles-count {
             font-size: 12px;
             color: #666;
         }
 
-        .texts-sort {
+        .articles-sort {
             flex-direction: row;
             align-items: center;
             gap: 8px;
         }
 
-        .texts-sort select {
+        .articles-sort select {
             width: auto;
         }
 
 
         /* ===== Writings list: one entry over another, in table manner ===== */
-        .texts-list-head,
+        .articles-list-head,
         .text-row {
             display: grid;
             grid-template-columns: 110px 1fr 32px;
             gap: 24px;
         }
 
-        .texts-list-head {
+        .articles-list-head {
             font-size: 12px;
             color: #666;
             padding: 10px 8px;
@@ -415,7 +415,7 @@
             color: #666;
         }
 
-        .texts-empty {
+        .articles-empty {
             padding: 40px 8px;
             color: #666;
         }
@@ -501,16 +501,16 @@
                 font-size: 3em;
             }
 
-            .texts-container {
+            .articles-container {
                 padding: 24px 0;
             }
 
-            .texts-layout {
+            .articles-layout {
                 grid-template-columns: 1fr;
                 gap: 0;
             }
 
-            .texts-sidebar {
+            .articles-sidebar {
                 position: static;
                 max-height: none;
                 display: none;
@@ -519,25 +519,25 @@
                 border-bottom: 1px solid #000;
             }
 
-            .texts-sidebar.open {
+            .articles-sidebar.open {
                 display: block;
             }
 
-            .texts-filter-toggle {
+            .articles-filter-toggle {
                 display: inline-flex;
             }
 
-            .texts-sort {
+            .articles-sort {
                 flex-direction: column;
                 align-items: stretch;
                 width: 100%;
             }
 
-            .texts-sort select {
+            .articles-sort select {
                 width: 100%;
             }
 
-            .texts-list-head {
+            .articles-list-head {
                 display: none;
             }
 
@@ -596,39 +596,39 @@
         <div class="page">
 
             <h1 id="page_title"> Writings et al. </h1>
-            <div class="texts-container">
-                <div class="texts-layout">
+            <div class="articles-container">
+                <div class="articles-layout">
 
                     <!-- Filters sidebar -->
-                    <aside class="texts-sidebar" id="texts-sidebar">
-                        <div class="texts-sidebar-head">
+                    <aside class="articles-sidebar" id="articles-sidebar">
+                        <div class="articles-sidebar-head">
                             <span class="material-symbols-outlined">tune</span> filters
                         </div>
-                        <div class="texts-filters">
-                            <label class="texts-field">search
-                                <input type="search" id="texts-search" placeholder="title, words…" oninput="setSearch(this.value)">
+                        <div class="articles-filters">
+                            <label class="articles-field">search
+                                <input type="search" id="articles-search" placeholder="title, words…" oninput="setSearch(this.value)">
                             </label>
-                            <label class="texts-field">year
-                                <select id="texts-year" onchange="setYear(this.value)">
+                            <label class="articles-field">year
+                                <select id="articles-year" onchange="setYear(this.value)">
                                     <option value="">all</option>
                                 </select>
                             </label>
-                            <button class="texts-reset" onclick="resetTextFilters()">clear filters</button>
+                            <button class="articles-reset" onclick="resetTextFilters()">clear filters</button>
                         </div>
                     </aside>
 
-                    <div class="texts-main">
-                        <div class="texts-toolbar">
-                            <div class="texts-toolbar-left">
-                                <button class="texts-filter-toggle" onclick="toggleTextFilters()">
+                    <div class="articles-main">
+                        <div class="articles-toolbar">
+                            <div class="articles-toolbar-left">
+                                <button class="articles-filter-toggle" onclick="toggleTextFilters()">
                                     <span class="material-symbols-outlined">tune</span> filters
                                 </button>
                                 
-                                <span class="texts-count" id="texts-count"></span>
+                                <span class="articles-count" id="articles-count"></span>
                             </div>
-                            <label class="texts-field texts-sort">
+                            <label class="articles-field articles-sort">
                                 <span class="material-symbols-outlined">sort</span>
-                                <select id="texts-sort" onchange="setSort(this.value)" aria-label="sort by">
+                                <select id="articles-sort" onchange="setSort(this.value)" aria-label="sort by">
                                     <option value="date-desc" selected>chronological (newest first)</option>
                                     <option value="date-asc">chronological (oldest first)</option>
                                     <option value="title-asc">alphabetical (A–Z)</option>
@@ -637,13 +637,13 @@
                             </label>
                         </div>
 
-                        <div class="texts-list-head" aria-hidden="true">
+                        <div class="articles-list-head" aria-hidden="true">
                             <span>date</span>
                             <span>title / preview</span>
                             <span></span>
                         </div>
-                        <div class="texts-list" id="texts-list">
-                            <!-- Entries are generated from TEXTS by JavaScript -->
+                        <div class="articles-list" id="articles-list">
+                            <!-- Entries are generated from articles by JavaScript -->
                         </div>
                     </div>
 
@@ -1194,7 +1194,7 @@ if (cookieReject) {
 
      
    <script>
-        // ===== TEXTS =====
+        // ===== articles =====
         // One entry per text. Fields:
         //   title     the text's title
         //   subtitle  optional
@@ -1202,14 +1202,14 @@ if (cookieReject) {
         //   url       its page, e.g. "./text_01.html". A link starting with http (Substack, Medium…)
         //             opens in a new tab. Leave "" while the page doesn't exist yet.
         //   preview   the opening of the text; only the first three lines are shown
-        const TEXTS = [
+        const articles = [
   
 
             {
                 title: "The videosessions",
                 subtitle: "Notes on a subtitle",
                 date: "2023-8-30",
-                url: "texts/text_videosessions.html",
+                url: "articles/text_videosessions.html",
                 preview: "Notes about the project of videosesiones, expalinign theintention and the process behind."
             },
   
@@ -1217,21 +1217,21 @@ if (cookieReject) {
                 title: "A-B=C",
                 subtitle: "",
                 date: "2022-5-17",
-                url: "texts/text_aminusb.html",
+                url: "articles/text_aminusb.html",
                 preview: "Notes about AlSerkal installation during Art Week."
             },
             {
                 title: "Winds of Culture",
                 subtitle: "",
                 date: "2022",
-                url: "texts/text_winds.html",
+                url: "articles/text_winds.html",
                 preview: "Notes about the last exhibition of Peruvian artists on RAK."
             },
             {
                 title: "Dinner: a painting",
                 subtitle: "",
                 date: "2019-3-9",
-                url: "texts/text_dinner.html",
+                url: "articles/text_dinner.html",
                 preview: "Notes on a painting and the themes and subjects behind, about media, technology and life."
             },
            
@@ -1239,132 +1239,132 @@ if (cookieReject) {
                 title: "800 words",
                 subtitle: "",
                 date: "2022-1-16",
-                url: "texts/text_800words.html",
+                url: "articles/text_800words.html",
                 preview: "Notes that try to craft an artist statement."
             },
             {
                 title: "Copy, copy, copy",
                 subtitle: "",
                 date: "2021-4-20",
-                url: "texts/text_copycopy.html",
+                url: "articles/text_copycopy.html",
                 preview: "Notesa bout the act of copying as a tool for drawing."
             },
             {
                 title: "Forgery forgiveness",
                 subtitle: "",
                 date: "2022",
-                url: "texts/text_forgery.html",
+                url: "articles/text_forgery.html",
                 preview: "Notes about the art and the illusion as part of the atistic value."
             },
             {
                 title: "Notes on a process",
                 subtitle: "",
                 date: "2022",
-                url: "texts/text_process.html",
+                url: "articles/text_process.html",
                 preview: "Notes on different parts of the artistic processes."
             },
             {
                 title: "On the Journeyman 1",
                 subtitle: "",
                 date: "2019-6-23",
-                url: "texts/text_journeyman.html",
+                url: "articles/text_journeyman.html",
                 preview: "Notes on the exhibition held at FNDesigns in 2013."
             },
             {
                 title: "The Journeyman 2",
                 subtitle: "",
                 date: "2019-5-24",
-                url: "texts/text_journeyman2.html",
+                url: "articles/text_journeyman2.html",
                 preview: "VNotes on the exhibition held at FNDesigns in 2016."
             },
             {
                 title: "Winds of Culture",
                 subtitle: "",
                 date: "2022",
-                url: "texts/text_winds.html",
+                url: "articles/text_winds.html",
                 preview: "Notes on the exhibition held at RAK in 2025."
             },
             {
                 title: "The World Worst Architect",
                 subtitle: "",
                 date: "2021-3-24",
-                url: "texts/text_architect.html",
+                url: "articles/text_architect.html",
                 preview: "Notes on humour and creativity."
             },
             {
                 title: "Thoughts on digital revolution and graphic design",
                 date: "2019-2-5",
-                url: "texts/text_designer.html",
+                url: "articles/text_designer.html",
                 preview: "Notes on design and technology."
             },
             {
                 title: "Murillo and Rockwell",
                 subtitle: "",
                 date: "2022-5-18",
-                url: "texts/text_murillo.html",
+                url: "articles/text_murillo.html",
                 preview: "Vestibulum id ligula porta felis euismod semper. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Maecenas faucibus mollis interdum."
             },
             {
                 title: "Newsification of the personal, Personalisation of the news",
                 subtitle: "",
                 date: "2019-2-6",
-                url: "texts/text_newsification.html",
+                url: "articles/text_newsification.html",
                 preview: "Vestibulum id ligula porta felis euismod semper. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Maecenas faucibus mollis interdum."
             },   
             {
                 title: "The red book",
                 subtitle: "",
                 date: "2022",
-                url: "texts/text_newsification.html",
+                url: "articles/text_newsification.html",
                 preview: "Vestibulum id ligula porta felis euismod semper. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Maecenas faucibus mollis interdum."
             },
           {
                 title: "Together we grow",
                 subtitle: "A subtitle for the first text",
                 date: "2019-2-7",
-                url: "texts/text_louvre.html",
+                url: "articles/text_louvre.html",
                 preview: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla. Maecenas faucibus mollis interdum. Vestibulum id ligula porta felis euismod semper."
             },
             {
                 title: "Urban Poetry",
                 subtitle: "",
                 date: "2022",
-                url: "texts/text_newsification.html",
+                url: "articles/text_newsification.html",
                 preview: "Vestibulum id ligula porta felis euismod semper. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Maecenas faucibus mollis interdum."
             }, 
           {
                 title: "Titian and the Photo World Press",
                 subtitle: "",
                 date: "2019-3-8",
-                url: "texts/text_titian.html",
+                url: "articles/text_titian.html",
                 preview: "Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Maecenas sed diam eget risus varius blandit sit amet non magna. Duis mollis, est non commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec elit."
             },
             {
                 title: "ReadyMade and UX",
                 subtitle: "",
                 date: "2023-07",
-                url: "texts/text_readymade.html",
+                url: "articles/text_readymade.html",
                 preview: "Etiam porta sem malesuada magna mollis euismod. Cras justo odio, dapibus ac facilisis in, egestas eget quam. Nullam id dolor id nibh ultricies vehicula ut id elit. Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum."
             },
             {
                 title: "Data as Symbol",
                 subtitle: "",
                 date: "2022",
-                url: "texts/text_datasymbol.html",
+                url: "articles/text_datasymbol.html",
                 preview: "Vestibulum id ligula porta felis euismod semper. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Maecenas faucibus mollis interdum."
             },
             {
                 title: "XXL:Constantine's head'",
                 subtitle: "",
                 date: "2022",
-                url: "texts/text_newsification.html",
+                url: "articles/text_newsification.html",
                 preview: "Vestibulum id ligula porta felis euismod semper. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Maecenas faucibus mollis interdum."
             }, 
              {
                 title: "Notes on Velazquez, Rubens and Vermeer",
                 subtitle: "",
                 date: "2019-2-5",
-                url: "texts/text_painting.html",
+                url: "articles/text_painting.html",
                 preview: "Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Nullam quis risus eget urna mollis ornare vel eu leo. Aenean lacinia bibendum nulla sed consectetur. Curabitur blandit tempus porttitor. Etiam porta sem malesuada magna mollis euismod. Nulla vitae elit libero, a pharetra augue."
             },
 
@@ -1372,21 +1372,21 @@ if (cookieReject) {
                 title: "Flowers and boxes",
                 subtitle: "",
                 date: "2019-6-17",
-                url: "texts/text_boxes.html",
+                url: "articles/text_boxes.html",
                 preview: "Vestibulum id ligula porta felis euismod semper. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Maecenas faucibus mollis interdum."
             },
             {
                 title: "Canonical Heterodoxy",
                 subtitle: "",
                 date: "2022",
-                url: "texts/text_newsification.html",
+                url: "articles/text_newsification.html",
                 preview: "Vestibulum id ligula porta felis euismod semper. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Maecenas faucibus mollis interdum."
             },
             {
                 title: "Trends",
                 subtitle: "",
                 date: "2022",
-                url: "texts/text_newsification.html",
+                url: "articles/text_newsification.html",
                 preview: "Vestibulum id ligula porta felis euismod semper. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Maecenas faucibus mollis interdum."
             },
 
@@ -1395,7 +1395,7 @@ if (cookieReject) {
         ];
 
         // ===== Writings list =====
-        const textsState = { sort: 'date-desc', year: '', search: '' };
+        const articlesState = { sort: 'date-desc', year: '', search: '' };
         const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
         function escapeHtml(value) {
@@ -1417,17 +1417,17 @@ if (cookieReject) {
         }
 
         function buildYearFilter() {
-            const years = [...new Set(TEXTS.map(t => parseDate(t.date).year).filter(Boolean))].sort((a, b) => b - a);
-            document.getElementById('texts-year').innerHTML = '<option value="">all</option>' + years.map(y => {
-                const count = TEXTS.filter(t => parseDate(t.date).year === y).length;
+            const years = [...new Set(articles.map(t => parseDate(t.date).year).filter(Boolean))].sort((a, b) => b - a);
+            document.getElementById('articles-year').innerHTML = '<option value="">all</option>' + years.map(y => {
+                const count = articles.filter(t => parseDate(t.date).year === y).length;
                 return `<option value="${y}">${y} (${count})</option>`;
             }).join('');
         }
 
-        function getVisibleTexts() {
-            const query = textsState.search.trim().toLowerCase();
-            const list = TEXTS.filter(text => {
-                if (textsState.year && parseDate(text.date).year !== textsState.year) return false;
+        function getVisiblearticles() {
+            const query = articlesState.search.trim().toLowerCase();
+            const list = articles.filter(text => {
+                if (articlesState.year && parseDate(text.date).year !== articlesState.year) return false;
                 if (!query) return true;
                 return [text.title, text.subtitle, text.preview].join(' ').toLowerCase().includes(query);
             });
@@ -1440,18 +1440,18 @@ if (cookieReject) {
                 'title-asc': (a, b) => byTitle(a, b) || byDate(b, a),
                 'title-desc': (a, b) => byTitle(b, a) || byDate(b, a)
             };
-            return list.sort(sorters[textsState.sort]);
+            return list.sort(sorters[articlesState.sort]);
         }
 
-        function renderTexts() {
-            const list = getVisibleTexts();
-            const container = document.getElementById('texts-list');
+        function renderarticles() {
+            const list = getVisiblearticles();
+            const container = document.getElementById('articles-list');
 
-            document.getElementById('texts-count').textContent =
-                list.length === TEXTS.length ? `${TEXTS.length} texts` : `${list.length} of ${TEXTS.length} texts`;
+            document.getElementById('articles-count').textContent =
+                list.length === articles.length ? `${articles.length} articles` : `${list.length} of ${articles.length} articles`;
 
             if (!list.length) {
-                container.innerHTML = '<p class="texts-empty">No texts match these filters.</p>';
+                container.innerHTML = '<p class="articles-empty">No articles match these filters.</p>';
                 return;
             }
 
@@ -1480,30 +1480,30 @@ if (cookieReject) {
         }
 
         function setSort(sort) {
-            textsState.sort = sort;
-            renderTexts();
+            articlesState.sort = sort;
+            renderarticles();
         }
 
         function setYear(year) {
-            textsState.year = year;
-            renderTexts();
+            articlesState.year = year;
+            renderarticles();
         }
 
         function setSearch(value) {
-            textsState.search = value;
-            renderTexts();
+            articlesState.search = value;
+            renderarticles();
         }
 
         function resetTextFilters() {
-            textsState.year = '';
-            textsState.search = '';
-            document.getElementById('texts-year').value = '';
-            document.getElementById('texts-search').value = '';
-            renderTexts();
+            articlesState.year = '';
+            articlesState.search = '';
+            document.getElementById('articles-year').value = '';
+            document.getElementById('articles-search').value = '';
+            renderarticles();
         }
 
         function toggleTextFilters() {
-            document.getElementById('texts-sidebar').classList.toggle('open');
+            document.getElementById('articles-sidebar').classList.toggle('open');
         }
 
         // ===== Navigation =====
@@ -1523,7 +1523,7 @@ if (cookieReject) {
         // Initialize
         document.addEventListener('DOMContentLoaded', function() {
             buildYearFilter();
-            renderTexts();
+            renderarticles();
         });
     </script>
 
