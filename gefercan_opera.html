@@ -1360,7 +1360,538 @@ This project also delves a little into the staging as an act of creation where t
             <!-- END PROJECT CONTENT -->
 
         </div>
-        <!-- END PROJECT LAYOUT -->
+      <!-- =========================================================
+     MODULE 1 — NEWSLETTER SUBSCRIPTION
+     Place this where you want the newsletter section to appear.
+     ========================================================= -->
+
+<style>
+/* NEWSLETTER */
+.gf-newsletter {
+    max-width: 1200px;
+    margin: 80px auto 0;
+    padding: 40px;
+    border-top: 1px solid #000;
+    border-bottom: 1px solid #eee;
+}
+
+.gf-newsletter-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.gf-newsletter h2 {
+    font-size: 24px;
+    font-weight: normal;
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+.gf-newsletter p {
+    font-size: 14px;
+    color: #555;
+    max-width: 440px;
+}
+
+.gf-newsletter-form {
+    display: flex;
+    gap: 0;
+    width: 100%;
+    align-items: stretch;
+}
+
+.gf-newsletter-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 12px;
+    border: 1px solid #000;
+    border-right: none;
+    border-radius: 0;
+    background: #fff;
+    color: #000;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.gf-newsletter-form button {
+    padding: 14px 22px;
+    border: 1px solid #000;
+    border-radius: 0;
+    background: #000;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.gf-newsletter-form button:hover {
+    background: #fff;
+    color: #000;
+}
+
+.gf-newsletter-message {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #333;
+    min-height: 20px;
+}
+
+.gf-newsletter-message:empty {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .gf-newsletter {
+        margin-top: 50px;
+        padding: 30px 20px;
+    }
+
+    .gf-newsletter-inner {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .gf-newsletter-form {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .gf-newsletter-form input {
+        border-right: 1px solid #000;
+    }
+}
+</style>
+
+<section class="gf-newsletter" id="newsletter">
+    <div class="gf-newsletter-inner">
+
+        <div>
+            <span class="label">newsletter</span>
+            <h2>Occasional notes on projects, exhibitions and ideas.</h2>
+            <p>
+                Subscribe to receive occasional updates about new work,
+                exhibitions and publications.
+            </p>
+        </div>
+
+        <div>
+            <form class="gf-newsletter-form" id="gf-newsletter-form">
+                <label for="gf-newsletter-email" class="visually-hidden">
+                    Email address
+                </label>
+
+                <input
+                    type="email"
+                    id="gf-newsletter-email"
+                    name="email"
+                    placeholder="Your email address"
+                    autocomplete="email"
+                    required
+                >
+
+                <button type="submit" id="gf-newsletter-submit">
+                    Subscribe
+                </button>
+            </form>
+
+            <p
+                class="gf-newsletter-message"
+                id="gf-newsletter-message"
+                role="status"
+                aria-live="polite">
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =========================================================
+     MODULE 2 — FOOTER / SITEMAP
+     Place immediately after the newsletter section.
+     ========================================================= -->
+
+<style>
+/* FOOTER */
+.gf-footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 40px 24px;
+    border-top: 1px solid #000;
+    font-size: 13px;
+}
+
+.gf-footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.gf-footer-brand {
+    color: #000;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.gf-footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px 24px;
+}
+
+.gf-footer-nav a {
+    color: #000;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.gf-footer-nav a:hover {
+    color: #777;
+}
+
+.gf-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 30px;
+    padding-top: 14px;
+    border-top: 1px solid #eee;
+    color: #777;
+    font-size: 11px;
+}
+
+.gf-footer-bottom a {
+    color: #777;
+    text-decoration: none;
+}
+
+.gf-footer-bottom a:hover {
+    color: #000;
+}
+
+@media (max-width: 768px) {
+    .gf-footer {
+        padding: 25px 20px;
+    }
+
+    .gf-footer-inner {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .gf-footer-nav {
+        justify-content: flex-start;
+        gap: 12px 20px;
+    }
+
+    .gf-footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+</style>
+
+<footer class="gf-footer" id="site-footer">
+
+    <div class="gf-footer-inner">
+
+        <a href="./index.html" class="gf-footer-brand">
+            /// german fernandez cantos
+        </a>
+
+        <nav class="gf-footer-nav" aria-label="Footer sitemap">
+            <a href="./gefercan_projects.html">Projects</a>
+            <a href="./gefercan_archive.html">Archive</a>
+            <a href="./gefercan_writings.html">Writings</a>
+            <a href="./gefercan_bio.html">CV / Bio</a>
+            <a href="./gefercan_contact.html">Contact</a>
+        </nav>
+
+    </div>
+
+    <div class="gf-footer-bottom">
+        <span>© 2000–2026 German Fernandez Cantos</span>
+        <a href="#page_title">Back to top ↑</a>
+    </div>
+
+</footer>
+
+
+<!-- =========================================================
+     MODULE 3 — COOKIE NOTICE
+     Place after the footer, before the JavaScript.
+     ========================================================= -->
+
+<style>
+/* COOKIE NOTICE */
+#gf-cookie-notice {
+    position: fixed;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    z-index: 3000;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 24px;
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+    box-shadow: none;
+    display: none;
+}
+
+#gf-cookie-notice.is-visible {
+    display: block;
+}
+
+.gf-cookie-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.gf-cookie-copy {
+    flex: 1;
+}
+
+.gf-cookie-copy h2 {
+    font-size: 15px;
+    font-weight: normal;
+    margin-bottom: 5px;
+}
+
+.gf-cookie-copy p {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #555;
+}
+
+.gf-cookie-actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 8px;
+}
+
+.gf-cookie-actions button {
+    padding: 9px 13px;
+    border: 1px solid #000;
+    border-radius: 0;
+    background: #fff;
+    color: #000;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.gf-cookie-actions button.primary {
+    background: #000;
+    color: #fff;
+}
+
+.gf-cookie-actions button:hover {
+    background: #eee;
+    color: #000;
+}
+
+.gf-cookie-actions button.primary:hover {
+    background: #333;
+    color: #fff;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 600px) {
+    #gf-cookie-notice {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        padding: 18px;
+    }
+
+    .gf-cookie-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .gf-cookie-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+</style>
+
+<div id="gf-cookie-notice" role="dialog" aria-label="Cookie preferences">
+
+    <div class="gf-cookie-inner">
+
+        <div class="gf-cookie-copy">
+            <h2>Cookie preferences</h2>
+            <p>
+                This website uses essential browser storage for basic
+                functionality. Optional analytics, if enabled, will only
+                run with your consent.
+            </p>
+        </div>
+
+        <div class="gf-cookie-actions">
+            <button type="button" id="gf-cookie-reject">
+                Reject optional
+            </button>
+
+            <button type="button" class="primary" id="gf-cookie-accept">
+                Accept optional
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     MODULE 4 — JAVASCRIPT
+     Keep this script after the three modules above.
+     ========================================================= -->
+
+<script>
+/* ---------------------------------------------------------
+   NEWSLETTER
+
+   IMPORTANT:
+   The form needs a mailing-list provider or server endpoint
+   to actually collect subscriptions.
+
+   Add your provider's form endpoint below.
+   For example, a Formspree endpoint.
+
+   Leave empty for front-end demonstration mode.
+--------------------------------------------------------- */
+
+const GF_NEWSLETTER_ENDPOINT = "";
+
+const newsletterForm = document.getElementById("gf-newsletter-form");
+const newsletterMessage = document.getElementById("gf-newsletter-message");
+const newsletterButton = document.getElementById("gf-newsletter-submit");
+
+if (newsletterForm) {
+    newsletterForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        if (!newsletterForm.checkValidity()) {
+            newsletterForm.reportValidity();
+            return;
+        }
+
+        // No email address is stored locally.
+        if (!GF_NEWSLETTER_ENDPOINT) {
+            newsletterMessage.textContent =
+                "Thank you for your interest. The newsletter service is not connected yet.";
+
+            newsletterForm.reset();
+            return;
+        }
+
+        newsletterButton.disabled = true;
+        newsletterButton.textContent = "Sending...";
+
+        try {
+            const response = await fetch(GF_NEWSLETTER_ENDPOINT, {
+                method: "POST",
+                body: new FormData(newsletterForm),
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error("Subscription failed.");
+            }
+
+            newsletterMessage.textContent =
+                "Thank you for subscribing!";
+
+            newsletterForm.reset();
+
+        } catch (error) {
+            newsletterMessage.textContent =
+                "Something went wrong. Please try again later.";
+
+        } finally {
+            newsletterButton.disabled = false;
+            newsletterButton.textContent = "Subscribe";
+        }
+    });
+}
+
+
+/* ---------------------------------------------------------
+   COOKIE NOTICE
+
+   The choice is stored in localStorage.
+   This code does not load analytics or advertising cookies.
+   Optional scripts must separately check the stored choice.
+--------------------------------------------------------- */
+
+const cookieNotice = document.getElementById("gf-cookie-notice");
+const cookieAccept = document.getElementById("gf-cookie-accept");
+const cookieReject = document.getElementById("gf-cookie-reject");
+
+const GF_COOKIE_KEY = "gefercan_cookie_consent";
+
+function getCookieChoice() {
+    try {
+        return localStorage.getItem(GF_COOKIE_KEY);
+    } catch (error) {
+        return null;
+    }
+}
+
+function saveCookieChoice(choice) {
+    try {
+        localStorage.setItem(GF_COOKIE_KEY, choice);
+    } catch (error) {
+        // The notice can still be dismissed for this page view.
+    }
+
+    cookieNotice.classList.remove("is-visible");
+}
+
+if (cookieNotice && !getCookieChoice()) {
+    cookieNotice.classList.add("is-visible");
+}
+
+if (cookieAccept) {
+    cookieAccept.addEventListener("click", function() {
+        saveCookieChoice("accepted");
+    });
+}
+
+if (cookieReject) {
+    cookieReject.addEventListener("click", function() {
+        saveCookieChoice("rejected");
+    });
+}
+</script>
 
     </main>
 
