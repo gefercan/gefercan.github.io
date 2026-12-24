@@ -1542,7 +1542,7 @@ if (cookieReject) {
 
                 // ===== PASTE YOUR CSV BETWEEN THE TWO BACKTICKS BELOW (header row included) =====
         const WORKS_CSV = `
-title,event,size height (cm),size width (cm),technique,medium,support,category,availability,image (jpeg),thumbnail (webmp),print available,price,commentary,keywords
+   year,title,event,size height (cm),size width (cm),technique,medium,support,category,availability,image (jpeg),thumbnail (webmp),print available,price,commentary,keywords
 1996,Power,Other,32,29,drawing,pencil,paper,fantastic image,available,gefercan.github.io/images/archive/lightbox/cat.jpeg,gefercan.github.io/images/archive/thumbnails/power.jpeg,,,,
 1996,Creature,Other,32,29,drawing,pencil,paper,fantastic image,available,gefercan.github.io/images/archive/lightbox/cat.jpeg,gefercan.github.io/images/archive/thumbnails/creature.jpeg,,,,
 1997,Cat,Other,32,29,drawing,pencil,paper,fantastic image,available,gefercan.github.io/images/archive/lightbox/cat.jpeg,gefercan.github.io/images/archive/thumbnails/cat.jpeg,no,,,
@@ -1655,7 +1655,7 @@ title,event,size height (cm),size width (cm),technique,medium,support,category,a
 2016,Track 05: The (Struggling) Machineman. The song of the tumultuous waves,The Journeyman 2,120,150,painting,acrylic,canvas (stretched),fantastic image,available,gefercan.github.io/images/archive/lightbox/track05.png,gefercan.github.io/images/archive/thumbnails/track05.jpeg,no,,,
 2016,Track 06: The floating man,The Journeyman 2,120,150,painting,acrylic,canvas (stretched),fantastic image,lost,gefercan.github.io/images/archive/lightbox/track06.png,gefercan.github.io/images/archive/thumbnails/track06.jpeg,no,,,
 2016,Track 07: Finding meaning,The Journeyman 2,76,76,painting,acrylic,canvas (stretched),woman portrait,available,gefercan.github.io/images/archive/lightbox/track07.png,gefercan.github.io/images/archive/thumbnails/track07.jpeg,no,,,
-2016,Track 08: The singer and the dog,The Journeyman 2,76,76,painting,acrylic,canvas (stretched),woman portrait,available,gefercan.github.io/images/archive/lightbox/track08.png,gefercan.github.io/images/archive/thumbnails/track08.jpeg,no,,x`,
+2016,Track 08: The singer and the dog,The Journeyman 2,76,76,painting,acrylic,canvas (stretched),woman portrait,available,gefercan.github.io/images/archive/lightbox/track08.png,gefercan.github.io/images/archive/thumbnails/track08.jpeg,no,,,
 2016,Votive Mask,The Journeyman 2,25,25,drawing,graphite,canvas (stretched),fantastic image,sold,gefercan.github.io/images/archive/lightbox/,gefercan.github.io/images/archive/thumbnails/mask_head.jpeg,no,,,
 2016,Track 09 The tales of two mask (Bonus track),The Journeyman 2,100,100,painting,acrylic,canvas (stretched),women body,sold,gefercan.github.io/images/archive/lightbox/track09_arcadia.png,gefercan.github.io/images/archive/thumbnails//track09_arcadia.png,no,,,
 2016,Dictionary 1,The Journeyman 2,60,150,painting,acrylic,canvas (unstretched),fantastic image,painted over/changed,gefercan.github.io/images/archive/lightbox/dictionaries.jpeg,gefercan.github.io/images/archive/thumbnails/dictionaries.jpeg,no,,,
@@ -1747,8 +1747,11 @@ title,event,size height (cm),size width (cm),technique,medium,support,category,a
 2026,04 Winds of Family Forest,Al Murabaa,20,27,collage,pencil,wood,fantastic image,available,gefercan.github.io/images/archive/lightbox/windForest4.jpeg,gefercan.github.io/images/archive/thumbnails/windForest4.jpeg,,,,
 2026,05 Winds of Family Forest,Al Murabaa,20,27,collage,pencil,wood,fantastic image,available,gefercan.github.io/images/archive/lightbox/windForest5.jpeg,gefercan.github.io/images/archive/thumbnails/windForest5.jpeg,,,,
 2026,06 Winds of Family Forest,Al Murabaa,1920,1080,installation,video,other,fantastic image,available,gefercan.github.io/images/archive/lightbox/windForest6.jpeg,gefercan.github.io/images/archive/thumbnails/windForest6.jpeg,,,,
-
-`       ;
+,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,
+, ,,,,,,,,,,,,,,
+,,,,,,,,, ,,,,,,      
+        `       ;
 
         // ===== CSV LOADING =====
         // 1. The page first tries to load CSV_FILE (same folder as this page, e.g. on GitHub Pages).
