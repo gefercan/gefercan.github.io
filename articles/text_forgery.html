@@ -767,53 +767,11 @@ https://resources.metmuseum.org › resources
                 </div>
             </article>
 
-            <!-- ===== Related works from the archive (list them in RELATED_WORKS in the script) ===== -->
-            <section class="related" id="related">
-                <h2><span class="material-symbols-outlined">collections</span> related works from the archive</h2>
-                <div class="works-table-wrap">
-                    <table class="works-table">
-                        <thead>
-                            <tr>
-                                <th>image</th>
-                                <th>title</th>
-                                <th class="col-keep">year</th>
-                                <th class="col-keep">technique</th>
-                                <th class="col-hide-sm">medium / support</th>
-                                <th class="col-hide-sm">size (cm)</th>
-                                <th class="col-hide-sm">event</th>
-                                <th class="col-hide-sm">availability</th>
-                            </tr>
-                        </thead>
-                        <tbody id="works-table-body"></tbody>
-                    </table>
-                </div>
-                <p class="related-note" id="related-note"></p>
-            </section>
-
+ 
         </div>
     </main>
 
-    <!-- Work Lightbox -->
-    <div id="work-modal" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
-        <div class="lightbox-stage" id="lightbox-stage">
-            <span class="lightbox-counter" id="lightbox-counter"></span>
-            <div id="lightbox-media"></div>
-            <button class="lightbox-btn lightbox-prev" onclick="stepLightbox(-1)" aria-label="previous work">
-                <span class="material-symbols-outlined">chevron_left</span>
-            </button>
-            <button class="lightbox-btn lightbox-next" onclick="stepLightbox(1)" aria-label="next work">
-                <span class="material-symbols-outlined">chevron_right</span>
-            </button>
-            <button class="lightbox-btn lightbox-close" onclick="closeWorkModal()" aria-label="close">
-                <span class="material-symbols-outlined">close</span>
-            </button>
-        </div>
-        <div class="lightbox-info">
-            <h3 id="lightbox-title"></h3>
-            <div class="lightbox-year" id="lightbox-year"></div>
-            <dl id="lightbox-details"></dl>
-        </div>
-    </div>
+ 
 
     <script>
         // ===== RELATED WORKS =====
