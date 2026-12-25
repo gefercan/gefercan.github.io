@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="last-modified" content="Thu, 11 May 2025 19:11:42 GMT">
     <meta name="description" content="Paintings and other works from this peruvian artist and designer/ Ilustraciones, infografias y otros trabajos de este disenador peruano.">
     <meta name="keywords" content="Illustration, Infographics, Information graphics, Information design, design, art, artist, draughtsman, concept art, Painting, drawing, Infografia, Arte, Fine arts,contemporary art, contemporary design, peruvian artist, latin-american artist, identity, self-expression, information design dubai,illustration dubai, gefercan, first peruvian artist in Dubai, dibujo, pintura, pintura contemporanea, arte contemporaneo, infografia, arte, art, concept, idea, expression, gefercan, videoart, videoimage, dibujo, bocetti, acrylic painting, peru, visual thinking, visual art,peru art, creation, creator">
+<!--here comes og tags for google verification-->
     <meta name="author" content="German Fernandez, gefercan">
     <meta name="copyright" content="© 2000-2026 german fernandez">
+    <meta charset="utf-8">
     <meta name="HandheldFriendly" content="True">
+<!--here comes og tags for social media-->
     <meta property="og:title" content="german fernandez cantos, portfolio">
     <meta property="og:site_name" content="german-fernandez.com">
     <meta property="og:description" content="Illustration, infographics and design//ilustración, infografía y diseño">
@@ -20,7 +22,7 @@
     <meta name="twitter:image" content="http://www.german-fernandez.com/images/fondo_elephant_1073.jpg">
     <meta name="twitter:card" content="summary_large_image">
 
-    <title> gefercan </title>
+    <title> gefercan - Writings </title>
     <style>
         * {
             margin: 0;
@@ -42,6 +44,7 @@
             background: white;
             z-index: 1000;
             padding: 20px;
+            /*-----------border-bottom: 1px solid #eee;--------*/
         }
 
         .header-content {
@@ -109,6 +112,7 @@
         }
 
         .page {
+    
             padding: 40px 20px;
             max-width: 1200px;
             margin: 0 auto;
@@ -138,78 +142,28 @@
             margin-bottom: 60px;
         }
 
-        /* --- Project item: square image button, no padding --- */
         .project-item {
-            position: relative;
-            padding: 0;                 /* no padding */
-            border: none;               /* no border */
-            display: block;
-            aspect-ratio: 1 / 1;        /* square */
-            overflow: hidden;
-            cursor: pointer;
-            text-decoration: none;
+            padding: 20px 0px 20px 0px;
+            border-width: 1px 0px 0px 0px;
+            border-style: solid;
+            border-color: #eee;
         }
 
-        .project-item img {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;          /* fills the square */
-            display: block;
-            transition: transform 0.4s ease, filter 0.4s ease;
-        }
-
-        /* Darken image on hover */
-        .project-item:hover img {
-            filter: brightness(0.25);
-            transform: scale(1.03);
-        }
-
-        /* Overlay holding title + intro, shown on hover */
-        .project-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 24px;
-            color: #fff;
-            opacity: 0;
-            transition: opacity 0.4s ease;
-            pointer-events: none;
-        }
-
-        .project-item:hover .project-overlay,
-        .project-item:focus .project-overlay {
-            opacity: 1;
-        }
-
-        .project-overlay h3 {
-            font-size: 22px;
-            margin-bottom: 6px;
+        .project-item h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
             font-weight: normal;
-            letter-spacing: 1px;
-            text-transform: uppercase;
         }
 
-        .project-overlay h4 {
+		.project-item h4 {
+            font-size: 15px;
+            margin-bottom: 15px;
+            font-weight: normal;
+        }
+
+        .project-item p {
             font-size: 14px;
-            margin-bottom: 14px;
-            font-weight: normal;
-            opacity: 0.9;
-        }
-
-        .project-overlay p {
-            font-size: 13px;
             line-height: 1.5;
-            max-width: 90%;
         }
 
         .projects-section {
@@ -236,6 +190,7 @@
             border: 1px solid #000;
         }
 
+
         /* CV and Contact Pages */
         .cv-container,
         .contact-container {
@@ -257,16 +212,263 @@
             max-width: 800px;
         }
 
-        .text_body{
-            padding:4% 0% 0% 0%;
+
+		.text_body{
+			padding:4% 0% 0% 0%;
+		}
+
+		#page_title{
+			padding: 5% 0% 20% 0%;
+			font-weight:normal;
+		}
+        
+        
+            /* ===== Writings: sidebar filters + toolbar (same look as archive) ===== */
+        .articles-container {
+            background: white;
+            padding: 40px 20px;
         }
 
-        #page_title{
-            padding: 5% 0% 20% 0%;
-            font-weight:normal;
+        .articles-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 40px;
+            align-items: start;
         }
 
+        .articles-sidebar {
+            position: sticky;
+            top: 110px;
+            max-height: calc(100vh - 130px);
+            overflow-y: auto;
+            border-top: 1px solid #000;
+            padding-top: 16px;
+        }
+
+        .articles-sidebar-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .articles-filters {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .articles-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .articles-field select,
+        .articles-field input {
+            font-family: inherit;
+            font-size: 14px;
+            color: #000;
+            padding: 6px 8px;
+            width: 100%;
+            border: 1px solid #000;
+            border-radius: 0;
+            background: #fff;
+        }
+
+        .articles-reset,
+        .articles-filter-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: #fff;
+            border: 1px solid #000;
+            padding: 8px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            color: #000;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .articles-reset:hover,
+        .articles-filter-toggle:hover {
+            background-color: #f0f0f0;
+        }
+
+        .articles-filter-toggle {
+            display: none;
+        }
+
+        .articles-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 20px;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #000;
+        }
+
+        .articles-toolbar-left {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .articles-toolbar h1 {
+            font-size: 24px;
+            font-weight: normal;
+        }
+
+        .articles-count {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .articles-sort {
+            flex-direction: row;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .articles-sort select {
+            width: auto;
+        }
+
+
+        /* ===== Writings list: one entry over another, in table manner ===== */
+        .articles-list-head,
+        .text-row {
+            display: grid;
+            grid-template-columns: 110px 1fr 32px;
+            gap: 24px;
+        }
+
+        .articles-list-head {
+            font-size: 12px;
+            color: #666;
+            padding: 10px 8px;
+            border-bottom: 1px solid #000;
+        }
+
+        .text-row {
+            padding: 20px 8px;
+            border-bottom: 1px solid #eee;
+            color: #000;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        a.text-row:hover,
+        a.text-row:focus-visible {
+            background-color: #f0f0f0;
+            outline: none;
+        }
+
+        .text-date {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .text-date .text-year {
+            display: block;
+            font-size: 16px;
+            color: #000;
+        }
+
+        .text-title {
+            font-size: 18px;
+            font-weight: normal;
+            line-height: 1.3;
+        }
+
+        .text-subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-top: 2px;
+        }
+		
+        /* Preview: first three lines only */
+        .text-preview {
+            margin-top: 8px;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #333;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .text-go {
+            align-self: center;
+            width: 24px;
+            overflow: hidden;
+            color: #666;
+        }
+
+        .articles-empty {
+            padding: 40px 8px;
+            color: #666;
+        }
+
+
+
+		
         /* Mobile Styles */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: white;
+                flex-direction: column;
+                transition: left 0.3s;
+                border-top: 1px solid #eee;
+            }
+
+            nav ul.show {
+                left: 0;
+            }
+
+            nav ul li {
+                border: none;
+                border-bottom: 1px solid #eee;
+                margin: 0;
+            }
+
+            nav ul li a {
+                padding: 20px;
+				font-size:3em;
+            }
+
+
+        	nav ul li a:hover,
+        	nav ul li a.active {
+            background-color: #f0f0f0;font-size:3em;
+        }
+
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+             /* ===== Mobile ===== */
         @media (max-width: 768px) {
             .hamburger {
                 display: flex;
@@ -299,19 +501,73 @@
                 font-size: 3em;
             }
 
-            nav ul li a:hover,
-            nav ul li a.active {
-                background-color: #f0f0f0;
-                font-size: 3em;
+            .articles-container {
+                padding: 24px 0;
             }
 
-            .projects-grid {
+            .articles-layout {
                 grid-template-columns: 1fr;
-                gap: 20px;
+                gap: 0;
+            }
+
+            .articles-sidebar {
+                position: static;
+                max-height: none;
+                display: none;
+                padding-bottom: 20px;
+                margin-bottom: 20px;
+                border-bottom: 1px solid #000;
+            }
+
+            .articles-sidebar.open {
+                display: block;
+            }
+
+            .articles-filter-toggle {
+                display: inline-flex;
+            }
+
+            .articles-sort {
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+            }
+
+            .articles-sort select {
+                width: 100%;
+            }
+
+            .articles-list-head {
+                display: none;
+            }
+
+            .text-row {
+                grid-template-columns: 1fr 24px;
+                gap: 4px 12px;
+                padding: 18px 0;
+            }
+
+            .text-date {
+                grid-column: 1 / -1;
+            }
+
+            .text-date .text-year {
+                display: inline;
+                font-size: 12px;
+                color: #666;
             }
         }
+	  	
+        
     </style>
 </head>
+
+
+
+
+
+
+
 
 <body>
     <header>
@@ -319,11 +575,11 @@
             <a href="./index.html" class="logo" > /// german fernandez cantos</a>
             <nav>
                 <ul id="nav-menu">
-                    <li><a href="./gefercan_projects.html"> projects </a> </li>
+                    <li><a href="./gefercan_adcf.html"> projects </a>  </li>
                     <li><a href="./gefercan_archive.html"> archive </a> </li>
-                    <li><a href="./gefercan_writings.html"> writings </a> </li>
+                    <li> writings </li>
                     <li><a href="./gefercan_bio.html"> cv bio </a> </li>
-                    <li><a href="./gefercan_contact.html">contact</a> </li>
+                    <li><a href="./gefercan_contact.html">contact</a> </li>                  
                 </ul>
             </nav>
             <div class="hamburger" onclick="toggleMenu()">
@@ -334,98 +590,945 @@
         </div>
     </header>
 
-    <main>
-        <!-- Projects Page -->
-        <div id="projects" class="page">
-            <div class="projects-container">
-                <div class="projects-section">
-                    <h1 id="page_title"> \\\ </h1>
-                    <div class="projects-grid">
 
-                        <!-- Project 1 -->
-                        <a class="project-item" href="gefercan_adcf.html" target="_blank">
-                            <img src="images/projects/gefercan_abu_dhabi.png" alt="ID Entity">
-                            <div class="project-overlay"></div>
-                        </a>
 
-                        <!-- Project 2 -->
-                        <a class="project-item" href="gefercan_alserkal.html" target="_blank">
-                            <img src="images/projects/gefercan_alserkal.png" alt="A-B=C">
-                            <div class="project-overlay"></div>
- 
-                        </a>
+  <main>
+        <div class="page">
 
-                        <!-- Project 3 -->
-                        <a class="project-item" href="gefercan_rca_cass.html" target="_blank">
-                            <img src="images/projects/gefercan_roomCreaturesRCA.png" alt="Room Creatures">
-                           <div class="project-overlay"></div>
-                        </a>
+            <h1 id="page_title"> Writings et al. </h1>
+            <div class="articles-container">
+                <div class="articles-layout">
 
-                        <!-- Project 4 -->
-                        <a class="project-item" href="gefercan_opera.html" target="_blank">
-                            <img src="images/projects/gefercan_draftForAnOpera.png" alt="Draft for an Opera">
-                             <div class="project-overlay"></div>
- 
-                        </a>
+                    <!-- Filters sidebar -->
+                    <aside class="articles-sidebar" id="articles-sidebar">
+                        <div class="articles-sidebar-head">
+                            <span class="material-symbols-outlined">tune</span> filters
+                        </div>
+                        <div class="articles-filters">
+                            <label class="articles-field">search
+                                <input type="search" id="articles-search" placeholder="title, words…" oninput="setSearch(this.value)">
+                            </label>
+                            <label class="articles-field">year
+                                <select id="articles-year" onchange="setYear(this.value)">
+                                    <option value="">all</option>
+                                </select>
+                            </label>
+                            <button class="articles-reset" onclick="resetTextFilters()"> clear filters </button>
+                        </div>
+                    </aside>
 
-                        <!-- Project 5 -->
-                        <a class="project-item" href="gefercan_journeyman.html" target="_blank">
-                            <img src="images/projects/gefercan_journeyman.png" alt="The Journeyman 1 and 2">
-                           <div class="project-overlay"></div>
-                        </a>
+                    <div class="articles-main">
+                        <div class="articles-toolbar">
+                            <div class="articles-toolbar-left">
+                                <button class="articles-filter-toggle" onclick="toggleTextFilters()">
+                                    <span class="material-symbols-outlined">tune</span> filters
+                                </button>
+                                
+                                <span class="articles-count" id="articles-count"></span>
+                            </div>
+                            <label class="articles-field articles-sort">
+                                <span class="material-symbols-outlined">sort</span>
+                                <select id="articles-sort" onchange="setSort(this.value)" aria-label="sort by">
+                                    <option value="date-desc" selected>chronological (newest first)</option>
+                                    <option value="date-asc">chronological (oldest first)</option>
+                                    <option value="title-asc">alphabetical (A–Z)</option>
+                                    <option value="title-desc">alphabetical (Z–A)</option>
+                                </select>
+                            </label>
+                        </div>
 
-                        <!-- Project 6 -->
-                        <a class="project-item" href="gefercan_labyrinth.html" target="_blank">
-                            <img src="images/projects/gefercan_retablo.png" alt="Retablo">
-                           <div class="project-overlay"></div>
-                        </a>
-
-                        <!-- Project 7 -->
-                        <a class="project-item" href="https://gefercan.github.io/poem1/poem1_index.html" target="_blank">
-                            <img src="images/projects/poemWeb.png" alt="Zoomorphic anthropomorphic">
-                           <div class="project-overlay"></div>   
-                        </a>
-
-                        <!-- Project 8 -->
-                        <a class="project-item" href="https://www.behance.net/gallery/69450235/Illustrated-posters-Creatures.pdf" target="_self">
-                            <img src="images/gefercan_zoomorphic.png" alt="Zoomorphic anthropomorphic">
-                           <div class="project-overlay"></div>
-                        </a>
-
+                        <div class="articles-list-head" aria-hidden="true">
+                            <span>date</span>
+                            <span>title / preview</span>
+                            <span></span>
+                        </div>
+                        <div class="articles-list" id="articles-list">
+                            <!-- Entries are generated from articles by JavaScript -->
+                        </div>
                     </div>
+
                 </div>
             </div>
         </div>
-    </main>
+<!-- =========================================================
+     MODULE 1 — NEWSLETTER SUBSCRIPTION
+     Place this where you want the newsletter section to appear.
+     ========================================================= -->
 
-    <script>
-        // Navigation functions
-        function showPage(pageId) {
-            const pages = document.querySelectorAll('.page');
-            pages.forEach(page => page.classList.remove('active'));
-            document.getElementById(pageId).classList.add('active');
+<style>
+/* NEWSLETTER */
+.gf-newsletter {
+    max-width: 1200px;
+    margin: 80px auto 0;
+    padding: 40px;
+    border-top: 1px solid #000;
+    border-bottom: 1px solid #eee;
+}
 
-            const navLinks = document.querySelectorAll('nav a');
-            navLinks.forEach(link => link.classList.remove('active'));
+.gf-newsletter-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
 
-            document.getElementById('nav-menu').classList.remove('show');
+.gf-newsletter h2 {
+    font-size: 24px;
+    font-weight: normal;
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+.gf-newsletter p {
+    font-size: 14px;
+    color: #555;
+    max-width: 440px;
+}
+
+.gf-newsletter-form {
+    display: flex;
+    gap: 0;
+    width: 100%;
+    align-items: stretch;
+}
+
+.gf-newsletter-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 12px;
+    border: 1px solid #000;
+    border-right: none;
+    border-radius: 0;
+    background: #fff;
+    color: #000;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.gf-newsletter-form button {
+    padding: 14px 22px;
+    border: 1px solid #000;
+    border-radius: 0;
+    background: #000;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.gf-newsletter-form button:hover {
+    background: #fff;
+    color: #000;
+}
+
+.gf-newsletter-message {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #333;
+    min-height: 20px;
+}
+
+.gf-newsletter-message:empty {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .gf-newsletter {
+        margin-top: 50px;
+        padding: 30px 20px;
+    }
+
+    .gf-newsletter-inner {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .gf-newsletter-form {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .gf-newsletter-form input {
+        border-right: 1px solid #000;
+    }
+}
+</style>
+
+<section class="gf-newsletter" id="newsletter">
+    <div class="gf-newsletter-inner">
+
+        <div>
+            <span class="label">newsletter</span>
+            <h2>Occasional notes on projects, exhibitions and ideas.</h2>
+            <p>
+                Subscribe to receive occasional updates about new work,
+                exhibitions and publications.
+            </p>
+        </div>
+
+        <div>
+            <form class="gf-newsletter-form" id="gf-newsletter-form">
+                <label for="gf-newsletter-email" class="visually-hidden">
+                    Email address
+                </label>
+
+                <input
+                    type="email"
+                    id="gf-newsletter-email"
+                    name="email"
+                    placeholder="Your email address"
+                    autocomplete="email"
+                    required
+                >
+
+                <button type="submit" id="gf-newsletter-submit">
+                    Subscribe
+                </button>
+            </form>
+
+            <p
+                class="gf-newsletter-message"
+                id="gf-newsletter-message"
+                role="status"
+                aria-live="polite">
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =========================================================
+     MODULE 2 — FOOTER / SITEMAP
+     Place immediately after the newsletter section.
+     ========================================================= -->
+
+<style>
+/* FOOTER */
+.gf-footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 40px 24px;
+    border-top: 1px solid #000;
+    font-size: 13px;
+}
+
+.gf-footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.gf-footer-brand {
+    color: #000;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.gf-footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px 24px;
+}
+
+.gf-footer-nav a {
+    color: #000;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.gf-footer-nav a:hover {
+    color: #777;
+}
+
+.gf-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 30px;
+    padding-top: 14px;
+    border-top: 1px solid #eee;
+    color: #777;
+    font-size: 11px;
+}
+
+.gf-footer-bottom a {
+    color: #777;
+    text-decoration: none;
+}
+
+.gf-footer-bottom a:hover {
+    color: #000;
+}
+
+@media (max-width: 768px) {
+    .gf-footer {
+        padding: 25px 20px;
+    }
+
+    .gf-footer-inner {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .gf-footer-nav {
+        justify-content: flex-start;
+        gap: 12px 20px;
+    }
+
+    .gf-footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+</style>
+
+<footer class="gf-footer" id="site-footer">
+
+    <div class="gf-footer-inner">
+
+        <a href="./index.html" class="gf-footer-brand">
+            /// german fernandez cantos
+        </a>
+
+        <nav class="gf-footer-nav" aria-label="Footer sitemap">
+            <a href="./gefercan_projects.html">Projects</a>
+            <a href="./gefercan_archive.html">Archive</a>
+            <a href="./gefercan_writings.html">Writings</a>
+            <a href="./gefercan_bio.html">CV / Bio</a>
+            <a href="./gefercan_contact.html">Contact</a>
+        </nav>
+
+    </div>
+
+    <div class="gf-footer-bottom">
+        <span>© 2000–2026 German Fernandez Cantos</span>
+        <a href="#page_title">Back to top ↑</a>
+    </div>
+
+</footer>
+
+
+<!-- =========================================================
+     MODULE 3 — COOKIE NOTICE
+     Place after the footer, before the JavaScript.
+     ========================================================= -->
+
+<style>
+/* COOKIE NOTICE */
+#gf-cookie-notice {
+    position: fixed;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    z-index: 3000;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 24px;
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+    box-shadow: none;
+    display: none;
+}
+
+#gf-cookie-notice.is-visible {
+    display: block;
+}
+
+.gf-cookie-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.gf-cookie-copy {
+    flex: 1;
+}
+
+.gf-cookie-copy h2 {
+    font-size: 15px;
+    font-weight: normal;
+    margin-bottom: 5px;
+}
+
+.gf-cookie-copy p {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #555;
+}
+
+.gf-cookie-actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 8px;
+}
+
+.gf-cookie-actions button {
+    padding: 9px 13px;
+    border: 1px solid #000;
+    border-radius: 0;
+    background: #fff;
+    color: #000;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.gf-cookie-actions button.primary {
+    background: #000;
+    color: #fff;
+}
+
+.gf-cookie-actions button:hover {
+    background: #eee;
+    color: #000;
+}
+
+.gf-cookie-actions button.primary:hover {
+    background: #333;
+    color: #fff;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 600px) {
+    #gf-cookie-notice {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        padding: 18px;
+    }
+
+    .gf-cookie-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .gf-cookie-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+</style>
+
+<div id="gf-cookie-notice" role="dialog" aria-label="Cookie preferences">
+
+    <div class="gf-cookie-inner">
+
+        <div class="gf-cookie-copy">
+            <h2>Cookie preferences</h2>
+            <p>
+                This website uses essential browser storage for basic
+                functionality. Optional analytics, if enabled, will only
+                run with your consent.
+            </p>
+        </div>
+
+        <div class="gf-cookie-actions">
+            <button type="button" id="gf-cookie-reject">
+                Reject optional
+            </button>
+
+            <button type="button" class="primary" id="gf-cookie-accept">
+                Accept optional
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     MODULE 4 — JAVASCRIPT
+     Keep this script after the three modules above.
+     ========================================================= -->
+
+<script>
+/* ---------------------------------------------------------
+   NEWSLETTER
+
+   IMPORTANT:
+   The form needs a mailing-list provider or server endpoint
+   to actually collect subscriptions.
+
+   Add your provider's form endpoint below.
+   For example, a Formspree endpoint.
+
+   Leave empty for front-end demonstration mode.
+--------------------------------------------------------- */
+
+const GF_NEWSLETTER_ENDPOINT = "";
+
+const newsletterForm = document.getElementById("gf-newsletter-form");
+const newsletterMessage = document.getElementById("gf-newsletter-message");
+const newsletterButton = document.getElementById("gf-newsletter-submit");
+
+if (newsletterForm) {
+    newsletterForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        if (!newsletterForm.checkValidity()) {
+            newsletterForm.reportValidity();
+            return;
         }
 
+        // No email address is stored locally.
+        if (!GF_NEWSLETTER_ENDPOINT) {
+            newsletterMessage.textContent =
+                "Thank you for your interest. The newsletter service is not connected yet.";
+
+            newsletterForm.reset();
+            return;
+        }
+
+        newsletterButton.disabled = true;
+        newsletterButton.textContent = "Sending...";
+
+        try {
+            const response = await fetch(GF_NEWSLETTER_ENDPOINT, {
+                method: "POST",
+                body: new FormData(newsletterForm),
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error("Subscription failed.");
+            }
+
+            newsletterMessage.textContent =
+                "Thank you for subscribing!";
+
+            newsletterForm.reset();
+
+        } catch (error) {
+            newsletterMessage.textContent =
+                "Something went wrong. Please try again later.";
+
+        } finally {
+            newsletterButton.disabled = false;
+            newsletterButton.textContent = "Subscribe";
+        }
+    });
+}
+
+
+/* ---------------------------------------------------------
+   COOKIE NOTICE
+
+   The choice is stored in localStorage.
+   This code does not load analytics or advertising cookies.
+   Optional scripts must separately check the stored choice.
+--------------------------------------------------------- */
+
+const cookieNotice = document.getElementById("gf-cookie-notice");
+const cookieAccept = document.getElementById("gf-cookie-accept");
+const cookieReject = document.getElementById("gf-cookie-reject");
+
+const GF_COOKIE_KEY = "gefercan_cookie_consent";
+
+function getCookieChoice() {
+    try {
+        return localStorage.getItem(GF_COOKIE_KEY);
+    } catch (error) {
+        return null;
+    }
+}
+
+function saveCookieChoice(choice) {
+    try {
+        localStorage.setItem(GF_COOKIE_KEY, choice);
+    } catch (error) {
+        // The notice can still be dismissed for this page view.
+    }
+
+    cookieNotice.classList.remove("is-visible");
+}
+
+if (cookieNotice && !getCookieChoice()) {
+    cookieNotice.classList.add("is-visible");
+}
+
+if (cookieAccept) {
+    cookieAccept.addEventListener("click", function() {
+        saveCookieChoice("accepted");
+    });
+}
+
+if (cookieReject) {
+    cookieReject.addEventListener("click", function() {
+        saveCookieChoice("rejected");
+    });
+}
+</script>
+
+
+    </main>
+     
+       
+
+
+
+
+
+     
+   <script>
+        // ===== articles =====
+        // One entry per text. Fields:
+        //   title     the text's title
+        //   subtitle  optional
+        //   date      "YYYY-MM-DD" (or "YYYY-MM", or just "YYYY")
+        //   url       its page, e.g. "./text_01.html". A link starting with http (Substack, Medium…)
+        //             opens in a new tab. Leave "" while the page doesn't exist yet.
+        //   preview   the opening of the text; only the first three lines are shown
+        const articles = [
+            {
+                title: "The videosessions",
+                subtitle: "Notes on a subtitle",
+                date: "2023-8-30",
+                url: "articles/text_videosessions.html",
+                preview: "Notes about the project of videosesiones, expalinign theintention and the process behind."
+            },
+            {
+                title: "Proposal",
+                subtitle: "On an artist residence",
+                date: "2023-8-30",
+                url: "articles/text_proposal.html",
+                preview: "Notes about the project of videosesiones, expalinign theintention and the process behind."
+            },
+  
+  
+            {
+                title: "A-B=C",
+                subtitle: "Alserkal Avenue",
+                date: "2022-5-17",
+                url: "articles/text_aminusb.html",
+                preview: "Notes about AlSerkal installation during Art Week."
+            },
+            {
+                title: "Dinner: a painting",
+                subtitle: "",
+                date: "2019-3-9",
+                url: "articles/text_dinner.html",
+                preview: "Notes on a painting and the themes and subjects behind, about media, technology and life."
+            },
+           
+            {
+                title: "800 words",
+                subtitle: "A statement of sorts",
+                date: "2022-1-16",
+                url: "articles/text_800words.html",
+                preview: "Notes that try to craft an artist statement."
+            },
+            {
+                title: "Copy, copy, copy",
+                subtitle: "",
+                date: "2021-4-20",
+                url: "articles/text_copycopy.html",
+                preview: "Notes about the act of copying as a tool for drawing."
+            },
+            {
+                title: "Forgery forgiveness",
+                subtitle: "on art and illusion",
+                date: "2022",
+                url: "articles/text_forgery.html",
+                preview: "Notes about the art and the illusion as part of the atistic value."
+            },
+            {
+                title: "Notes on a process",
+                subtitle: "",
+                date: "2022",
+                url: "articles/text_process.html",
+                preview: "Notes on different parts of the artistic processes."
+            },
+            {
+                title: "On the Journeyman 1",
+                subtitle: "",
+                date: "2019-6-23",
+                url: "articles/text_journeyman.html",
+                preview: "Notes on the exhibition held at FNDesigns in 2013."
+            },
+            {
+                title: "The Journeyman 2",
+                subtitle: "",
+                date: "2019-5-24",
+                url: "articles/text_journeyman2.html",
+                preview: "VNotes on the exhibition held at FNDesigns in 2016."
+            },
+            {
+                title: "Winds of Culture",
+                subtitle: "",
+                date: "2022",
+                url: "articles/text_winds.html",
+                preview: "Notes on the exhibition held at RAK in 2025."
+            },
+            {
+                title: "The World Worst Architect",
+                subtitle: "",
+                date: "2021-3-24",
+                url: "articles/text_architect.html",
+                preview: "Notes on humour and creativity."
+            },
+            {
+                title: "Thoughts on digital revolution and graphic design",
+                date: "2019-2-5",
+                url: "articles/text_designer.html",
+                preview: "Notes on design and technology."
+            },
+            {
+                title: "Murillo and Rockwell",
+                subtitle: "",
+                date: "2022-5-18",
+                url: "articles/text_murillo.html",
+                preview: "Notes on painting and stereotypes."
+            },
+            {
+                title: "Newsification of the personal, personalisation of the news",
+                subtitle: "",
+                date: "2019-2-6",
+                url: "articles/text_newsification.html",
+                preview: "Notes on the news and media."
+            },   
+            {
+                title: "The red book",
+                subtitle: "",
+                date: "2022",
+                url: "articles/text_newsification.html",
+                preview: "Notes on the infgraphic and news."
+            },
+            {
+                title: "Together we grow",
+                subtitle: "A subtitle for the first text",
+                date: "2019-2-7",
+                url: "articles/text_louvre.html",
+                preview: "Notes about the Louvre Abu Dhabi."
+            },
+            {
+                title: "Urban Poetry",
+                subtitle: "",
+                date: "2022",
+                url: "articles/text_newsification.html",
+                preview: "Notes on street art."
+            }, 
+            {
+                title: "Titian and the Photo World Press",
+                subtitle: "",
+                date: "2019-3-8",
+                url: "articles/text_titian.html",
+                preview: "Notes on Titian and Venetian paintings."
+            },
+            {
+                title: "ReadyMade and UX",
+                subtitle: "",
+                date: "2023-07",
+                url: "articles/text_readymade.html",
+                preview: "Notices on designs, understanding and UX."
+            },
+            {
+                title: "Data as Symbol",
+                subtitle: "on data as symbol",
+                date: "2022",
+                url: "articles/text_datasymbol.html",
+                preview: "Notes on data and its symbolic interpretations."
+            },
+            {
+                title: "XXL:Constantine's head'",
+                subtitle: "",
+                date: "2022",
+                url: "articles/text_newsification.html",
+                preview: "Notes on late Antquity and figurativism."
+            }, 
+             {
+                title: "Notes on Velazquez, Rubens and Vermeer",
+                subtitle: "",
+                date: "2019-2-5",
+                url: "articles/text_painting.html",
+                preview: "Notes and comparisons in Baroque paintings."
+            },
+            {
+                title: "Flowers and boxes",
+                subtitle: "",
+                date: "2019-6-17",
+                url: "articles/text_boxes.html",
+                preview: "Notes on collage and drawings."
+            },
+            {
+                title: "Canonical Heterodoxy",
+                subtitle: "",
+                date: "2022",
+                url: "articles/text_newsification.html",
+                preview: "Notes on Jaume Serra and infographics."
+            },
+            {
+                title: "Trends",
+                subtitle: "",
+                date: "2022",
+                url: "articles/text_newsification.html",
+                preview: "Notes on trends in social media."
+            },
+
+ 
+            
+        ];
+
+        // ===== Writings list =====
+        const articlesState = { sort: 'date-desc', year: '', search: '' };
+        const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+        function escapeHtml(value) {
+            return String(value == null ? '' : value)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        // "2026-11-20" -> { year: "2026", label: "20 Nov", sortKey: "2026-11-20" }
+        function parseDate(value) {
+            const [y = '', m = '', d = ''] = String(value || '').trim().split('-');
+            const month = MONTHS[parseInt(m, 10) - 1] || '';
+            const day = parseInt(d, 10) || '';
+            return {
+                year: y,
+                label: [day, month].filter(Boolean).join(' '),
+                sortKey: [y || '0000', m.padStart(2, '0') || '00', String(d).padStart(2, '0') || '00'].join('-')
+            };
+        }
+
+        function buildYearFilter() {
+            const years = [...new Set(articles.map(t => parseDate(t.date).year).filter(Boolean))].sort((a, b) => b - a);
+            document.getElementById('articles-year').innerHTML = '<option value="">all</option>' + years.map(y => {
+                const count = articles.filter(t => parseDate(t.date).year === y).length;
+                return `<option value="${y}">${y} (${count})</option>`;
+            }).join('');
+        }
+
+        function getVisiblearticles() {
+            const query = articlesState.search.trim().toLowerCase();
+            const list = articles.filter(text => {
+                if (articlesState.year && parseDate(text.date).year !== articlesState.year) return false;
+                if (!query) return true;
+                return [text.title, text.subtitle, text.preview].join(' ').toLowerCase().includes(query);
+            });
+
+            const byTitle = (a, b) => a.title.localeCompare(b.title, 'es', { sensitivity: 'base' });
+            const byDate = (a, b) => parseDate(a.date).sortKey.localeCompare(parseDate(b.date).sortKey);
+            const sorters = {
+                'date-desc': (a, b) => byDate(b, a) || byTitle(a, b),
+                'date-asc': (a, b) => byDate(a, b) || byTitle(a, b),
+                'title-asc': (a, b) => byTitle(a, b) || byDate(b, a),
+                'title-desc': (a, b) => byTitle(b, a) || byDate(b, a)
+            };
+            return list.sort(sorters[articlesState.sort]);
+        }
+
+        function renderarticles() {
+            const list = getVisiblearticles();
+            const container = document.getElementById('articles-list');
+
+            document.getElementById('articles-count').textContent =
+                list.length === articles.length ? `${articles.length} articles` : `${list.length} of ${articles.length} articles`;
+
+            if (!list.length) {
+                container.innerHTML = '<p class="articles-empty">No articles match these filters.</p>';
+                return;
+            }
+
+            container.innerHTML = list.map(text => {
+                const date = parseDate(text.date);
+                const external = /^https?:\/\//i.test(text.url || '');
+                const inner = `
+                    <div class="text-date">
+                        <span class="text-year">${escapeHtml(date.year)}</span>
+                        ${escapeHtml(date.label)}
+                    </div>
+                    <div class="text-body">
+                        <h2 class="text-title">${escapeHtml(text.title)}</h2>
+                        ${text.subtitle ? `<p class="text-subtitle">${escapeHtml(text.subtitle)}</p>` : ''}
+                        <p class="text-preview">${escapeHtml(text.preview)}</p>
+                    </div>`;
+
+                if (!text.url) {
+                    return `<div class="text-row">${inner}<span></span></div>`;
+                }
+                return `<a class="text-row" href="${escapeHtml(text.url)}"${external ? ' target="_blank" rel="noopener"' : ''}>
+                        ${inner}
+                        <span class="material-symbols-outlined text-go">${external ? 'open_in_new' : '>'}</span>
+                    </a>`;
+            }).join('');
+        }
+
+        function setSort(sort) {
+            articlesState.sort = sort;
+            renderarticles();
+        }
+
+        function setYear(year) {
+            articlesState.year = year;
+            renderarticles();
+        }
+
+        function setSearch(value) {
+            articlesState.search = value;
+            renderarticles();
+        }
+
+        function resetTextFilters() {
+            articlesState.year = '';
+            articlesState.search = '';
+            document.getElementById('articles-year').value = '';
+            document.getElementById('articles-search').value = '';
+            renderarticles();
+        }
+
+        function toggleTextFilters() {
+            document.getElementById('articles-sidebar').classList.toggle('open');
+        }
+
+        // ===== Navigation =====
         function toggleMenu() {
-            const navMenu = document.getElementById('nav-menu');
-            navMenu.classList.toggle('show');
+            document.getElementById('nav-menu').classList.toggle('show');
         }
 
         // Close mobile menu when clicking outside
         document.addEventListener('click', function(e) {
             const nav = document.querySelector('nav');
             const hamburger = document.querySelector('.hamburger');
-            const navMenu = document.getElementById('nav-menu');
-
             if (!nav.contains(e.target) && !hamburger.contains(e.target)) {
-                navMenu.classList.remove('show');
+                document.getElementById('nav-menu').classList.remove('show');
             }
         });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            buildYearFilter();
+            renderarticles();
+        });
     </script>
+
+
+
+
+
+
 </body>
 </html>
