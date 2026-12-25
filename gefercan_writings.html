@@ -22,7 +22,7 @@
     <meta name="twitter:image" content="http://www.german-fernandez.com/images/fondo_elephant_1073.jpg">
     <meta name="twitter:card" content="summary_large_image">
 
-    <title> gefercan </title>
+    <title> gefercan - Writings </title>
     <style>
         * {
             margin: 0;
@@ -575,7 +575,7 @@
             <a href="./index.html" class="logo" > /// german fernandez cantos</a>
             <nav>
                 <ul id="nav-menu">
-                    <li><a href="./gefercan_projects.html"> projects </a>  </li>
+                    <li><a href="./gefercan_adcf.html"> projects </a>  </li>
                     <li><a href="./gefercan_archive.html"> archive </a> </li>
                     <li> writings </li>
                     <li><a href="./gefercan_bio.html"> cv bio </a> </li>
@@ -613,7 +613,7 @@
                                     <option value="">all</option>
                                 </select>
                             </label>
-                            <button class="articles-reset" onclick="resetTextFilters()">clear filters</button>
+                            <button class="articles-reset" onclick="resetTextFilters()"> clear filters </button>
                         </div>
                     </aside>
 
@@ -1203,8 +1203,6 @@ if (cookieReject) {
         //             opens in a new tab. Leave "" while the page doesn't exist yet.
         //   preview   the opening of the text; only the first three lines are shown
         const articles = [
-  
-
             {
                 title: "The videosessions",
                 subtitle: "Notes on a subtitle",
@@ -1215,7 +1213,7 @@ if (cookieReject) {
   
             {
                 title: "A-B=C",
-                subtitle: "",
+                subtitle: "Alserkal Avenue",
                 date: "2022-5-17",
                 url: "articles/text_aminusb.html",
                 preview: "Notes about AlSerkal installation during Art Week."
@@ -1237,7 +1235,7 @@ if (cookieReject) {
            
             {
                 title: "800 words",
-                subtitle: "",
+                subtitle: "A statement of sorts",
                 date: "2022-1-16",
                 url: "articles/text_800words.html",
                 preview: "Notes that try to craft an artist statement."
@@ -1247,11 +1245,11 @@ if (cookieReject) {
                 subtitle: "",
                 date: "2021-4-20",
                 url: "articles/text_copycopy.html",
-                preview: "Notesa bout the act of copying as a tool for drawing."
+                preview: "Notes about the act of copying as a tool for drawing."
             },
             {
                 title: "Forgery forgiveness",
-                subtitle: "",
+                subtitle: "on art and illusion",
                 date: "2022",
                 url: "articles/text_forgery.html",
                 preview: "Notes about the art and the illusion as part of the atistic value."
@@ -1305,7 +1303,7 @@ if (cookieReject) {
                 preview: "Notes on painting and stereotypes."
             },
             {
-                title: "Newsification of the personal, Personalisation of the news",
+                title: "Newsification of the personal, personalisation of the news",
                 subtitle: "",
                 date: "2019-2-6",
                 url: "articles/text_newsification.html",
@@ -1318,7 +1316,7 @@ if (cookieReject) {
                 url: "articles/text_newsification.html",
                 preview: "Notes on the infgraphic and news."
             },
-          {
+            {
                 title: "Together we grow",
                 subtitle: "A subtitle for the first text",
                 date: "2019-2-7",
@@ -1332,7 +1330,7 @@ if (cookieReject) {
                 url: "articles/text_newsification.html",
                 preview: "Notes on street art."
             }, 
-          {
+            {
                 title: "Titian and the Photo World Press",
                 subtitle: "",
                 date: "2019-3-8",
@@ -1348,7 +1346,7 @@ if (cookieReject) {
             },
             {
                 title: "Data as Symbol",
-                subtitle: "",
+                subtitle: "on data as symbol",
                 date: "2022",
                 url: "articles/text_datasymbol.html",
                 preview: "Notes on data and its symbolic interpretations."
@@ -1367,7 +1365,6 @@ if (cookieReject) {
                 url: "articles/text_painting.html",
                 preview: "Notes and comparisons in Baroque paintings."
             },
-
             {
                 title: "Flowers and boxes",
                 subtitle: "",
@@ -1474,7 +1471,7 @@ if (cookieReject) {
                 }
                 return `<a class="text-row" href="${escapeHtml(text.url)}"${external ? ' target="_blank" rel="noopener"' : ''}>
                         ${inner}
-                        <span class="material-symbols-outlined text-go">${external ? 'open_in_new' : 'arrow_forward'}</span>
+                        <span class="material-symbols-outlined text-go">${external ? 'open_in_new' : '>'}</span>
                     </a>`;
             }).join('');
         }
