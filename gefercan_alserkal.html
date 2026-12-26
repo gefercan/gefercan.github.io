@@ -1193,164 +1193,8 @@
             <!-- END PROJECT CONTENT -->
 
         </div>
-    <!-- =========================================================
-     MODULE 1 — NEWSLETTER SUBSCRIPTION
-     Place this where you want the newsletter section to appear.
-     ========================================================= -->
-
-
-
-<style>
-/* NEWSLETTER */
-.gf-newsletter {
-    max-width: 1200px;
-    margin: 80px auto 0;
-    padding: 40px;
-    border-top: 1px solid #000;
-    border-bottom: 1px solid #eee;
-}
-
-.gf-newsletter-inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    align-items: start;
-}
-
-.gf-newsletter h2 {
-    font-size: 24px;
-    font-weight: normal;
-    line-height: 1.3;
-    margin-bottom: 12px;
-}
-
-.gf-newsletter p {
-    font-size: 14px;
-    color: #555;
-    max-width: 440px;
-}
-
-.gf-newsletter-form {
-    display: flex;
-    gap: 0;
-    width: 100%;
-    align-items: stretch;
-}
-
-.gf-newsletter-form input {
-    flex: 1;
-    min-width: 0;
-    padding: 14px 12px;
-    border: 1px solid #000;
-    border-right: none;
-    border-radius: 0;
-    background: #fff;
-    color: #000;
-    font-family: inherit;
-    font-size: 14px;
-}
-
-.gf-newsletter-form button {
-    padding: 14px 22px;
-    border: 1px solid #000;
-    border-radius: 0;
-    background: #000;
-    color: #fff;
-    font-family: inherit;
-    font-size: 14px;
-    cursor: pointer;
-    transition: background-color 0.2s, color 0.2s;
-}
-
-.gf-newsletter-form button:hover {
-    background: #fff;
-    color: #000;
-}
-
-.gf-newsletter-message {
-    margin-top: 12px;
-    font-size: 13px;
-    color: #333;
-    min-height: 20px;
-}
-
-.gf-newsletter-message:empty {
-    display: none;
-}
-
-@media (max-width: 768px) {
-    .gf-newsletter {
-        margin-top: 50px;
-        padding: 30px 20px;
-    }
-
-    .gf-newsletter-inner {
-        grid-template-columns: 1fr;
-        gap: 24px;
-    }
-}
-
-@media (max-width: 480px) {
-    .gf-newsletter-form {
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .gf-newsletter-form input {
-        border-right: 1px solid #000;
-    }
-}
-</style>
-
-<section class="gf-newsletter" id="newsletter">
-    <div class="gf-newsletter-inner">
-
-        <div>
-            <span class="label">newsletter</span>
-            <h2>Occasional notes on projects, exhibitions and ideas.</h2>
-            <p>
-                Subscribe to receive occasional updates about new work,
-                exhibitions and publications.
-            </p>
-        </div>
-
-        <div>
-            <form class="gf-newsletter-form" id="gf-newsletter-form">
-                <label for="gf-newsletter-email" class="visually-hidden">
-                    Email address
-                </label>
-
-                <input
-                    type="email"
-                    id="gf-newsletter-email"
-                    name="email"
-                    placeholder="Your email address"
-                    autocomplete="email"
-                    required
-                >
-
-                <button type="submit" id="gf-newsletter-submit">
-                    Subscribe
-                </button>
-            </form>
-
-            <p
-                class="gf-newsletter-message"
-                id="gf-newsletter-message"
-                role="status"
-                aria-live="polite">
-            </p>
-        </div>
-
-    </div>
-</section>
-
-
-<!-- =========================================================
-     MODULE 2 — FOOTER / SITEMAP
-     Place immediately after the newsletter section.
-     ========================================================= -->
-
+   
+ 
 <style>
 /* FOOTER */
 .gf-footer {
@@ -1441,19 +1285,22 @@
             /// german fernandez cantos
         </a>
 
-  <nav class="gf-footer-nav" aria-label="Footer sitemap">
+        <nav class="gf-footer-nav" aria-label="Footer sitemap">
+            <a href="./legal.html#copyright">  Copyright</a>
+            <a href="./legal.html#privacy"> Privacy </a>
+            <a href="./legal.html#cookies"> Cookies </a>
+        </nav>
+         <nav class="gf-footer-nav" aria-label="Footer sitemap">
             <a href="./gefercan_projects.html">Projects</a>
             <a href="./gefercan_archive.html">Archive</a>
             <a href="./gefercan_writings.html">Writings</a>
             <a href="./gefercan_bio.html">CV / Bio</a>
             <a href="./gefercan_contact.html">Contact</a>
         </nav>
-
          <nav class="gf-footer-nav" aria-label="Footer sitemap">
-            <a href="./gefercan_projects.html">gefercan.design</a>
-            <a href="./gefercan_archive.html">substack</a>
-            <a href="./gefercan_writings.html">medium</a>
-  
+            <a href="https://gefercandesign.github.io.">gefercan.design</a>
+            <a href="https://substack.com/gefercan">substack</a>
+            <a href="https://medium.com/gefercan">medium</a>
         </nav>
 
     </div>
