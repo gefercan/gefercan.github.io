@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="last-modified" content="Thu, 11 May 2025 19:11:42 GMT">
@@ -20,8 +19,7 @@
     <meta name="twitter:description" content="art, infographics and design// arte, infografía y diseño">
     <meta name="twitter:image" content="https://gefercan.github.io/images/archive/thumbnails/storageRoom.jpeg">
     <meta name="twitter:card" content="summary_large_image">
-    <title>gefercan — Room Creatures</title>
-
+    <title> gefercan - Writings </title>
     <style>
         * {
             margin: 0;
@@ -35,8 +33,7 @@
             color: #000;
         }
 
-        /* HEADER */
-
+        /* Header */
         header {
             position: fixed;
             top: 0;
@@ -44,6 +41,7 @@
             background: white;
             z-index: 1000;
             padding: 20px;
+            /*-----------border-bottom: 1px solid #eee;--------*/
         }
 
         .header-content {
@@ -101,39 +99,141 @@
             width: 25px;
             height: 2px;
             background: #000;
+            transition: 0.3s;
         }
 
-        /* MAIN */
-
+        /* Main Content */
         main {
             margin-top: 80px;
             min-height: calc(100vh - 80px);
         }
 
-        #page_title {
-            padding: 5% 0 20%;
+        .page {
+    
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Home Page */
+        .home-image {
+            width: 100%;
+            height: calc(100vh - 80px);
+            object-fit: cover;
+        }
+
+        /* Projects Page */
+        .projects-container {
+            background: white;
+            padding: 40px 20px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .project-item {
+            padding: 20px 0px 20px 0px;
+            border-width: 1px 0px 0px 0px;
+            border-style: solid;
+            border-color: #eee;
+        }
+
+        .project-item h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
             font-weight: normal;
         }
 
-        .projects-page-title {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 40px 40px 0;
+		.project-item h4 {
+            font-size: 15px;
+            margin-bottom: 15px;
+            font-weight: normal;
         }
 
-        /* PROJECT PAGE LAYOUT */
+        .project-item p {
+            font-size: 14px;
+            line-height: 1.5;
+        }
 
-        .project-layout {
+        .projects-section {
+            margin-bottom: 50px;
+        }
+
+        .projects-section h2 {
+            font-size: 24px;
+            margin-bottom: 30px;
+            font-weight: normal;
+        }
+
+        /* Works Page */
+        .works-container {
+            background: white;
+            padding: 40px 20px;
+        }
+
+        .works-submenu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+            margin-bottom: 40px;
+            border: 1px solid #000;
+        }
+
+
+        /* CV and Contact Pages */
+        .cv-container,
+        .contact-container {
+            background: white;
+            padding: 40px 20px;
+        }
+
+        .cv-container h1,
+        .contact-container h1 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            font-weight: normal;
+        }
+
+        .cv-container p,
+        .contact-container p {
+            font-size: 16px;
+            line-height: 1.6;
+            max-width: 800px;
+        }
+
+
+		.text_body{
+			padding:4% 0% 0% 0%;
+		}
+
+		#page_title{
+			padding: 5% 0% 20% 0%;
+			font-weight:normal;
+		}
+        
+        
+            /* ===== Writings: sidebar filters + toolbar (same look as archive) ===== */
+        .articles-container {
+            background: white;
+            padding: 40px 20px;
+        }
+
+        .articles-layout {
             display: grid;
-            grid-template-columns: 240px minmax(0, 1fr);
+            grid-template-columns: 240px 1fr;
             gap: 40px;
             align-items: start;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 40px;
         }
 
-        .project-sidebar {
+        .articles-sidebar {
             position: sticky;
             top: 110px;
             max-height: calc(100vh - 130px);
@@ -142,339 +242,119 @@
             padding-top: 16px;
         }
 
-        .project-sidebar h2 {
+        .articles-sidebar-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
             font-size: 14px;
-            font-weight: normal;
             margin-bottom: 16px;
         }
 
-        .project-sidebar ol {
-            list-style: none;
-            border-top: 1px solid #eee;
+        .articles-filters {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
         }
 
-        .project-sidebar li {
-            border-bottom: 1px solid #eee;
-        }
-
-        .project-sidebar a {
-            display: grid;
-            grid-template-columns: 28px minmax(0, 1fr);
-            gap: 8px;
-            padding: 12px 0;
-            color: #000;
-            text-decoration: none;
-            font-size: 14px;
-            line-height: 1.4;
-            transition: background-color 0.2s;
-        }
-
-        .project-sidebar a:hover,
-        .project-sidebar a[aria-current="page"] {
-            background: #f0f0f0;
-        }
-
-        .project-number {
-            color: #777;
-            font-size: 11px;
-            padding-top: 2px;
-        }
-
-        .project-content {
-            min-width: 0;
-        }
-
-        .project-content .wrap {
-            max-width: none;
-            margin-left: 0;
-            margin-right: 0;
-            padding-left: 0;
-            padding-right: 0;
-        }
-
-        .wrap {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 40px;
-        }
-
-        /* GENERAL SECTIONS */
-
-        section {
-            padding: 80px 0;
-        }
-
-        .intro {
-            padding-top: 0;
-            padding-bottom: 50px;
-        }
-
-        .split {
-            display: grid;
-            grid-template-columns: 5fr 7fr;
-            gap: 60px;
-            align-items: start;
-        }
-
-        .split h1 {
-            font-size: 56px;
-            line-height: 1.05;
-            font-weight: normal;
-            letter-spacing: -0.01em;
-        }
-
-        .split h1 small {
-            display: block;
-            font-size: 15px;
-            letter-spacing: 0;
-            margin-bottom: 18px;
-            color: #555;
-        }
-
-        .split h2 {
-            font-size: 24px;
-            font-weight: normal;
-            line-height: 1.3;
-        }
-
-        .split .label {
-            display: block;
-            font-size: 12px;
-            text-transform: lowercase;
-            color: #777;
-            margin-bottom: 10px;
-        }
-
-        .split p {
-            font-size: 16px;
-            line-height: 1.65;
-            max-width: 62ch;
-        }
-
-        .split p + p {
-            margin-top: 1em;
-        }
-
-        .brief p {
-            font-size: 14px;
-            color: #333;
-        }
-
-        /* PROJECT SPECIFICATIONS */
-
-        .specs {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            border: 1px solid #000;
-            list-style: none;
-            margin-bottom: 60px;
-        }
-
-        .specs li {
-            padding: 16px 18px;
-            border-left: 1px solid #000;
-            font-size: 14px;
-            line-height: 1.4;
-        }
-
-        .specs li:first-child {
-            border-left: none;
-        }
-
-        .specs span {
-            display: block;
-            font-size: 11px;
-            color: #777;
-            text-transform: lowercase;
-            margin-bottom: 4px;
-        }
-
-        /* IMAGES */
-
-        figure {
-            margin: 0 0 40px;
-        }
-
-        figure img {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-
-        .img-placeholder {
-            width: 100%;
-            background: #f5f5f5;
-            color: #777;
-            font-size: 13px;
-        }
-
-        figure figcaption {
-            font-size: 12px;
-            color: #777;
-            margin-top: 10px;
-        }
-
-        /* NUMBERED BLOCKS */
-
-        .steps {
-            list-style: none;
-            display: grid;
-            gap: 0;
-            border-top: 1px solid #000;
-        }
-
-        .steps li {
-            display: grid;
-            grid-template-columns: 60px 1fr;
-            gap: 20px;
-            padding: 24px 0;
-            border-bottom: 1px solid #000;
-        }
-
-        .steps .num {
-            font-size: 28px;
-            line-height: 1;
-        }
-
-        .steps h3 {
-            font-size: 17px;
-            font-weight: normal;
-            margin-bottom: 6px;
-        }
-
-        .steps p {
-            font-size: 14px;
-            color: #333;
-        }
-
-        /* CAPTION / QUOTE */
-
-        .caption {
-            padding: 60px 0;
-            border-top: 1px solid #eee;
-            border-bottom: 1px solid #eee;
-        }
-
-        .caption blockquote {
-            font-size: 22px;
-            line-height: 1.45;
-            max-width: 900px;
-        }
-
-        .caption cite {
-            display: block;
-            font-style: normal;
-            font-size: 13px;
-            color: #777;
-            margin-top: 16px;
-        }
-
-        /* RELATED WORKS AND RELATED TEXTS */
-
-        .related-section {
-            padding: 80px 0;
-        }
-
-        .related-head {
-            margin-bottom: 30px;
-        }
-
-        .related-head a {
-            color: #000;
-        }
-
-        .related-head p {
-            font-size: 14px;
-            color: #333;
-        }
-
-        /* Related works table */
-
-        .works-table-wrap {
-            overflow-x: auto;
-        }
-
-        .works-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 14px;
-            border-top: 1px solid #000;
-        }
-
-        .works-table th {
-            text-align: left;
-            font-weight: normal;
+        .articles-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
             font-size: 12px;
             color: #666;
-            padding: 8px;
-            border-bottom: 1px solid #000;
-            white-space: nowrap;
         }
 
-        .works-table td {
-            padding: 8px;
-            border-bottom: 1px solid #eee;
-            vertical-align: middle;
+        .articles-field select,
+        .articles-field input {
+            font-family: inherit;
+            font-size: 14px;
+            color: #000;
+            padding: 6px 8px;
+            width: 100%;
+            border: 1px solid #000;
+            border-radius: 0;
+            background: #fff;
         }
 
-        .works-table tbody tr {
+        .articles-reset,
+        .articles-filter-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: #fff;
+            border: 1px solid #000;
+            padding: 8px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            color: #000;
             cursor: pointer;
             transition: background-color 0.3s;
         }
 
-        .works-table tbody tr:hover,
-        .works-table tbody tr:focus-visible {
+        .articles-reset:hover,
+        .articles-filter-toggle:hover {
             background-color: #f0f0f0;
-            outline: none;
         }
 
-        .works-table td:first-child {
-            width: 72px;
+        .articles-filter-toggle {
+            display: none;
         }
 
-        .works-thumb {
-            display: block;
-            width: 72px;
-            min-width: 72px;
-            aspect-ratio: 9 / 8;
-            object-fit: cover;
-            background: #f5f5f5;
-            border: 1px solid #ddd;
-        }
-
-        .work-placeholder {
-            width: 72px;
-            min-width: 72px;
-            aspect-ratio: 9 / 8;
+        .articles-toolbar {
             display: flex;
+            flex-wrap: wrap;
+            gap: 16px 20px;
             align-items: center;
-            justify-content: center;
-            background: #f5f5f5;
-            border: 1px solid #ddd;
-            color: #777;
-            font-size: 10px;
-            text-align: center;
+            justify-content: space-between;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #000;
         }
 
-        /* Related texts list */
+        .articles-toolbar-left {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+        }
 
-        .texts-list-head,
+        .articles-toolbar h1 {
+            font-size: 24px;
+            font-weight: normal;
+        }
+
+        .articles-count {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .articles-sort {
+            flex-direction: row;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .articles-sort select {
+            width: auto;
+        }
+
+
+        /* ===== Writings list: one entry over another, in table manner ===== */
+        .articles-list-head,
         .text-row {
             display: grid;
-            grid-template-columns: 110px minmax(0, 1fr) 32px;
+            grid-template-columns: 110px 1fr 32px;
             gap: 24px;
         }
 
-        .texts-list-head {
+        .articles-list-head {
             font-size: 12px;
             color: #666;
             padding: 10px 8px;
-            border-top: 1px solid #000;
             border-bottom: 1px solid #000;
         }
 
         .text-row {
-            display: grid;
             padding: 20px 8px;
             border-bottom: 1px solid #eee;
             color: #000;
@@ -482,8 +362,8 @@
             transition: background-color 0.3s;
         }
 
-        .text-row:hover,
-        .text-row:focus-visible {
+        a.text-row:hover,
+        a.text-row:focus-visible {
             background-color: #f0f0f0;
             outline: none;
         }
@@ -511,12 +391,18 @@
             color: #666;
             margin-top: 2px;
         }
-
+		
+        /* Preview: first three lines only */
         .text-preview {
             margin-top: 8px;
             font-size: 14px;
             line-height: 1.5;
             color: #333;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         .text-go {
@@ -526,79 +412,61 @@
             color: #666;
         }
 
-        /* RELATED SECTION FOOTER */
-
-        .related-foot {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px 24px;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 12px;
+        .articles-empty {
+            padding: 40px 8px;
             color: #666;
-            padding-top: 16px;
         }
 
-        .related-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
 
-        .related-foot a {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 14px;
-            color: #000;
-            text-decoration: none;
-            border: 1px solid #000;
-            padding: 6px 14px;
-            transition: background-color 0.3s;
-        }
 
-        .related-foot a:hover {
-            background-color: #f0f0f0;
-        }
-
-        /* MATERIAL SYMBOLS */
-
-        .material-symbols-outlined {
-            font-family: 'Material Symbols Outlined';
-            font-weight: 300;
-            font-style: normal;
-            font-size: 20px;
-            line-height: 1;
-            letter-spacing: normal;
-            text-transform: none;
-            display: inline-block;
-            white-space: nowrap;
-            direction: ltr;
-            -webkit-font-smoothing: antialiased;
-            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
-            vertical-align: middle;
-        }
-
-        /* BACK LINK */
-
-        .back {
-            display: inline-block;
-            margin-top: 50px;
-            padding: 12px 20px;
-            border: 1px solid #000;
-            color: #000;
-            text-decoration: none;
-            transition: background-color 0.3s;
-        }
-
-        .back:hover {
-            background-color: #f0f0f0;
-        }
-
-        /* MOBILE */
-
+		
+        /* Mobile Styles */
         @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
 
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: white;
+                flex-direction: column;
+                transition: left 0.3s;
+                border-top: 1px solid #eee;
+            }
+
+            nav ul.show {
+                left: 0;
+            }
+
+            nav ul li {
+                border: none;
+                border-bottom: 1px solid #eee;
+                margin: 0;
+            }
+
+            nav ul li a {
+                padding: 20px;
+				font-size:3em;
+            }
+
+
+        	nav ul li a:hover,
+        	nav ul li a.active {
+            background-color: #f0f0f0;font-size:3em;
+        }
+
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+             /* ===== Mobile ===== */
+        @media (max-width: 768px) {
             .hamburger {
                 display: flex;
             }
@@ -630,529 +498,157 @@
                 font-size: 3em;
             }
 
-            nav ul li a:hover,
-            nav ul li a.active {
-                background-color: #f0f0f0;
+            .articles-container {
+                padding: 24px 0;
             }
 
-            .projects-page-title {
-                padding: 24px 20px 0;
-            }
-
-            .project-layout {
+            .articles-layout {
                 grid-template-columns: 1fr;
                 gap: 0;
-                padding: 0 20px;
             }
 
-            .project-sidebar {
+            .articles-sidebar {
                 position: static;
                 max-height: none;
-                margin-bottom: 28px;
-                padding-top: 12px;
+                display: none;
+                padding-bottom: 20px;
+                margin-bottom: 20px;
+                border-bottom: 1px solid #000;
             }
 
-            .project-sidebar ol {
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                column-gap: 20px;
+            .articles-sidebar.open {
+                display: block;
             }
 
-            .project-sidebar a {
-                padding: 10px 4px;
+            .articles-filter-toggle {
+                display: inline-flex;
             }
 
-            .wrap {
-                padding: 0 20px;
+            .articles-sort {
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
             }
 
-            section {
-                padding: 50px 0;
+            .articles-sort select {
+                width: 100%;
             }
 
-            .intro {
-                padding-top: 0;
-            }
-
-            .split {
-                gap: 24px;
-            }
-
-            .split h1 {
-                font-size: 40px;
-            }
-
-            .specs {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .specs li {
-                border-left: none;
-                border-top: 1px solid #000;
-            }
-
-            .specs li:nth-child(-n+2) {
-                border-top: none;
-            }
-
-            .specs li:nth-child(even) {
-                border-left: 1px solid #000;
-            }
-
-            .project-content .wrap {
-                padding-left: 0;
-                padding-right: 0;
-            }
-
-            .texts-list-head,
-            .text-row {
-                grid-template-columns: 75px minmax(0, 1fr) 20px;
-                gap: 12px;
-            }
-
-            .works-table {
-                font-size: 12px;
-            }
-
-            .works-table th,
-            .works-table td {
-                padding: 6px 4px;
-                white-space: normal;
-                overflow-wrap: anywhere;
-                vertical-align: top;
-            }
-
-            .works-table th {
-                font-size: 10px;
-            }
-
-            .works-table .col-hide-sm {
+            .articles-list-head {
                 display: none;
             }
 
-            .works-table .col-keep {
-                overflow-wrap: normal;
-                hyphens: none;
+            .text-row {
+                grid-template-columns: 1fr 24px;
+                gap: 4px 12px;
+                padding: 18px 0;
             }
 
-            .works-table td:first-child {
-                padding-left: 0;
+            .text-date {
+                grid-column: 1 / -1;
             }
 
-            .related-foot {
-                align-items: flex-start;
+            .text-date .text-year {
+                display: inline;
+                font-size: 12px;
+                color: #666;
             }
         }
-
-        @media (max-width: 600px) {
-            .split {
-                grid-template-columns: 1fr;
-            }
-        }
+	  	
+        
     </style>
-
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
-
 </head>
 
+
+
+
+
+
+
+
 <body>
-
-    <!-- HEADER -->
-
     <header>
         <div class="header-content">
-
-            <a href="./index.html" class="logo">
-                /// german fernandez cantos
-            </a>
-
+            <a href="../index.html" class="logo" > /// german fernandez cantos</a>
             <nav>
                 <ul id="nav-menu">
-                    <li> projects </li>
-                    <li><a href="./gefercan_archive.html">archive</a></li>
-                    <li><a href="./gefercan_writings.html">writings</a></li>
-                    <li><a href="./gefercan_bio.html">cv bio</a></li>
-                    <li><a href="./gefercan_contact.html">contact</a></li>
+                    <li><a href= "../gefercan_adcf.html"> projects </a>  </li>
+                    <li><a href="../gefercan_archive.html"> archive </a> </li>
+                    <li> writings </li>
+                    <li><a href= "./gefercan_bio.html"> cv bio </a> </li>
+                    <li><a href= "../gefercan_contact.html">contact</a> </li>                  
                 </ul>
             </nav>
-
             <div class="hamburger" onclick="toggleMenu()">
                 <span></span>
                 <span></span>
                 <span></span>
             </div>
-
         </div>
     </header>
 
 
-    <main>
 
-        <!-- FULL-WIDTH PAGE TITLE -->
+  <main>
+        <div class="page">
+            <h1 id="page_title"> Writings et al. </h1>
+            <div class="articles-container">
+                <div class="articles-layout">
 
-        <div class="projects-page-title">
-            <h1 id="page_title">Projects</h1>
-        </div>
+                    <!-- Filters sidebar -->
+                    <aside class="articles-sidebar" id="articles-sidebar">
+                        <div class="articles-sidebar-head">
+                            <span class="material-symbols-outlined">tune</span> filters
+                        </div>
+                        <div class="articles-filters">
+                            <label class="articles-field">search
+                                <input type="search" id="articles-search" placeholder="title, words…" oninput="setSearch(this.value)">
+                            </label>
+                            <label class="articles-field">year
+                                <select id="articles-year" onchange="setYear(this.value)">
+                                    <option value="">all</option>
+                                </select>
+                            </label>
+                            <button class="articles-reset" onclick="resetTextFilters()"> clear filters </button>
+                        </div>
+                    </aside>
 
-
-        <!-- SIDEBAR AND PROJECT CONTENT -->
-
-        <div class="project-layout">
-
-            <!-- PROJECT SIDEBAR -->
-
-            <aside class="project-sidebar" aria-label="Project navigation">
-
-                <h2>selected projects</h2>
-
-                <ol>
-                    <li>
-                        <a href="gefercan_adcf.html" target="_self" >
-                            <span class="project-number">01</span>
-                            <span>ID Entity</span>
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="gefercan_alserkal.html" target="_self" >
-                            <span class="project-number">02</span>
-                            <span>A-B=C</span>
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="./gefercan_projects.html#project-03" aria-current="page" target="_self" >
-                            <span class="project-number">03</span>
-                            <span>Room Creatures</span>
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="gefercan_opera.html" target="_self" >
-                            <span class="project-number">04</span>
-                            <span>Draft for an Opera</span>
-                        </a>
-                    </li>
-
-                    <li>
-                       <a href="gefercan_journeyman.html" target="_self" >
-                            <span class="project-number">05</span>
-                            <span>The Journeyman</span>
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="gefercan_poetic.html" target="_self" >
-                            <span class="project-number">06</span>
-                            <span>Poetic Web</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="gefercan_polyptich.html" target="_self" >
-                            <span class="project-number">07</span>
-                            <span>Polyptich of Marvels</span>
-                        </a>
-                    </li>
-                </ol>
-
-            </aside>
-
-
-            <!-- PROJECT CONTENT -->
-
-            <div class="project-content" id="project-01">
-  <!-- 1. Title + brief — What is the project? -->
-        <section class="intro">
-            <div class="wrap split">
-                <h1><small>RCA CASS,2023</small>Room Creatures</h1>
-                <div class="brief">
-                    <span class="label">what is the project</span>
-                    <p> A series of makeshift installations filmed and re-projected at home, exploring the language of movement and materiality. 
-                        The re-filming of these projections layer the image created.The beginning of this project developed in the RCA course, 
-                        dwells on a simple and performative act of projecting a video, a record of mostly non-event moments.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. Specs bar -->
-        <div class="wrap">
-            <ul class="specs">
-                <li><span>year</span>2023</li>
-                <li><span>type</span>Video installation</li>
-                <li><span>medium</span>Light projection, objects</li>
-                <li><span>source</span>Diverse</li>
-                <li><span>dimensions</span>Variable</li>
-                <li><span>commission</span>Undefined</li>
-            </ul>
-
-            <!-- 3. Image placeholder: replace the div with
-                 <img src="images/YOUR_IMAGE.png" alt="..."> -->
-            <figure>
-                <img src="images/projects/04/rca_cass_0000.jpg" alt="A-B=C, projected historical image interrupted by objects">
-                <figcaption> Detail: objects in the projector's beam.</figcaption>
-            </figure>
-            <figure>
-                <img src="images/projects/04/rca_cass_0007.jpg" alt="A-B=C, projected historical image interrupted by objects">
-                <figcaption> Detail: objects in the projector's beam.</figcaption>
-            </figure>
-                        <figure>
-                <img src="images/projects/04/rca_cass_0002.jpg" alt="A-B=C, projected historical image interrupted by objects">
-                <figcaption> Detail: objects in the projector's beam.</figcaption>
-            </figure>
-        </div>
-
-        <!-- 4. Subtitle + text — What is the central question? -->
-        <section>
-            <div class="wrap split">
-                <div>
-                    <span class="label">central question</span>
-                    <h2>What remains after movement is gone, and is movement the essence of being?</h2>
-                </div>
-                <div>
-
-                    <p> How to explore the continuity of identity in this place and how to define the coordinates of such an exercise? 
-                        The setting is repeated once and again to perform and to analyze, to extract and exclude.The light questions everything in
-                         from of it, the electric light, perform and distort, the object is put to the test. The objects in the setup were a guide to the performance.  </p>
-<p>The project was above all experimental, and looking for questions in a setting that looking for the initial impulse, based in a simple performative act, 
-    taking element such as video and projections of such videos as well as objects made adhoc.
-The performance take a physical and temporary effort. Each session a meditative experience of producing an experience. The sound of the ventilation of the machine used to project the videos was an hypnotising noise accompanying the movements of the projector.
-</p>
-                    <p>Being the project guided by an experimental ethos, its structuring into a cohesive proposal took a while to emerge as a common thread among the different actions that were forming the project. The phenomena of light was a support point to elaborate on its interpretation of movement and absence</p>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- 5. Image -->
-        <div class="wrap">
-            <!-- swap for an installation/detail photo when available -->
-            <figure>
-                <img src="images/projects/04/rca_cass_0003.jpg" alt="A-B=C, projected historical image interrupted by objects">
-                <figcaption> Detail: objects in the projector's beam.</figcaption>
-            </figure>
-         <figure>
-                <img src="https://gefercan.github.io/images/projects/04/rca_cass_0011.jpg" alt="Movement (Tiepolo), related video work, 2022">
-                <figcaption>Detail: objects in the projector's beam.</figcaption>
-            </figure>
-            <figure>
-                <img src="images/projects/04/rca_cass_0009.jpg" alt="A-B=C, projected historical image interrupted by objects">
-                <figcaption> Snapshot of a diagram that explains the dynamics of the performance.</figcaption>
-            </figure>
-            <figure>
-                <img src="images/projects/04/rca_cass_0010.jpg" alt="A-B=C, projected historical image interrupted by objects">
-                <figcaption> Snapshot of the board with notes of the process</figcaption>
-            </figure>
-        </div>
-        <div class="wrap">
-            <!-- swap for an exhibition/audience photo when available -->
-        </div>
-
-        <!-- 6. Black block — What did you actually produce? -->
-  
-         <section>
-            <div class="wrap split">
-                <div>
-                    <span class="label">what was produced</span>
-                </div>
-                <div>
-                    <p>  
-The production of the objects to be intervened by the projection of the video was based on improvisation and on an impromptu process of manipulations and modiﬁcations taking as guide different concepts loosely connected. Collage, sculpture, assemblage were the techniques used to build these layer of material reality, already projected to obsolescence and ephemerality.
-Diagrams are part of the practice both as a previous consideration and a visual trail of the process.
-
-
-1st session: On painting
-The ﬁrst session explored "The Funerals of Atahualpa", a painting by Luis Montero. For this video I recorded a digital drawing copy I made of the original painting and then processed it to be projected over a group of canvas stretchers, some books about art history were placed over them.
-Painting books about Rubens, whose works were copied across the colonial south, and a book about Titian, who portrayed Charles V so many times. A book about Velazquez, the artist at the helm of the Spanish Empire in the 17th century. A book about Durer, who appreciated the delicacy of the New World metalwork.
-
-2nd session: Washing machine
-Thinking of the meaning space and deﬁning the boundaries of an acting space where the performance occurs and completes the dialogue among the pieces while trying to connect the network of concepts placed into play in each one of the artworks. A map, an imaginary one, a given one, is done.
-
-3rd session: Epiphany
-A revelation, an illumination, an opening to a realm that is denied to the beings submerged in oblivion. 
-</p>
-                </div>
-
-            </div>
-        </section>
-
-                <!-- 7. Title left + three numbered blocks right — What was the context? -->
-
-                <!-- 9. Title left + text right — What makes the work interesting? -->
-       
-                <!-- 9. QUOTE / CAPTION -->
-
-                <!-- PROJECT DOSSIER -->
-
-                <div class="wrap">
-                    <div class="related-foot">
-                        <span class="related-links">
-                            <a href="https://drive.google.com/file/d/1rtayY-63rvKqib2EIHUUA4lkzc1rX7HX/view?usp=drive_link"
-                               target="_blank"
-                               rel="noopener">
-                                <span class="material-symbols-outlined">download</span>
-                                full dossier (PDF)
-                            </a>
-                        </span>
-                    </div>
-                </div>
-
-
-                <!-- 11. RELATED WORKS -->
-
-                <section class="related-section">
-                    <div class="wrap">
-                        <div class="split related-head">
-                            <div>
-                                <span class="label">related works</span>
-                                <h2>In the archive</h2>
+                    <div class="articles-main">
+                        <div class="articles-toolbar">
+                            <div class="articles-toolbar-left">
+                                <button class="articles-filter-toggle" onclick="toggleTextFilters()">
+                                    <span class="material-symbols-outlined">tune</span> filters
+                                </button>
+                                
+                                <span class="articles-count" id="articles-count"></span>
                             </div>
+                            <label class="articles-field articles-sort">
+                                <span class="material-symbols-outlined">sort</span>
+                                <select id="articles-sort" onchange="setSort(this.value)" aria-label="sort by">
+                                    <option value="date-desc" selected>chronological (newest first)</option>
+                                    <option value="date-asc">chronological (oldest first)</option>
+                                    <option value="title-asc">alphabetical (A–Z)</option>
+                                    <option value="title-desc">alphabetical (Z–A)</option>
+                                </select>
+                            </label>
                         </div>
 
-
-                        <!-- STATIC RELATED WORKS TABLE -->
-
-                        <div class="works-table-wrap">
-                            <table class="works-table">
-                                <thead>
-                                    <tr>
-                                        <th>image</th>
-                                        <th>title</th>
-                                        <th class="col-keep">year</th>
-                                        <th class="col-keep">technique</th>
-                                        <th class="col-hide-sm">medium / support</th>
-                                        <th class="col-hide-sm">size (cm)</th>
-                                        <th class="col-hide-sm">event</th>
-                                        <th class="col-hide-sm">availability</th>
-                                    </tr>
-                                </thead>
-
-                                <tbody>
-
-                                                                  <tr tabindex="0">
-                                        <td>
-                                            <img class="works-thumb"
-                                                 src="https://gefercan.github.io/images/archive/thumbnails/screen2.jpeg"
-                                                 alt="MultiRostro thumbnail">
-                                        </td>
-                                        <td>Epiphany: Screen</td>
-                                        <td class="col-keep">2023</td>
-                                        <td class="col-keep"> Painting </td>
-                                        <td class="col-hide-sm"> Acrylic on board </td>
-                                        <td class="col-hide-sm">Variable</td>
-                                        <td class="col-hide-sm">ADCF</td>
-                                        <td class="col-hide-sm">Digital archive</td>
-                                    </tr>
-
-                                    <tr tabindex="0">
-                                        <td>
-                                            <img class="works-thumb"
-                                                 src="https://gefercan.github.io/images/archive/thumbnails/aiapaec.png"
-                                                 alt="Portrait in Motion thumbnail">
-                                        </td>
-                                        <td>Epiphany: Aia Paec</td>
-                                        <td class="col-keep"> 2023</td>
-                                        <td class="col-keep"> Painti </td>
-                                        <td class="col-hide-sm">Acrylic on board</td>
-                                        <td class="col-hide-sm">Variable</td>
-                                        <td class="col-hide-sm">ADCF</td>
-                                        <td class="col-hide-sm">Documentation</td>
-                                    </tr>
-
-                                    <tr tabindex="0">
-                                        <td>
-                                            <img class="works-thumb"
-                                                 src="https://gefercan.github.io/images/archive/thumbnails/storageRoom.jpeg"
-                                                 alt="1821, 1871, 1971, 2020 thumbnail">
-                                        </td>
-                                        <td>Epiphany:Storage Room</td>
-                                        <td class="col-keep">2023</td>
-                                        <td class="col-keep"> Painting </td>
-                                        <td class="col-hide-sm"> Clay </td>
-                                        <td class="col-hide-sm">Variable</td>
-                                        <td class="col-hide-sm">ADCF</td>
-                                        <td class="col-hide-sm">Digital archive</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="related-foot">
-                            <span>
-                                3 related works
-                            </span>
-                            <span class="related-links">
-                                <a href="./gefercan_archive.html">
-                                    view complete archive &gt;
-                                </a>
-                            </span>
-                        </div>
-                    </div>
-                </section>
-
-
-                <!-- 12. RELATED TEXTS -->
-
-                <section class="related-section">
-                    <div class="wrap">
-                        <div class="split related-head">
-                            <div>
-                                <span class="label">related texts</span>
-                                <h2>From the writings</h2>
-                            </div>
-                            <div>
-                            </div>
-                        </div>
-
-
-                        <!-- STATIC RELATED TEXTS LIST -->
-
-                        <div class="texts-list-head" aria-hidden="true">
+                        <div class="articles-list-head" aria-hidden="true">
                             <span>date</span>
                             <span>title / preview</span>
                             <span></span>
                         </div>
-
-
-                        <div class="texts-list">
-                            <a class="text-row"
-                               href="./articles/text_videosessions.html">
-                                <span class="text-date">
-                                    <span class="text-year">2022</span>
-                                    Research
-                                </span>
-                                <span>
-                                    <span class="text-title">
-                                        The videosessions
-                                    </span>
-                                    <span class="text-subtitle">
-                                        .
-                                    </span>
-                                    <span class="text-preview">
-    .
-                                    </span>
-                                </span>
-                                <span class="text-go">
-                                    <span class="material-symbols-outlined">arrow_forward</span>
-                                </span>
-                            </a>
-                        </div>
-                        <div class="related-foot">
-                            <span>
-                               1 related texts
-                            </span>
-                            <span class="related-links">
-                                <a href="./gefercan_writings.html">
-                                    view all writings &gt;
-                                </a>
-                            </span>
+                        <div class="articles-list" id="articles-list">
+                            <!-- Entries are generated from articles by JavaScript -->
                         </div>
                     </div>
-                </section>
-            </div>
-            <!-- END PROJECT CONTENT -->
 
+                </div>
+            </div>
         </div>
 
-!-- =========================================================
+
+<!-- =========================================================
      MODULE 2 — FOOTER / SITEMAP
      Place immediately after the newsletter section.
      ========================================================= -->
@@ -1238,6 +734,7 @@ A revelation, an illumination, an opening to a realm that is denied to the being
     }
 }
 </style>
+
 <footer class="gf-footer" id="site-footer">
 
     <div class="gf-footer-inner">
@@ -1245,7 +742,7 @@ A revelation, an illumination, an opening to a realm that is denied to the being
         <a href="./index.html" class="gf-footer-brand">
             /// german fernandez cantos
         </a>
-
+             
         <nav class="gf-footer-nav" aria-label="Footer sitemap">
             <a href="./legal.html#copyright">  Copyright</a>
             <a href="./legal.html#privacy"> Privacy </a>
@@ -1272,10 +769,13 @@ A revelation, an illumination, an opening to a realm that is denied to the being
     </div>
 
 </footer>
+
+
 <!-- =========================================================
      MODULE 3 — COOKIE NOTICE
      Place after the footer, before the JavaScript.
      ========================================================= -->
+
 <style>
 /* COOKIE NOTICE */
 #gf-cookie-notice {
@@ -1408,17 +908,15 @@ A revelation, an illumination, an opening to a realm that is denied to the being
                 Accept optional
             </button>
         </div>
+
     </div>
+
 </div>
 
 </main>
+     
 
-<!-- =========================================================
-     MODULE 4 — JAVASCRIPT
-     Keep this script after the three modules above.
-     ========================================================= -->
-
-    <script>
+<script>
 
 /* ---------------------------------------------------------
    COOKIE NOTICE
@@ -1467,29 +965,340 @@ if (cookieReject) {
         saveCookieChoice("rejected");
     });
 }
-    </script>
+</script>
+     
+<script>
+        // ===== articles =====
+        // One entry per text. Fields:
+        //   title     the text's title
+        //   subtitle  optional
+        //   date      "YYYY-MM-DD" (or "YYYY-MM", or just "YYYY")
+        //   url       its page, e.g. "./text_01.html". A link starting with http (Substack, Medium…)
+        //             opens in a new tab. Leave "" while the page doesn't exist yet.
+        //   preview   the opening of the text; only the first three lines are shown
+        const articles = [
+            {
+                title: "The videosessions",
+                subtitle: "Notes on a subtitle",
+                date: "2023-8-30",
+                url: "articles/text_videosessions.html",
+                preview: "Notes about the project of videosesiones, expalinign theintention and the process behind."
+            },
+            {
+                title: "Proposal",
+                subtitle: "On an artist residence",
+                date: "2023-8-30",
+                url: "articles/text_proposal.html",
+                preview: "Notes about the project of videosesiones, expalinign theintention and the process behind."
+            },
+  
+  
+            {
+                title: "A-B=C",
+                subtitle: "Alserkal Avenue",
+                date: "2022-5-17",
+                url: "articles/text_aminusb.html",
+                preview: "Notes about AlSerkal installation during Art Week."
+            },
+            {
+                title: "Dinner: a painting",
+                subtitle: "Reflections on a work",
+                date: "2019-3-9",
+                url: "articles/text_dinner.html",
+                preview: "Notes on a painting and the themes and subjects behind, about media, technology and life."
+            },
+           
+            {
+                title: "800 words",
+                subtitle: "A statement of sorts",
+                date: "2022-1-16",
+                url: "articles/text_800words.html",
+                preview: "Notes that try to craft an artist statement."
+            },
+            {
+                title: "Copy, copy, copy",
+                subtitle: "",
+                date: "2021-4-20",
+                url: "articles/text_copycopy.html",
+                preview: "Notes about the act of copying as a tool for drawing."
+            },
+            {
+                title: "Forgery forgiveness",
+                subtitle: " ",
+                date: "2022",
+                url: "articles/text_forgery.html",
+                preview: "Notes about the art and the illusion as part of the atistic value."
+            },
+            {
+                title: "Notes on a process",
+                subtitle: "Writings on the project",
+                date: "2022",
+                url: "articles/text_process.html",
+                preview: "Notes on different parts of the artistic processes."
+            },
+            {
+                title: "On the Journeyman 1",
+                subtitle: "Notes on this exhibition",
+                date: "2019-6-23",
+                url: "articles/text_journeyman.html",
+                preview: "Notes on the exhibition held at FNDesigns in 2013."
+            },
+            {
+                title: "The Journeyman 2",
+                subtitle: "Notes on the second exhibition",
+                date: "2019-5-24",
+                url: "articles/text_journeyman2.html",
+                preview: "VNotes on the exhibition held at FNDesigns in 2016."
+            },
+            {
+                title: "Winds of Culture",
+                subtitle: "",
+                date: "2022",
+                url: "articles/text_winds.html",
+                preview: "Notes on the exhibition held at RAK in 2025."
+            },
+            {
+                title: "The World Worst Architect",
+                subtitle: "",
+                date: "2021-3-24",
+                url: "articles/text_architect.html",
+                preview: "Notes on humour and creativity."
+            },
+            {
+                title: "Thoughts on digital revolution and graphic design",
+                date: "2019-2-5",
+                url: "articles/text_designer.html",
+                preview: "Notes on design and technology."
+            },
+            {
+                title: "Murillo and Rockwell",
+                subtitle: "",
+                date: "2022-5-18",
+                url: "articles/text_murillo.html",
+                preview: "Notes on painting and stereotypes."
+            },
+            {
+                title: "Newsification of the personal, personalisation of the news",
+                subtitle: "",
+                date: "2019-2-6",
+                url: "articles/text_newsification.html",
+                preview: "Notes on the news and media."
+            },   
+            {
+                title: "The red book",
+                subtitle: "",
+                date: "2022",
+                url: "articles/text_newsification.html",
+                preview: "Notes on the infgraphic and news."
+            },
+            {
+                title: "Together we grow",
+                subtitle: " ",
+                date: "2019-2-7",
+                url: "articles/text_louvre.html",
+                preview: "Notes about the Louvre Abu Dhabi."
+            },
+            {
+                title: "Urban Poetry",
+                subtitle: "",
+                date: "2022",
+                url: "articles/text_newsification.html",
+                preview: "Notes on street art."
+            }, 
+            {
+                title: "Titian and the Photo World Press",
+                subtitle: "",
+                date: "2019-3-8",
+                url: "articles/text_titian.html",
+                preview: "Notes on Titian and Venetian paintings."
+            },
+            {
+                title: "ReadyMade and UX",
+                subtitle: "",
+                date: "2023-07",
+                url: "articles/text_readymade.html",
+                preview: "Notices on designs, understanding and UX."
+            },
+            {
+                title: "Data as Symbol",
+                subtitle: " ",
+                date: "2022",
+                url: "articles/text_datasymbol.html",
+                preview: "Notes on data and its symbolic interpretations."
+            },
+            {
+                title: "XXL:Constantine's head'",
+                subtitle: "",
+                date: "2022",
+                url: "articles/text_newsification.html",
+                preview: "Notes on late Antquity and figurativism."
+            }, 
+             {
+                title: "Notes on Velazquez, Rubens and Vermeer",
+                subtitle: "",
+                date: "2019-2-5",
+                url: "articles/text_painting.html",
+                preview: "Notes and comparisons in Baroque paintings."
+            },
+            {
+                title: "Flowers and boxes",
+                subtitle: "",
+                date: "2019-6-17",
+                url: "articles/text_boxes.html",
+                preview: "Notes on collage and drawings."
+            },
+            {
+                title: "Canonical Heterodoxy",
+                subtitle: "",
+                date: "2022",
+                url: "articles/text_newsification.html",
+                preview: "Notes on Jaume Serra and infographics."
+            },
+            {
+                title: "Trends",
+                subtitle: "",
+                date: "2022",
+                url: "articles/text_newsification.html",
+                preview: "Notes on trends in social media."
+            },
 
-    <script>
+ 
+            
+        ];
 
+        // ===== Writings list =====
+        const articlesState = { sort: 'date-desc', year: '', search: '' };
+        const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+        function escapeHtml(value) {
+            return String(value == null ? '' : value)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        // "2026-11-20" -> { year: "2026", label: "20 Nov", sortKey: "2026-11-20" }
+        function parseDate(value) {
+            const [y = '', m = '', d = ''] = String(value || '').trim().split('-');
+            const month = MONTHS[parseInt(m, 10) - 1] || '';
+            const day = parseInt(d, 10) || '';
+            return {
+                year: y,
+                label: [day, month].filter(Boolean).join(' '),
+                sortKey: [y || '0000', m.padStart(2, '0') || '00', String(d).padStart(2, '0') || '00'].join('-')
+            };
+        }
+
+        function buildYearFilter() {
+            const years = [...new Set(articles.map(t => parseDate(t.date).year).filter(Boolean))].sort((a, b) => b - a);
+            document.getElementById('articles-year').innerHTML = '<option value="">all</option>' + years.map(y => {
+                const count = articles.filter(t => parseDate(t.date).year === y).length;
+                return `<option value="${y}">${y} (${count})</option>`;
+            }).join('');
+        }
+
+        function getVisiblearticles() {
+            const query = articlesState.search.trim().toLowerCase();
+            const list = articles.filter(text => {
+                if (articlesState.year && parseDate(text.date).year !== articlesState.year) return false;
+                if (!query) return true;
+                return [text.title, text.subtitle, text.preview].join(' ').toLowerCase().includes(query);
+            });
+
+            const byTitle = (a, b) => a.title.localeCompare(b.title, 'es', { sensitivity: 'base' });
+            const byDate = (a, b) => parseDate(a.date).sortKey.localeCompare(parseDate(b.date).sortKey);
+            const sorters = {
+                'date-desc': (a, b) => byDate(b, a) || byTitle(a, b),
+                'date-asc': (a, b) => byDate(a, b) || byTitle(a, b),
+                'title-asc': (a, b) => byTitle(a, b) || byDate(b, a),
+                'title-desc': (a, b) => byTitle(b, a) || byDate(b, a)
+            };
+            return list.sort(sorters[articlesState.sort]);
+        }
+
+        function renderarticles() {
+            const list = getVisiblearticles();
+            const container = document.getElementById('articles-list');
+
+            document.getElementById('articles-count').textContent =
+                list.length === articles.length ? `${articles.length} articles` : `${list.length} of ${articles.length} articles`;
+
+            if (!list.length) {
+                container.innerHTML = '<p class="articles-empty">No articles match these filters.</p>';
+                return;
+            }
+
+            container.innerHTML = list.map(text => {
+                const date = parseDate(text.date);
+                const external = /^https?:\/\//i.test(text.url || '');
+                const inner = `
+                    <div class="text-date">
+                        <span class="text-year">${escapeHtml(date.year)}</span>
+                        ${escapeHtml(date.label)}
+                    </div>
+                    <div class="text-body">
+                        <h2 class="text-title">${escapeHtml(text.title)}</h2>
+                        ${text.subtitle ? `<p class="text-subtitle">${escapeHtml(text.subtitle)}</p>` : ''}
+                        <p class="text-preview">${escapeHtml(text.preview)}</p>
+                    </div>`;
+
+                if (!text.url) {
+                    return `<div class="text-row">${inner}<span></span></div>`;
+                }
+                return `<a class="text-row" href="${escapeHtml(text.url)}"${external ? ' target="_blank" rel="noopener"' : ''}>
+                        ${inner}
+                        <span class="material-symbols-outlined text-go">${external ? 'open_in_new' : '>'}</span>
+                    </a>`;
+            }).join('');
+        }
+
+        function setSort(sort) {
+            articlesState.sort = sort;
+            renderarticles();
+        }
+
+        function setYear(year) {
+            articlesState.year = year;
+            renderarticles();
+        }
+
+        function setSearch(value) {
+            articlesState.search = value;
+            renderarticles();
+        }
+
+        function resetTextFilters() {
+            articlesState.year = '';
+            articlesState.search = '';
+            document.getElementById('articles-year').value = '';
+            document.getElementById('articles-search').value = '';
+            renderarticles();
+        }
+
+        function toggleTextFilters() {
+            document.getElementById('articles-sidebar').classList.toggle('open');
+        }
+
+        // ===== Navigation =====
         function toggleMenu() {
             document.getElementById('nav-menu').classList.toggle('show');
         }
 
         // Close mobile menu when clicking outside
-
         document.addEventListener('click', function(e) {
-
             const nav = document.querySelector('nav');
             const hamburger = document.querySelector('.hamburger');
-            const navMenu = document.getElementById('nav-menu');
-
             if (!nav.contains(e.target) && !hamburger.contains(e.target)) {
-                navMenu.classList.remove('show');
+                document.getElementById('nav-menu').classList.remove('show');
             }
-
         });
 
-    </script>
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            buildYearFilter();
+            renderarticles();
+        });
+</script>
+
 
 </body>
 </html>
